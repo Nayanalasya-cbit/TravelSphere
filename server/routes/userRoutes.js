@@ -1,5 +1,7 @@
 const express = require("express");
 const protect = require("../middleware/authMiddleware");
+const validate = require("../middleware/validate");
+const { updateProfileSchema } = require("../validation/schemas");
 const {
   getProfile,
   updateProfile,
@@ -8,6 +10,6 @@ const {
 const router = express.Router();
 
 router.get("/profile", protect, getProfile);
-router.put("/profile", protect, updateProfile);
+router.put("/profile", protect, validate({ body: updateProfileSchema }), updateProfile);
 
 module.exports = router;

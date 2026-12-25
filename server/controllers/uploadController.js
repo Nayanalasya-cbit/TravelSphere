@@ -1,48 +1,35 @@
 const cloudinary = require("../config/cloudinary");
+const ApiError = require("../utils/ApiError");
+
+const uploadToCloudinary = (buffer) =>
+  new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: "travelsphere",
+        resource_type: "image",
+        allowed_formats: ["jpg", "png", "webp"],
+      },
+      (error, result) => (error ? reject(error) : resolve(result))
+    );
+
+    stream.end(buffer);
+  });
 
 const uploadImage = async (req, res) => {
+  let result;
+
   try {
-    console.log("Upload route hit");
-    console.log("File received:", req.file ? "YES" : "NO");
-    console.log("Buffer size:", req.file.buffer.length);
-
-    if (!req.file) {
-      return res.status(400).json({
-        success: false,
-        message: "No file uploaded",
-      });
-    }
-
-    const result = await new Promise((resolve, reject) => {
-      const stream = cloudinary.uploader.upload_stream(
-        {
-          folder: "travelsphere",
-        },
-        (error, result) => {
-          if (error) reject(error);
-          else resolve(result);
-        }
-      );
-
-      stream.end(req.file.buffer);
-    });
-
-    console.log("Secure URL:", result.secure_url);
-
-    return res.status(200).json({
-      success: true,
-      imageUrl: result.secure_url,
-      publicId: result.public_id,
-    });
-
+    result = await uploadToCloudinary(req.file.buffer);
   } catch (error) {
-    console.log("Upload error:", error);
-
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    console.error("Cloudinary upload failed:", error.message);
+    throw new ApiError(502, "The image could not be uploaded. Please try again.");
   }
+
+  res.status(200).json({
+    success: true,
+    imageUrl: result.secure_url,
+    publicId: result.public_id,
+  });
 };
 
 module.exports = { uploadImage };
