@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "verify": "node scripts/verify-phase1.mjs"
+    "test": "node --test --test-force-exit tests/*.test.js",
+    "verify": "node scripts/verify-phase1.mjs",
+    "verify:2a": "node scripts/verify-phase2a.mjs"
   },
   "keywords": [],
   "author": "",

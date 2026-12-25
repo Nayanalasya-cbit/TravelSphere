@@ -6,9 +6,20 @@ const UPDATABLE_FIELDS = [
   "destination",
   "description",
   "budget",
+  "currency",
   "days",
   "image",
+  "itinerary",
 ];
+
+const assertItineraryFits = ({ itinerary, days }) => {
+  if (itinerary && itinerary.days.length !== days) {
+    throw new ApiError(
+      400,
+      `The itinerary covers ${itinerary.days.length} day(s) but the trip has ${days ?? "no"} day(s). Regenerate or remove it.`
+    );
+  }
+};
 
 const findOwnedTrip = async (tripId, userId) => {
   const trip = await Trip.findById(tripId);
@@ -22,15 +33,20 @@ const findOwnedTrip = async (tripId, userId) => {
 };
 
 const createTrip = async (req, res) => {
-  const { title, destination, description, budget, days, image } = req.body;
+  const { title, destination, description, budget, currency, days, image, itinerary } =
+    req.body;
+
+  assertItineraryFits({ itinerary, days });
 
   const trip = await Trip.create({
     title,
     destination,
     description,
     budget,
+    currency,
     days,
     image,
+    itinerary,
     createdBy: req.user.id,
   });
 
@@ -50,6 +66,7 @@ const updateTrip = async (req, res) => {
   for (const field of UPDATABLE_FIELDS) {
     if (req.body[field] !== undefined) trip[field] = req.body[field];
   }
+  assertItineraryFits(trip);
   await trip.save();
 
   res.status(200).json({ message: "Trip updated successfully", trip });

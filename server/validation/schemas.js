@@ -1,4 +1,5 @@
 const { z } = require("zod");
+const { CATEGORIES, CURRENCIES } = require("../utils/constants");
 
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/";
 
@@ -26,6 +27,35 @@ const days = z
   .int("Days must be a whole number")
   .min(1, "Days must be at least 1")
   .max(30, "Days must be 30 or fewer");
+
+const currency = z.enum(CURRENCIES, { error: "Choose a supported currency" });
+
+const stopSchema = z.strictObject({
+  name: text("Stop name", 120),
+  category: z.enum(CATEGORIES, { error: "Choose a valid category" }),
+  durationMinutes: z
+    .number({ error: "Duration must be a number" })
+    .int("Duration must be in whole minutes")
+    .min(5, "Duration must be at least 5 minutes")
+    .max(720, "Duration must be 12 hours or less"),
+  estimatedCost: z
+    .number({ error: "Cost must be a number" })
+    .min(0, "Cost cannot be negative")
+    .max(1_000_000_000, "Cost is too large"),
+  notes: z.string().trim().max(200, "Notes must be 200 characters or fewer").default(""),
+});
+
+const itinerarySchema = z.strictObject({
+  days: z
+    .array(
+      z.strictObject({
+        title: text("Day title", 100),
+        stops: z.array(stopSchema).max(10, "A day can have at most 10 stops"),
+      })
+    )
+    .min(1, "An itinerary needs at least one day")
+    .max(30, "An itinerary can have at most 30 days"),
+});
 
 const imageUrl = z
   .url({ error: "Image must be a valid URL" })
@@ -60,8 +90,10 @@ const createTripSchema = z.strictObject({
   destination: text("Destination", 120),
   description: text("Description", 2000),
   budget,
+  currency: currency.optional(),
   days,
   image: imageUrl.optional(),
+  itinerary: itinerarySchema.nullable().optional(), // null removes the plan
 });
 
 const updateTripSchema = createTripSchema
@@ -73,9 +105,10 @@ const updateProfileSchema = z
   .partial()
   .refine(atLeastOneField, "Send at least one field to update");
 
-const itinerarySchema = z.strictObject({
+const generateItinerarySchema = z.strictObject({
   destination: text("Destination", 120),
   budget,
+  currency: currency.default("INR"),
   days,
 });
 
@@ -90,5 +123,6 @@ module.exports = {
   updateTripSchema,
   updateProfileSchema,
   itinerarySchema,
+  generateItinerarySchema,
   idParamSchema,
 };

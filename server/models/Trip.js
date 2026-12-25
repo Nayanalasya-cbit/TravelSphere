@@ -1,4 +1,32 @@
 const mongoose = require("mongoose");
+const { CATEGORIES, CURRENCIES } = require("../utils/constants");
+
+// Stops are stored in visiting order. The day number is the position in `days`.
+const stopSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    category: { type: String, enum: CATEGORIES, required: true },
+    durationMinutes: { type: Number, required: true, min: 1 },
+    estimatedCost: { type: Number, required: true, min: 0 },
+    notes: { type: String, default: "", trim: true },
+  },
+  { _id: false }
+);
+
+const daySchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true },
+    stops: { type: [stopSchema], default: [] },
+  },
+  { _id: false }
+);
+
+const itinerarySchema = new mongoose.Schema(
+  {
+    days: { type: [daySchema], required: true },
+  },
+  { _id: false }
+);
 
 const tripSchema = new mongoose.Schema(
   {
@@ -26,11 +54,23 @@ const tripSchema = new mongoose.Schema(
       min: 0,
     },
 
+    currency: {
+      type: String,
+      enum: CURRENCIES,
+      default: "INR",
+    },
+
     // Not required here: trips created before this field existed don't have it.
     // New trips must include it (see createTripSchema).
     days: {
       type: Number,
       min: 1,
+    },
+
+    // Embedded, because a plan is always read and saved together with its trip.
+    itinerary: {
+      type: itinerarySchema,
+      default: null,
     },
 
     image: {
