@@ -3955,6 +3955,402 @@
     "notes": "The main town square, perfect for strolling and buying curios.",
     "priority": 3
    }
+  ],
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Dubai\",\"days\":4,\"budget\":1500,\"currency\":\"AED\"}]": [
+   {
+    "name": "Burj Khalifa",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 169,
+    "notes": "Book tickets online in advance to secure the sunset time slot.",
+    "priority": 5
+   },
+   {
+    "name": "The Dubai Mall",
+    "category": "shopping",
+    "durationMinutes": 180,
+    "estimatedCost": 50,
+    "notes": "Wear comfortable shoes as the walking distances inside are huge.",
+    "priority": 4
+   },
+   {
+    "name": "Dubai Fountain",
+    "category": "sight",
+    "durationMinutes": 30,
+    "estimatedCost": 0,
+    "notes": "Shows run every 30 minutes in the evening starting at 6 PM.",
+    "priority": 5
+   },
+   {
+    "name": "Al Ustad Special Kabab",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 60,
+    "notes": "A legendary local eatery known for its incredible Iranian kebabs.",
+    "priority": 4
+   },
+   {
+    "name": "Dubai Frame",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 50,
+    "notes": "Great views bridging old and new Dubai from the glass sky bridge.",
+    "priority": 3
+   },
+   {
+    "name": "Museum of the Future",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 145,
+    "notes": "Must be booked weeks ahead as walk-up tickets are rarely available.",
+    "priority": 5
+   },
+   {
+    "name": "Ravi Restaurant",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 40,
+    "notes": "An iconic spot for affordable and delicious Pakistani comfort food.",
+    "priority": 3
+   },
+   {
+    "name": "Dubai Miracle Garden",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 95,
+    "notes": "Closed during the hot summer months; visit in winter only.",
+    "priority": 3
+   },
+   {
+    "name": "Global Village",
+    "category": "activity",
+    "durationMinutes": 180,
+    "estimatedCost": 30,
+    "notes": "Opens only in the afternoon and evening for cultural pavilions.",
+    "priority": 4
+   },
+   {
+    "name": "Al Fahidi Historical Neighbourhood",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Wander the wind-tower alleyways for a glimpse of old Dubai.",
+    "priority": 4
+   },
+   {
+    "name": "Dubai Creek Abra Ride",
+    "category": "transport",
+    "durationMinutes": 15,
+    "estimatedCost": 1,
+    "notes": "Keep exact change ready to pay the boat driver directly in cash.",
+    "priority": 3
+   },
+   {
+    "name": "Arabian Tea House Restaurant and Cafe",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 80,
+    "notes": "Enjoy authentic Emirati breakfast in a picturesque courtyard setting.",
+    "priority": 4
+   },
+   {
+    "name": "Dubai Marina Walk",
+    "category": "activity",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Best experienced at night when the skyscrapers are fully illuminated.",
+    "priority": 2
+   },
+   {
+    "name": "Jumeirah Beach",
+    "category": "rest",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Public beach with free access and great views of the Burj Al Arab.",
+    "priority": 2
+   },
+   {
+    "name": "Zaroob",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 55,
+    "notes": "Vibrant street-food style venue serving fantastic Levantine wraps.",
+    "priority": 3
+   },
+   {
+    "name": "Ski Dubai",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 220,
+    "notes": "Winter clothing and equipment rentals are fully included in the ticket.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"New York City\",\"days\":4,\"budget\":500,\"currency\":\"USD\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Midtown Icons",
+     "stops": [
+      {
+       "name": "Grand Central Terminal",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Admire the celestial ceiling in the main concourse.",
+       "location": null
+      },
+      {
+       "name": "New York Public Library",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Visit the majestic Rose Main Reading Room.",
+       "location": null
+      },
+      {
+       "name": "Bryant Park",
+       "category": "rest",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Relax on the lawn and watch the people go by.",
+       "location": null
+      },
+      {
+       "name": "Joe's Pizza",
+       "category": "food",
+       "durationMinutes": 30,
+       "estimatedCost": 6,
+       "notes": "Grab a classic New York style cheese slice.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Central Park and Museum",
+     "stops": [
+      {
+       "name": "Central Park",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Walk around Bethesda Terrace and the Bow Bridge.",
+       "location": null
+      },
+      {
+       "name": "The Metropolitan Museum of Art",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 30,
+       "notes": "Suggested donation for residents, but full ticket for tourists.",
+       "location": null
+      },
+      {
+       "name": "The Loeb Boathouse",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 25,
+       "notes": "Enjoy a casual bite by the lake.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Downtown Culture",
+     "stops": [
+      {
+       "name": "Washington Square Park",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Listen to street musicians by the iconic arch.",
+       "location": null
+      },
+      {
+       "name": "Strand Bookstore",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Browse the famous 18 miles of books.",
+       "location": null
+      },
+      {
+       "name": "Katz's Delicatessen",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 30,
+       "notes": "Try the legendary pastrami on rye.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 4: Harbor and Financial District",
+     "stops": [
+      {
+       "name": "Battery Park",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Catch glimpses of the harbor and the Statue of Liberty.",
+       "location": null
+      },
+      {
+       "name": "Wall Street",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Check out the Charging Bull and the New York Stock Exchange.",
+       "location": null
+      },
+      {
+       "name": "9/11 Memorial & Museum",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 28,
+       "notes": "Reflect at the poignant twin reflecting pools.",
+       "location": null
+      },
+      {
+       "name": "Eataly NYC Downtown",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 35,
+       "notes": "Grab authentic Italian gelato or a quick snack.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"New York City\",\"days\":4,\"budget\":500,\"currency\":\"USD\"}]": [
+   {
+    "name": "Central Park",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Enter at Scholar's Gate for a quick walk to the famous Bethesda Terrace.",
+    "priority": 5
+   },
+   {
+    "name": "The Metropolitan Museum of Art",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 30,
+    "notes": "Book tickets online in advance to skip the main ticketing queue.",
+    "priority": 5
+   },
+   {
+    "name": "Joe's Pizza",
+    "category": "food",
+    "durationMinutes": 30,
+    "estimatedCost": 5,
+    "notes": "Grab a classic cheese slice at the original Carmine Street location.",
+    "priority": 4
+   },
+   {
+    "name": "Times Square",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Visit late in the evening to experience the full brightness of the billboards.",
+    "priority": 1
+   },
+   {
+    "name": "Empire State Building",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 48,
+    "notes": "The 86th-floor open-air observation deck offers the best panoramic views.",
+    "priority": 4
+   },
+   {
+    "name": "Katz's Delicatessen",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 30,
+    "notes": "Expect a line and be ready to tip the cutter for a great pastrami sandwich.",
+    "priority": 5
+   },
+   {
+    "name": "Statue of Liberty",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 25,
+    "notes": "Take the first morning ferry from Battery Park to avoid heavy afternoon crowds.",
+    "priority": 5
+   },
+   {
+    "name": "Brooklyn Bridge",
+    "category": "activity",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Walk from Brooklyn toward Manhattan for the best skyline views.",
+    "priority": 4
+   },
+   {
+    "name": "Chelsea Market",
+    "category": "shopping",
+    "durationMinutes": 90,
+    "estimatedCost": 20,
+    "notes": "Explore the indoor food hall built inside a former Nabisco factory.",
+    "priority": 3
+   },
+   {
+    "name": "The High Line",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Access the elevated park via the stairwell near Gansevoort Street.",
+    "priority": 4
+   },
+   {
+    "name": "Levain Bakery",
+    "category": "food",
+    "durationMinutes": 20,
+    "estimatedCost": 5,
+    "notes": "Try their signature thick chocolate chip walnut cookie.",
+    "priority": 3
+   },
+   {
+    "name": "Grand Central Terminal",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Look up at the painted celestial ceiling in the main concourse.",
+    "priority": 3
+   },
+   {
+    "name": "Top of the Rock",
+    "category": "sight",
+    "durationMinutes": 75,
+    "estimatedCost": 40,
+    "notes": "Offers unobstructed views including the Empire State Building.",
+    "priority": 3
+   },
+   {
+    "name": "Shake Shack",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 15,
+    "notes": "Try the original Madison Square Park location for outdoor seating.",
+    "priority": 2
+   },
+   {
+    "name": "The Oculus",
+    "category": "shopping",
+    "durationMinutes": 30,
+    "estimatedCost": 0,
+    "notes": "Architectural marvel designed by Santiago Calatrava next to the One World Trade Center.",
+    "priority": 2
+   },
+   {
+    "name": "Washington Square Park",
+    "category": "rest",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Relax by the central fountain and watch local street performers.",
+    "priority": 2
+   }
   ]
  },
  "places": {
@@ -7200,6 +7596,451 @@
     27.042507,
     88.2668281,
     88.2669281
+   ]
+  },
+  "place|dubai|salt la mer": null,
+  "place|dubai|jumeirah public beach": {
+   "lat": 25.1481136,
+   "lon": 55.1941022,
+   "osmId": "way/89659245",
+   "box": [
+    25.1450901,
+    25.1513207,
+    55.1919106,
+    55.1966476
+   ]
+  },
+  "place|dubai|dubai marina walk": {
+   "lat": 25.0855573,
+   "lon": 55.1476077,
+   "osmId": "way/498031754",
+   "box": [
+    25.0853992,
+    25.0857123,
+    55.1474746,
+    55.1477408
+   ]
+  },
+  "place|dubai|pier 7": {
+   "lat": 25.0762267,
+   "lon": 55.1388292,
+   "osmId": "way/195819043",
+   "box": [
+    25.0760619,
+    25.0763893,
+    55.1386484,
+    55.13901
+   ]
+  },
+  "place|dubai|the palm fountain": {
+   "lat": 25.1255824,
+   "lon": 55.1206697,
+   "osmId": "node/9589437683",
+   "box": [
+    25.1255324,
+    25.1256324,
+    55.1206197,
+    55.1207197
+   ]
+  },
+  "place|dubai|nakheel mall": {
+   "lat": 25.1139813,
+   "lon": 55.1383405,
+   "osmId": "way/104655711",
+   "box": [
+    25.1127411,
+    25.1153101,
+    55.1371413,
+    55.1399251
+   ]
+  },
+  "place|dubai|burj khalifa": {
+   "lat": 25.1970336,
+   "lon": 55.2741329,
+   "osmId": "way/446646206",
+   "box": [
+    25.1963681,
+    25.1977023,
+    55.2734274,
+    55.2749989
+   ]
+  },
+  "place|dubai|dubai fountain": {
+   "lat": 25.1951223,
+   "lon": 55.2751696,
+   "osmId": "relation/15670582",
+   "box": [
+    25.1944333,
+    25.1961766,
+    55.274251,
+    55.2771455
+   ]
+  },
+  "place|dubai|al ustad special kabab": {
+   "lat": 25.2598015,
+   "lon": 55.2988329,
+   "osmId": "node/7025822785",
+   "box": [
+    25.2597515,
+    25.2598515,
+    55.2987829,
+    55.2988829
+   ]
+  },
+  "place|dubai|dubai frame": {
+   "lat": 25.235456,
+   "lon": 55.3003671,
+   "osmId": "way/386649647",
+   "box": [
+    25.2352408,
+    25.2356713,
+    55.2999128,
+    55.3008218
+   ]
+  },
+  "place|dubai|museum of the future": {
+   "lat": 25.2191104,
+   "lon": 55.2819284,
+   "osmId": "relation/23154417",
+   "box": [
+    25.2186092,
+    25.2196037,
+    55.2812882,
+    55.2823127
+   ]
+  },
+  "place|dubai|ravi restaurant": {
+   "lat": 25.286722,
+   "lon": 55.3703512,
+   "osmId": "node/11827111822",
+   "box": [
+    25.286672,
+    25.286772,
+    55.3703012,
+    55.3704012
+   ]
+  },
+  "place|dubai|dubai miracle garden": {
+   "lat": 25.0597235,
+   "lon": 55.2445979,
+   "osmId": "way/309488164",
+   "box": [
+    25.0582645,
+    25.0612057,
+    55.2431624,
+    55.2462569
+   ]
+  },
+  "place|dubai|global village": {
+   "lat": 25.0687531,
+   "lon": 55.3068329,
+   "osmId": "way/360166196",
+   "box": [
+    25.0600229,
+    25.077461,
+    55.2951082,
+    55.3155366
+   ]
+  },
+  "place|dubai|al fahidi historical neighbourhood": {
+   "lat": 25.2642301,
+   "lon": 55.30017,
+   "osmId": "way/542042595",
+   "box": [
+    25.2631664,
+    25.2651976,
+    55.2992339,
+    55.3011756
+   ]
+  },
+  "place|dubai|dubai creek abra ride": null,
+  "place|dubai|arabian tea house restaurant and cafe": null,
+  "place|dubai|jumeirah beach": {
+   "lat": 25.1850059,
+   "lon": 55.223492,
+   "osmId": "way/89654734",
+   "box": [
+    25.1751367,
+    25.1944588,
+    55.2163957,
+    55.2319536
+   ]
+  },
+  "place|dubai|zaroob": {
+   "lat": 25.2135082,
+   "lon": 55.277677,
+   "osmId": "node/5273490734",
+   "box": [
+    25.2134582,
+    25.2135582,
+    55.277627,
+    55.277727
+   ]
+  },
+  "place|dubai|ski dubai": {
+   "lat": 25.1173928,
+   "lon": 55.1981449,
+   "osmId": "way/93632515",
+   "box": [
+    25.1163783,
+    25.118296,
+    55.1972457,
+    55.1999797
+   ]
+  },
+  "destination|new york city": {
+   "lat": 40.7127281,
+   "lon": -74.0060152,
+   "osmId": "relation/175905",
+   "box": [
+    40.476578,
+    40.91763,
+    -74.258843,
+    -73.700233
+   ]
+  },
+  "place|new york city|grand central terminal": {
+   "lat": 40.7526944,
+   "lon": -73.977253,
+   "osmId": "way/265947358",
+   "box": [
+    40.751981,
+    40.7533155,
+    -73.9781878,
+    -73.9763618
+   ]
+  },
+  "place|new york city|new york public library": {
+   "lat": 40.7533445,
+   "lon": -73.9821524,
+   "osmId": "way/265302076",
+   "box": [
+    40.7525994,
+    40.7538369,
+    -73.9829827,
+    -73.9815082
+   ]
+  },
+  "place|new york city|bryant park": {
+   "lat": 40.7537509,
+   "lon": -73.9835428,
+   "osmId": "way/22727025",
+   "box": [
+    40.7528464,
+    40.7546551,
+    -73.984804,
+    -73.9822727
+   ]
+  },
+  "place|new york city|joe's pizza": {
+   "lat": 40.7305674,
+   "lon": -74.002092,
+   "osmId": "node/931799207",
+   "box": [
+    40.7305174,
+    40.7306174,
+    -74.002142,
+    -74.002042
+   ]
+  },
+  "place|new york city|central park": {
+   "lat": 40.7827725,
+   "lon": -73.9653627,
+   "osmId": "way/427818536",
+   "box": [
+    40.7647275,
+    40.8003135,
+    -73.9814075,
+    -73.9496061
+   ]
+  },
+  "place|new york city|the metropolitan museum of art": {
+   "lat": 40.7794396,
+   "lon": -73.9633825,
+   "osmId": "relation/3698894",
+   "box": [
+    40.7778736,
+    40.78092,
+    -73.9651438,
+    -73.9616917
+   ]
+  },
+  "place|new york city|the loeb boathouse": null,
+  "place|new york city|washington square park": {
+   "lat": 40.7308955,
+   "lon": -73.9976,
+   "osmId": "way/22899302",
+   "box": [
+    40.7296307,
+    40.7321463,
+    -73.9995207,
+    -73.9956656
+   ]
+  },
+  "place|new york city|strand bookstore": {
+   "lat": 40.7332796,
+   "lon": -73.9909401,
+   "osmId": "node/999934639",
+   "box": [
+    40.7332296,
+    40.7333296,
+    -73.9909901,
+    -73.9908901
+   ]
+  },
+  "place|new york city|katz's delicatessen": {
+   "lat": 40.7223431,
+   "lon": -73.987353,
+   "osmId": "node/1915398676",
+   "box": [
+    40.7222931,
+    40.7223931,
+    -73.987403,
+    -73.987303
+   ]
+  },
+  "place|new york city|battery park": {
+   "lat": 40.702786,
+   "lon": -74.0157731,
+   "osmId": "way/5029111",
+   "box": [
+    40.7008491,
+    40.7047796,
+    -74.017674,
+    -74.013876
+   ]
+  },
+  "place|new york city|wall street": {
+   "lat": 40.7047148,
+   "lon": -74.0068521,
+   "osmId": "way/524610938",
+   "box": [
+    40.7042528,
+    40.7051798,
+    -74.0074068,
+    -74.0062946
+   ]
+  },
+  "place|new york city|9/11 memorial & museum": {
+   "lat": 40.7114527,
+   "lon": -74.0126703,
+   "osmId": "way/278033604",
+   "box": [
+    40.7112698,
+    40.7116422,
+    -74.0131352,
+    -74.0123483
+   ]
+  },
+  "place|new york city|eataly nyc downtown": null,
+  "place|new york city|times square": {
+   "lat": 40.7570095,
+   "lon": -73.9859724,
+   "osmId": "relation/14942838",
+   "box": [
+    40.7558313,
+    40.7591362,
+    -73.9870666,
+    -73.9845108
+   ]
+  },
+  "place|new york city|empire state building": {
+   "lat": 40.7484421,
+   "lon": -73.9856589,
+   "osmId": "way/34633854",
+   "box": [
+    40.7479255,
+    40.7489585,
+    -73.9865012,
+    -73.9848166
+   ]
+  },
+  "place|new york city|statue of liberty": {
+   "lat": 40.6892532,
+   "lon": -74.0445482,
+   "osmId": "way/32965412",
+   "box": [
+    40.6888049,
+    40.6896741,
+    -74.0451069,
+    -74.0439637
+   ]
+  },
+  "place|new york city|brooklyn bridge": {
+   "lat": 40.7062175,
+   "lon": -73.9970208,
+   "osmId": "way/375157262",
+   "box": [
+    40.7021781,
+    40.7092045,
+    -74.0007914,
+    -73.9919219
+   ]
+  },
+  "place|new york city|chelsea market": {
+   "lat": 40.7420513,
+   "lon": -74.0048973,
+   "osmId": "node/1272608999",
+   "box": [
+    40.7420013,
+    40.7421013,
+    -74.0049473,
+    -74.0048473
+   ]
+  },
+  "place|new york city|the high line": {
+   "lat": 40.7477038,
+   "lon": -74.0048912,
+   "osmId": "relation/7141751",
+   "box": [
+    40.7394351,
+    40.7564702,
+    -74.0083229,
+    -73.999585
+   ]
+  },
+  "place|new york city|levain bakery": {
+   "lat": 40.7815243,
+   "lon": -73.9792638,
+   "osmId": "node/5486925807",
+   "box": [
+    40.7814743,
+    40.7815743,
+    -73.9793138,
+    -73.9792138
+   ]
+  },
+  "place|new york city|top of the rock": {
+   "lat": 40.7590344,
+   "lon": -73.9793952,
+   "osmId": "node/5844051585",
+   "box": [
+    40.7589844,
+    40.7590844,
+    -73.9794452,
+    -73.9793452
+   ]
+  },
+  "place|new york city|shake shack": {
+   "lat": 40.7494619,
+   "lon": -73.9756547,
+   "osmId": "node/3830892127",
+   "box": [
+    40.7494119,
+    40.7495119,
+    -73.9757047,
+    -73.9756047
+   ]
+  },
+  "place|new york city|the oculus": {
+   "lat": 40.7115549,
+   "lon": -74.0114199,
+   "osmId": "way/278033606",
+   "box": [
+    40.7112064,
+    40.7118779,
+    -74.0119529,
+    -74.0108913
    ]
   }
  }

@@ -111,6 +111,8 @@ const createDayScorer = (places, keepAll) => {
     return {
       score: value - route.minutes - CROWDING * stops.length ** 2 - OVERTIME * overtime,
       order: route.order,
+      travel: route.minutes,
+      overtime,
     };
   };
 
@@ -288,6 +290,18 @@ const optimize = ({ places, days, budget = Infinity, initialDays }) => {
   }
 
   restore(best);
+
+  // The score also rewards evenly filled days, which can cost extra travel. When
+  // re-planning a trip, only accept more travel if it shortens days that are too long.
+  // Otherwise keep the same stops on each day and just put them in the best order.
+  if (keepAll) {
+    const total = (dayPlans, key) =>
+      activeDays.reduce((sum, day) => sum + scoreOf(dayPlans[day])[key], 0);
+
+    const addsTravel = total(plan, "travel") > total(initialDays, "travel");
+    const cutsOvertime = total(plan, "overtime") < total(initialDays, "overtime");
+    if (addsTravel && !cutsOvertime) restore({ ...best, plan: initialDays });
+  }
 
   return {
     days: plan.map((stops) => scoreOf(stops).order.map((i) => places[i])),

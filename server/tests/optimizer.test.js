@@ -1,6 +1,11 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { optimize, findShortestRoute, DAY_LIMIT_MINUTES } = require("../services/optimizer");
+const {
+  optimize,
+  findShortestRoute,
+  createRandom,
+  DAY_LIMIT_MINUTES,
+} = require("../services/optimizer");
 const { routeMinutes } = require("../services/travel");
 const { runSmallTrips } = require("../eval/benchmark-optimizer");
 const { place } = require("./helpers");
@@ -80,6 +85,24 @@ test("re-planning keeps every stop, keeps free days, and cuts travel", () => {
   assert.equal(days[1].length, 0);
   assert.deepEqual(names(days.flat()).sort(), names(places).sort());
   assert.ok(routeMinutes(days[0]) + routeMinutes(days[2]) < before);
+});
+
+test("re-planning never adds travel unless a day is too long", () => {
+  const random = createRandom(5);
+
+  for (let trip = 0; trip < 40; trip += 1) {
+    const places = Array.from({ length: 8 }, (_, i) =>
+      at(`P${i}`, 15 + random() * 0.4, 73.8 + random() * 0.4, { durationMinutes: 30 })
+    );
+    const initialDays = [[0, 1, 2, 3, 4, 5], [6, 7]]; // uneven on purpose
+    const travel = (days) => days.reduce((sum, day) => sum + routeMinutes(day), 0);
+    const before = initialDays.map((day) => day.map((i) => places[i]));
+    const tooLong = before.some((day) => day.length * 30 + routeMinutes(day) > DAY_LIMIT_MINUTES);
+
+    const { days } = optimize({ places, initialDays });
+    assert.equal(days.flat().length, places.length);
+    if (!tooLong) assert.ok(travel(days) <= travel(before));
+  }
 });
 
 test("matches the best possible plan on small trips", () => {

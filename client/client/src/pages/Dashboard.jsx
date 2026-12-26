@@ -161,10 +161,14 @@ function Dashboard() {
       "optimize",
       "/api/ai/optimize",
       { destination: form.destination, itinerary: toPayload(itinerary) },
-      ({ travelMinutes: { before, after } }) =>
-        after < before
-          ? `Estimated travel between stops: ${before} min before, ${after} min now.`
-          : "This is already the best order we could find."
+      ({ travelMinutes: { before, after } }) => {
+        if (after === before) return "No shorter route found, so travel time stays the same.";
+
+        const change = `Estimated travel between stops: ${before} min before, ${after} min now.`;
+        return after < before
+          ? change
+          : `${change} Some days were over 10 hours, so stops were spread out.`;
+      }
     );
 
   const editTrip = (trip) => {
