@@ -11,9 +11,11 @@ export function NewTrip() {
     <>
       <title>Plan a trip | TravelSphere</title>
       <Navbar />
-      <main className="page">
-        <Link to="/trips" className="back-link">All trips</Link>
-        <h1>Plan a trip</h1>
+      <main className="page form-page">
+        <header className="form-header">
+          <h1>Plan a trip</h1>
+          <Link to="/trips">All trips</Link>
+        </header>
         <TripForm start={start} />
       </main>
     </>
@@ -28,9 +30,11 @@ export function EditTrip() {
     <>
       <title>Edit trip | TravelSphere</title>
       <Navbar />
-      <main className="page">
-        <Link to={`/trips/${id}`} className="back-link">Back without saving</Link>
-        <h1>Edit trip</h1>
+      <main className="page form-page">
+        <header className="form-header">
+          <h1>Edit trip</h1>
+          <Link to={`/trips/${id}`}>Back without saving</Link>
+        </header>
         {!trip && !error && <p>Loading this trip...</p>}
         {error && <div className="message error" role="alert">{error}</div>}
         {trip && <TripForm key={id} trip={trip} />}

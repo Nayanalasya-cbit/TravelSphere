@@ -2,6 +2,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const ApiError = require("../utils/ApiError");
+const passwordReset = require("../services/passwordReset");
 const toUserDto = require("../utils/userDto");
 
 // New emails are stored in lowercase. Older accounts may contain capitals,
@@ -48,4 +49,31 @@ const loginUser = async (req, res) => {
   res.status(200).json({ message: "Login successful", token });
 };
 
-module.exports = { registerUser, loginUser };
+const forgotPassword = async (req, res) => {
+  passwordReset.assertEmailIsConfigured();
+
+  // Answer first and do the work afterwards. The reply and its timing are then
+  // the same for every address, so nobody can test which emails have accounts.
+  res.status(200).json({
+    message:
+      "If an account exists with this email, a reset link has been sent. Please check your inbox and spam folder.",
+    // Only on a laptop without email. Never tells whether the account exists.
+    linkIsInTerminal: passwordReset.printsLinks(),
+  });
+
+  try {
+    const user = await findUserByEmail(req.body.email);
+    if (user) await passwordReset.sendResetLink(user);
+    else console.log("Password reset requested, but no account uses that email.");
+  } catch (error) {
+    console.error("Password reset email FAILED:", error.message);
+  }
+};
+
+const resetPassword = async (req, res) => {
+  await passwordReset.resetPassword(req.body);
+
+  res.status(200).json({ message: "Password changed. You can log in now." });
+};
+
+module.exports = { registerUser, loginUser, forgotPassword, resetPassword };

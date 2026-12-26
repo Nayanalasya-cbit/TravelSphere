@@ -86,6 +86,28 @@ const tripSchema = new mongoose.Schema(
       default: "",
     },
 
+    // Photographer and licence, for photos chosen from Wikimedia Commons.
+    imageCredit: {
+      type: new mongoose.Schema(
+        { author: String, license: String, licenseUrl: String, pageUrl: String },
+        { _id: false }
+      ),
+      default: null,
+    },
+
+    // The trip's scrapbook. Kept out of trip lists, see getMyTrips.
+    photos: [
+      {
+        url: { type: String, required: true },
+        publicId: { type: String, required: true }, // needed to delete it from Cloudinary
+        caption: { type: String, default: "", trim: true },
+        addedAt: { type: Date, default: Date.now },
+      },
+    ],
+
+    // Who shares the costs. Only names: they don't need an account.
+    members: [{ name: { type: String, required: true, trim: true } }],
+
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

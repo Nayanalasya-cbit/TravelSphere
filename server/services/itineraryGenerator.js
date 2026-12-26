@@ -4,7 +4,9 @@ const ApiError = require("../utils/ApiError");
 const { optimize } = require("./optimizer");
 const { routeMinutes } = require("./travel");
 
-const LOOKUP_BUDGET_MS = 45_000; // about 40 places at one per second
+// The most a user waits for map lookups. Places are looked up in order of importance,
+// so what is left unchecked is what matters least. The next plan finds more in the cache.
+const LOOKUP_BUDGET_MS = 15_000;
 const MIN_CONFIRMED_PER_DAY = 2;
 const MAX_TITLE_LENGTH = 100;
 
@@ -48,13 +50,26 @@ const createItineraryGenerator = ({
 }) => {
   // -> { itinerary, skipped: [{ name, reason: "not_found" | "not_checked" | "no_room" }] }
   const generateItinerary = async (request) => {
+    const start = Date.now();
+
+    // Ask both at once. An unknown destination still fails right away.
+    const suggesting = suggestPlaces(request);
+    suggesting.catch(() => {}); // handled below, unless the destination fails first
     const center = await findDestination(geocoder, request.destination);
-    const suggestions = await suggestPlaces(request);
+    const suggestions = (await suggesting).toSorted((a, b) => b.priority - a.priority);
+    const suggestedAt = Date.now();
+
     const lookups = await geocoder.locatePlaces(
       request.destination,
       center,
       suggestions.map((place) => place.name),
       lookupBudgetMs
+    );
+
+    const seconds = (ms) => (ms / 1000).toFixed(1);
+    console.log(
+      `Planned ${request.days} day(s): AI ${seconds(suggestedAt - start)} s, ` +
+        `map ${seconds(Date.now() - suggestedAt)} s for ${suggestions.length} places`
     );
 
     const confirmed = [];

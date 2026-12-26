@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ItineraryEditor from "./ItineraryEditor";
 import MapPanel from "./MapPanel";
-import PhotoPicker from "./PhotoPicker";
+import PhotoChooser from "./PhotoChooser";
 import SuggestField from "./SuggestField";
+import TripPreview from "./TripPreview";
 import api, { getErrorMessage } from "../api/client";
-import { uploadImage, IMAGE_TYPES } from "../api/uploadImage";
 import {
   CURRENCIES,
   MAX_AI_DAYS,
@@ -15,14 +15,19 @@ import {
   totalCost,
 } from "../utils/itinerary";
 import { cityOf } from "../utils/places";
+import { plural } from "../utils/planner";
+import { NO_PHOTOS, saveCover, saveToScrapbook } from "../utils/tripPhotos";
 
 // Gemini plus one map lookup per second for new places.
 const PLANNING_TIMEOUT_MS = 180_000;
 
 const describeIdeas = (city) => [
-  `The main sights of ${city}, good food and time to wander.`,
-  `${city} at an easy pace, with long lunches and no early mornings.`,
-  `First time in ${city}, so the famous places come first.`,
+  { label: "Main sights", text: `The main sights of ${city}, good food and time to wander.` },
+  {
+    label: "Easy pace",
+    text: `${city} at an easy pace, with long lunches and no early mornings.`,
+  },
+  { label: "First visit", text: `First time in ${city}, so the famous places come first.` },
 ];
 
 // Creates a trip, or edits the one passed in. start can fill in some fields of a new one.
@@ -37,9 +42,13 @@ function TripForm({ trip, start }) {
     currency: trip?.currency ?? start?.currency ?? "INR",
     days: trip?.days ?? start?.days ?? "",
   });
-  const [photo, setPhoto] = useState(null); // { file, previewUrl } or { found }
+  const [photos, setPhotos] = useState(NO_PHOTOS);
   const [photoPlace, setPhotoPlace] = useState(""); // what the photo finder shows
   const [itinerary, setItinerary] = useState(trip?.itinerary ?? start?.itinerary ?? null);
+  // Only for the budget check. Who shares the costs is set on the trip page.
+  const [travellers, setTravellers] = useState(
+    String(start?.travellers ?? (trip?.members?.length || 1))
+  );
   const [openStop, setOpenStop] = useState(null);
 
   const [saving, setSaving] = useState(false);
@@ -51,9 +60,6 @@ function TripForm({ trip, start }) {
 
   // Planning blocks saving, so a late answer can't be lost or half saved.
   const isBusy = saving || planning !== null;
-
-  const previewUrl = photo?.previewUrl;
-  useEffect(() => () => previewUrl && URL.revokeObjectURL(previewUrl), [previewUrl]);
 
   const editItinerary = (changed) => {
     setItinerary(changed);
@@ -88,11 +94,6 @@ function TripForm({ trip, start }) {
   const pickInDescription = (place, start) =>
     setField("description", `${form.description.slice(0, start)}${cityOf(place)}`);
 
-  const choosePhoto = (e) => {
-    const [file] = e.target.files;
-    setPhoto(file ? { file, previewUrl: URL.createObjectURL(file) } : null);
-  };
-
   const saveTrip = async (e) => {
     e.preventDefault();
     setFormError("");
@@ -112,22 +113,21 @@ function TripForm({ trip, start }) {
         budget: Number(form.budget),
         days: Number(form.days),
         itinerary: itinerary && toPayload(itinerary), // null means "no plan"
+        // Empty without a new photo, which tells the server to keep the current one.
+        ...(await saveCover(photos)),
       };
-
-      // Send image only when a new photo was chosen.
-      // Leaving it out tells the server to keep the current one.
-      if (photo?.file) payload.image = await uploadImage(photo.file);
-      if (photo?.found) {
-        const copied = await api.post("/api/photos/import", { title: photo.found.title });
-        payload.image = copied.data.imageUrl;
-        payload.imageCredit = copied.data.credit;
-      }
 
       const res = trip
         ? await api.put(`/api/trips/${trip._id}`, payload)
         : await api.post("/api/trips", payload);
 
-      navigate(`/trips/${res.data.trip._id}`);
+      const tripId = res.data.trip._id;
+      const failed = await saveToScrapbook(tripId, photos);
+      navigate(`/trips/${tripId}`, {
+        state: failed > 0 && {
+          notice: `The trip is saved, but ${plural(failed, "photo")} couldn't be uploaded. Add ${failed === 1 ? "it" : "them"} again in the scrapbook.`,
+        },
+      });
     } catch (err) {
       setFormError(getErrorMessage(err, "Could not save the trip."));
       setSaving(false);
@@ -205,8 +205,13 @@ function TripForm({ trip, start }) {
   const daysMismatch = itinerary && Number(form.days) !== itinerary.days.length;
   const cost = itinerary ? totalCost(itinerary) : 0;
   const isOverBudget = Number(form.budget) > 0 && cost > Number(form.budget);
-  const shownPhoto = previewUrl || photo?.found?.thumbUrl || trip?.image;
   const city = cityOf(form.destination).trim();
+
+  const summary = [
+    form.title.trim() || (city ? `Trip to ${city}` : "New trip"),
+    Number(form.days) > 0 && plural(Number(form.days), "day"),
+    Number(form.budget) > 0 && formatMoney(form.budget, form.currency),
+  ].filter(Boolean);
 
   let saveLabel = trip ? "Save changes" : "Save trip";
   if (saving) saveLabel = "Saving...";
@@ -216,24 +221,25 @@ function TripForm({ trip, start }) {
       <section className="trip-form-details" aria-labelledby="details-title">
         <h2 id="details-title">Details</h2>
 
-        <SuggestField
-          label="Trip name"
-          value={form.title}
-          onChange={(value) => setField("title", value)}
-          onPick={pickInTitle}
-          maxLength={120}
-          required
-        />
-
-        <SuggestField
-          label="Destination"
-          hint="A city or region, such as Goa or Kyoto"
-          value={form.destination}
-          onChange={(value) => setField("destination", value)}
-          onPick={pickDestination}
-          maxLength={120}
-          required
-        />
+        <div className="field-pair">
+          <SuggestField
+            label="Trip name"
+            value={form.title}
+            onChange={(value) => setField("title", value)}
+            onPick={pickInTitle}
+            maxLength={120}
+            required
+          />
+          <SuggestField
+            label="Destination"
+            placeholder="Goa or Kyoto"
+            value={form.destination}
+            onChange={(value) => setField("destination", value)}
+            onPick={pickDestination}
+            maxLength={120}
+            required
+          />
+        </div>
 
         <div className="field-row">
           <label className="field">
@@ -292,52 +298,28 @@ function TripForm({ trip, start }) {
         />
         {city && !form.description && (
           <div className="ideas">
-            <p className="hint">Or start with one of these:</p>
-            {describeIdeas(city).map((idea) => (
+            <span className="hint">Fill in for me:</span>
+            {describeIdeas(city).map(({ label, text }) => (
               <button
-                key={idea}
+                key={label}
                 type="button"
-                className="text-button"
-                onClick={() => setField("description", idea)}
+                className="chip"
+                onClick={() => setField("description", text)}
               >
-                {idea}
+                {label}
               </button>
             ))}
           </div>
         )}
 
-        <label className="field">
-          Photo (optional)
-          {shownPhoto && <img src={shownPhoto} alt="" className="photo-preview" />}
-          <input
-            key={photo?.found?.title} // choosing a found photo empties the file box
-            type="file"
-            accept={IMAGE_TYPES}
-            onChange={choosePhoto}
-          />
-          <small>
-            {trip?.image ? "Leave empty to keep the current photo." : "Upload your own, or find one below."}
-          </small>
-        </label>
-
-        {photoPlace ? (
-          <PhotoPicker
-            key={photoPlace}
-            place={photoPlace}
-            selectedTitle={photo?.found?.title}
-            onSelect={(found) => setPhoto(found && { found })}
-          />
-        ) : (
-          city && (
-            <button
-              type="button"
-              className="button secondary"
-              onClick={() => setPhotoPlace(form.destination.trim())}
-            >
-              See photos of {city}
-            </button>
-          )
-        )}
+        <PhotoChooser
+          photos={photos}
+          onChange={setPhotos}
+          currentImage={trip?.image}
+          searchPlace={photoPlace}
+          city={city}
+          onSearch={() => setPhotoPlace(form.destination.trim())}
+        />
       </section>
 
       <section className="trip-form-plan" aria-labelledby="plan-title">
@@ -357,13 +339,6 @@ function TripForm({ trip, start }) {
             </button>
           )}
         </div>
-
-        {!itinerary && (
-          <p>
-            Get a day-by-day plan with every place checked on the map. You can also save the
-            trip now and plan later.
-          </p>
-        )}
 
         <div className="button-row">
           <button
@@ -387,7 +362,8 @@ function TripForm({ trip, start }) {
         </div>
         {!canGenerate && (
           <p className="hint">
-            Fill in the destination, budget and days first. Plans cover up to {MAX_AI_DAYS} days.
+            To plan your days, fill in the destination, days and budget first. Plans cover up to{" "}
+            {MAX_AI_DAYS} days. You can also save now and plan later.
           </p>
         )}
 
@@ -419,6 +395,18 @@ function TripForm({ trip, start }) {
           </div>
         )}
 
+        {!itinerary && (
+          <TripPreview
+            destination={form.destination}
+            budget={form.budget}
+            days={form.days}
+            currency={form.currency}
+            travellers={travellers}
+            onChangeTravellers={setTravellers}
+            onPickDestination={pickDestination}
+          />
+        )}
+
         {itinerary && (
           <>
             <p className={isOverBudget ? "message warning" : ""}>
@@ -439,6 +427,7 @@ function TripForm({ trip, start }) {
       </section>
 
       <div className="save-bar">
+        <p className="save-summary">{summary.join(" • ")}</p>
         {daysMismatch && (
           <p className="message warning" role="alert">
             The plan has {itinerary.days.length} day(s) but the trip has {form.days || "no"}{" "}

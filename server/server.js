@@ -6,7 +6,13 @@ const tripRoutes = require("./routes/tripRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const userRoutes = require("./routes/userRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const photoRoutes = require("./routes/photoRoutes");
+const plannerRoutes = require("./routes/plannerRoutes");
+const destinationRoutes = require("./routes/destinationRoutes");
+const guideRoutes = require("./routes/guideRoutes");
+const weatherRoutes = require("./routes/weatherRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
+const { logEmailStatus } = require("./services/passwordReset");
 const cors = require("cors");
 
 const missingEnv = ["MONGO_URL", "JWT_SECRET"].filter((name) => !process.env[name]);
@@ -32,6 +38,11 @@ app.use("/api/trips", tripRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/photos", photoRoutes);
+app.use("/api/planner", plannerRoutes);
+app.use("/api/destinations", destinationRoutes);
+app.use("/api/guides", guideRoutes);
+app.use("/api/weather", weatherRoutes);
 
 mongoose.connect(process.env.MONGO_URL)
   .then(() => console.log("MongoDB connected"))
@@ -48,5 +59,6 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
+  logEmailStatus();
   console.log(`Server running on port ${PORT}`);
 });

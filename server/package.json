@@ -9,6 +9,8 @@
     "verify": "node scripts/verify-phase1.mjs",
     "verify:2a": "node scripts/verify-phase2a.mjs",
     "verify:2b": "node scripts/verify-phase2b.mjs",
+    "verify:auth": "node scripts/verify-auth.mjs",
+    "email:test": "node scripts/test-email.js",
     "benchmark": "node eval/benchmark-optimizer.js",
     "eval": "node eval/run.js"
   },

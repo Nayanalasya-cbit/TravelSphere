@@ -51,6 +51,12 @@ export function searchPlaces(places, query) {
   return [...starts, ...contains].slice(0, MAX_SUGGESTIONS);
 }
 
+// "kerala" or "Kerala, India" -> "Kerala, India". undefined for anything else.
+export function findPlace(places, text) {
+  const key = simplify(text.trim());
+  return places.find((place) => place.key === key || place.key.split(",")[0] === key)?.label;
+}
+
 // "Paris, France" -> "Paris"
 export const cityOf = (place) => place.split(",")[0];
 

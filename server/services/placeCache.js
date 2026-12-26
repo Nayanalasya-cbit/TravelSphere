@@ -14,9 +14,7 @@ const getMany = async (keys) => {
   return new Map(saved.map(({ key, result }) => [key, result ?? null]));
 };
 
-const set = async (key, result) => {
-  const days = result ? FOUND_DAYS : NOT_FOUND_DAYS;
-
+const set = async (key, result, days = result ? FOUND_DAYS : NOT_FOUND_DAYS) => {
   await Place.updateOne(
     { key },
     { $set: { result, expiresAt: new Date(Date.now() + days * DAY_MS) } },

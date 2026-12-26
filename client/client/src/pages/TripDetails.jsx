@@ -22,7 +22,7 @@ function TripDetails() {
   const [deleteError, setDeleteError] = useState("");
 
   // Links such as /trips/1#scrapbook can only scroll once the trip has loaded.
-  const { hash } = useLocation();
+  const { hash, state } = useLocation();
   const isLoaded = Boolean(trip);
   useEffect(() => {
     if (isLoaded && hash) document.querySelector(hash)?.scrollIntoView();
@@ -88,6 +88,9 @@ function TripDetails() {
               )}
             </header>
 
+            {state?.notice && (
+              <div className="message warning page-message" role="status">{state.notice}</div>
+            )}
             {deleteError && <div className="message error page-message" role="alert">{deleteError}</div>}
 
             <div className="trip-bar">
@@ -122,6 +125,12 @@ function TripDetails() {
                 >
                   Open in Google Maps
                 </a>
+                <Link
+                  to={`/guide?place=${encodeURIComponent(trip.destination)}`}
+                  className="button secondary"
+                >
+                  Weather and local guide
+                </Link>
                 <button
                   type="button"
                   className="text-button danger"
@@ -138,8 +147,7 @@ function TripDetails() {
                   <ItineraryView itinerary={trip.itinerary} currency={trip.currency} />
                   <p className="hint">
                     Costs are estimates. Unless a stop says otherwise, they are for one traveller, without
-                    hotels or getting there.
-                    Travel times are rough.
+                    hotels or getting there. Times are rough and start at 9 AM.
                   </p>
                 </div>
                 <MapPanel itinerary={trip.itinerary} />
@@ -162,6 +170,7 @@ function TripDetails() {
               tripId={trip._id}
               budget={trip.budget}
               currency={trip.currency ?? "INR"}
+              initialMembers={trip.members ?? []}
             />
           </>
         )}

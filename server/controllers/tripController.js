@@ -1,5 +1,7 @@
+const Expense = require("../models/Expense");
 const Trip = require("../models/Trip");
 const ApiError = require("../utils/ApiError");
+const { removeImages } = require("../services/imageStore");
 
 const UPDATABLE_FIELDS = [
   "title",
@@ -9,6 +11,7 @@ const UPDATABLE_FIELDS = [
   "currency",
   "days",
   "image",
+  "imageCredit",
   "itinerary",
 ];
 
@@ -26,15 +29,24 @@ const findOwnedTrip = async (tripId, userId) => {
 
   if (!trip) throw new ApiError(404, "Trip not found");
   if (String(trip.createdBy) !== userId) {
-    throw new ApiError(403, "You can only change your own trips");
+    throw new ApiError(403, "You can only open your own trips");
   }
 
   return trip;
 };
 
 const createTrip = async (req, res) => {
-  const { title, destination, description, budget, currency, days, image, itinerary } =
-    req.body;
+  const {
+    title,
+    destination,
+    description,
+    budget,
+    currency,
+    days,
+    image,
+    imageCredit,
+    itinerary,
+  } = req.body;
 
   assertItineraryFits({ itinerary, days });
 
@@ -46,6 +58,7 @@ const createTrip = async (req, res) => {
     currency,
     days,
     image,
+    imageCredit,
     itinerary,
     createdBy: req.user.id,
   });
@@ -54,13 +67,20 @@ const createTrip = async (req, res) => {
 };
 
 const getMyTrips = async (req, res) => {
-  const trips = await Trip.find({ createdBy: req.user.id });
+  const trips = await Trip.find({ createdBy: req.user.id }).select("-photos");
 
   res.status(200).json(trips);
 };
 
+const getTrip = async (req, res) => {
+  res.status(200).json(await findOwnedTrip(req.params.id, req.user.id));
+};
+
 const updateTrip = async (req, res) => {
   const trip = await findOwnedTrip(req.params.id, req.user.id);
+
+  // A new photo never keeps the credit of the old one.
+  if (req.body.image !== undefined) trip.imageCredit = null;
 
   // Copy only allowed fields. Anything left out, such as image, keeps its value.
   for (const field of UPDATABLE_FIELDS) {
@@ -75,6 +95,8 @@ const updateTrip = async (req, res) => {
 const deleteTrip = async (req, res) => {
   const trip = await findOwnedTrip(req.params.id, req.user.id);
   await trip.deleteOne();
+  await Expense.deleteMany({ tripId: trip._id });
+  await removeImages(trip.photos.map(({ publicId }) => publicId));
 
   res.status(200).json({ message: "Trip deleted successfully" });
 };
@@ -82,6 +104,8 @@ const deleteTrip = async (req, res) => {
 module.exports = {
   createTrip,
   getMyTrips,
+  getTrip,
   updateTrip,
   deleteTrip,
+  findOwnedTrip,
 };

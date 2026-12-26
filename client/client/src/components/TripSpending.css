@@ -59,6 +59,117 @@
   color: var(--muted);
 }
 
+.expense-split {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 12px 28px;
+}
+
+.expense-split .field {
+  flex: 0 1 220px;
+}
+
+.expense-split fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 10px 20px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.expense-split legend {
+  padding: 0;
+  margin-bottom: 14px;
+  font-weight: 650;
+}
+
+.expense-split fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expense-split [type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0 0 3px;
+  accent-color: var(--green);
+}
+
+.split-bill {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.split-bill h3 {
+  font-size: 1.1875rem;
+}
+
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.members li {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  border-radius: var(--radius);
+  background: var(--ground);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.members button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--red);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.member-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.member-form .field {
+  flex: 0 1 320px;
+}
+
+.payments {
+  max-width: 560px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.payments li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px 10px;
+  border-left: 5px solid var(--yellow);
+  margin-bottom: 8px;
+  background: var(--ground);
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 600px) {
   .spending {
     padding: 18px;

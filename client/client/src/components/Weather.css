@@ -1,0 +1,48 @@
+.weather {
+  display: grid;
+  gap: 12px;
+}
+
+.weather ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.weather li {
+  display: grid;
+  padding: 10px 6px 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  line-height: 1.35;
+}
+
+.weather li.best {
+  border-color: var(--green);
+  background: #dcebe3;
+}
+
+.weather li[aria-current] {
+  outline: 3px solid var(--yellow);
+}
+
+.trip-preview .weather ul {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .trip-preview .weather ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.weather abbr {
+  text-decoration: none;
+}
+
+.weather small {
+  color: var(--muted);
+}

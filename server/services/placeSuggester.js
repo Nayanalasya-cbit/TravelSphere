@@ -20,7 +20,7 @@ const RESPONSE_SCHEMA = {
           priority: { type: "integer", description: "5 = must see, 1 = optional" },
           durationMinutes: { type: "integer" },
           estimatedCost: { type: "number" },
-          notes: { type: "string", description: "One practical tip, under 150 characters" },
+          notes: { type: "string", description: "One practical tip, under 90 characters" },
         },
         required: ["name", "category", "priority", "durationMinutes", "estimatedCost", "notes"],
       },

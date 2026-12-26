@@ -1,5 +1,12 @@
 const { z } = require("zod");
-const { CATEGORIES, CURRENCIES } = require("../utils/constants");
+const {
+  CATEGORIES,
+  CURRENCIES,
+  PLACE_CATEGORIES,
+  PLACE_TAGS,
+  DIETS,
+  EXPENSE_CATEGORIES,
+} = require("../utils/constants");
 
 const CLOUDINARY_PREFIX = "https://res.cloudinary.com/";
 
@@ -74,19 +81,215 @@ const imageUrl = z
   .url({ error: "Image must be a valid URL" })
   .startsWith(CLOUDINARY_PREFIX, "Image must be uploaded through TravelSphere");
 
+const httpsUrl = (prefix) => z.url().startsWith(prefix).max(1000);
+
+const imageCredit = z.strictObject({
+  author: z.string().max(120),
+  license: z.string().max(60),
+  licenseUrl: z.union([z.literal(""), httpsUrl("https://")]),
+  pageUrl: httpsUrl("https://commons.wikimedia.org/"),
+});
+
+const searchPhotosSchema = z.strictObject({ destination: text("Destination", 120) });
+
+const importPhotoSchema = z.strictObject({
+  title: z
+    .string({ error: "Choose a photo" })
+    .max(300, "Choose a photo")
+    .regex(/^File:[^|]+$/, "Choose a photo"),
+});
+
+// Prices for one thing at three levels, cheapest first.
+const costLevels = z
+  .object({
+    budget: z.number().min(0),
+    standard: z.number().min(0),
+    luxury: z.number().min(0).max(1_000_000_000),
+  })
+  .refine(
+    ({ budget: low, standard, luxury }) => low <= standard && standard <= luxury,
+    "budget must be the lowest amount and luxury the highest"
+  );
+
+const costs = {
+  transport: costLevels,
+  stay: costLevels,
+  food: costLevels,
+  localTransport: costLevels,
+  activities: costLevels,
+};
+
+const month = z
+  .number({ error: "Choose a month" })
+  .int("Choose a month")
+  .min(1, "Choose a month")
+  .max(12, "Choose a month");
+
+// AI answers: what the model returned, checked before any maths.
+const costProfileSchema = z.object({
+  ...costs,
+  transportMode: z.string().trim().min(1).max(60),
+  offSeason: z.object({
+    months: z.array(month).max(12),
+    savingPercent: z.number().min(0).max(60),
+  }),
+  nearby: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(120),
+        dailyCostPercent: z.number().min(10).max(100),
+        reason: z.string().trim().max(200),
+      })
+    )
+    .transform((places) => places.slice(0, 3)),
+});
+
+const suggestedDestinationSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  reason: z.string().trim().max(200),
+  ...costs,
+});
+
+const travellers = z
+  .number({ error: "Enter the number of travellers" })
+  .int("Travellers must be a whole number")
+  .min(1, "At least 1 traveller")
+  .max(20, "At most 20 travellers");
+
+const estimateSchema = z
+  .strictObject({
+    origin: text("Starting place", 120),
+    destination: text("Destination", 120),
+    currency,
+    travellers,
+    month: month.optional(),
+    budget: budget.optional(),
+    days: days.optional(),
+  })
+  .refine(
+    (request) => request.budget !== undefined || request.days !== undefined,
+    "Enter a budget, a number of days, or both"
+  );
+
+const discoverSchema = z.strictObject({
+  origin: text("Starting place", 120),
+  currency,
+  travellers,
+  month: month.optional(),
+  budget,
+  days,
+});
+
+const shortText = (max) => z.string().trim().transform((value) => value.slice(0, max));
+
+// AI answer: one place inside a destination.
+const subPlaceSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  category: z.enum(PLACE_CATEGORIES),
+  vibe: shortText(120),
+  highlights: z.array(shortText(60)).transform((items) => items.slice(0, 4)),
+  avgDailyCost: z.number().min(100).max(200_000),
+  recommendedDays: z.number().int().min(1).max(7),
+  bestSeason: shortText(40),
+  tags: z.array(z.enum(PLACE_TAGS)).max(PLACE_TAGS.length),
+});
+
+// AI answer: the local guide.
+const guideContentSchema = z.object({
+  outfits: z.array(shortText(160)).min(3).max(8),
+  dishes: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(80),
+        description: shortText(140),
+        diets: z.array(z.enum(DIETS)),
+        where: z.enum(["street", "restaurant", "either"]),
+        price: shortText(40),
+      })
+    )
+    .min(4)
+    .max(12),
+  language: z.string().trim().min(1).max(80),
+  phrases: z
+    .array(
+      z.object({
+        meaning: z.string().trim().min(1).max(80),
+        local: z.string().trim().min(1).max(120),
+        pronunciation: z.string().trim().min(1).max(120),
+      })
+    )
+    .min(5)
+    .max(12),
+  etiquette: z.array(shortText(160)).min(2).max(6),
+  transport: z.array(shortText(160)).min(2).max(6),
+});
+
+const guideRequestSchema = z.strictObject({
+  destination: text("Destination", 120),
+  month: month.optional(),
+});
+
+const slugParamsSchema = z.object({
+  slug: z
+    .string()
+    .max(80, "Unknown destination")
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Unknown destination"),
+});
+
+const weatherParamsSchema = z.object({ destination: text("Destination", 120) });
+
+const objectId = z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid ID");
+
+const memberSchema = z.strictObject({ name: text("Name", 40) });
+
+const expenseSchema = z
+  .strictObject({
+    title: text("Description", 80),
+    amount: z
+      .number({ error: "Amount must be a number" })
+      .positive("Amount must be greater than 0")
+      .max(1_000_000_000, "Amount is too large"),
+    category: z.enum(EXPENSE_CATEGORIES, { error: "Choose a category" }),
+    paidBy: objectId.optional(),
+    splitBetween: z
+      .array(objectId)
+      .min(1, "Choose who shares this")
+      .refine((ids) => new Set(ids).size === ids.length, "Each person counts once")
+      .optional(),
+  })
+  .refine(
+    ({ paidBy, splitBetween }) => Boolean(paidBy) === Boolean(splitBetween),
+    "Choose both who paid and who shares this"
+  );
+
+const captionSchema = z.strictObject({
+  caption: z.string({ error: "Enter a caption" }).trim().max(200, "Caption is too long"),
+});
+
 const atLeastOneField = (body) => Object.keys(body).length > 0;
+
+const newPassword = z
+  .string({ error: "Password is required" })
+  .min(8, "Password must be at least 8 characters")
+  .refine(
+    (value) => Buffer.byteLength(value, "utf8") <= 72,
+    "Password is too long" // bcrypt ignores everything after 72 bytes
+  );
 
 // strictObject rejects unknown keys, so fields such as createdBy get a 400.
 const registerSchema = z.strictObject({
   name: text("Name", 80),
   email,
-  password: z
-    .string({ error: "Password is required" })
-    .min(8, "Password must be at least 8 characters")
-    .refine(
-      (value) => Buffer.byteLength(value, "utf8") <= 72,
-      "Password is too long" // bcrypt ignores everything after 72 bytes
-    ),
+  password: newPassword,
+});
+
+const forgotPasswordSchema = z.strictObject({ email });
+
+const resetPasswordSchema = z.strictObject({
+  token: z
+    .string({ error: "This reset link is not valid" })
+    .regex(/^[0-9a-f]{64}$/, "This reset link is not valid"),
+  password: newPassword,
 });
 
 // No minimum length here: accounts made before the 8-character rule must still work.
@@ -106,6 +309,7 @@ const createTripSchema = z.strictObject({
   currency: currency.optional(),
   days,
   image: imageUrl.optional(),
+  imageCredit: imageCredit.nullable().optional(),
   itinerary: itinerarySchema.nullable().optional(), // null removes the plan
 });
 
@@ -130,19 +334,39 @@ const optimizeItinerarySchema = z.strictObject({
   itinerary: itinerarySchema,
 });
 
-const idParamSchema = z.object({
-  id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid ID"),
-});
+const idParamSchema = z.object({ id: objectId });
+const photoParamsSchema = z.object({ id: objectId, photoId: objectId });
+const expenseParamsSchema = z.object({ id: objectId, expenseId: objectId });
+const memberParamsSchema = z.object({ id: objectId, memberId: objectId });
 
 module.exports = {
   registerSchema,
   loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
   createTripSchema,
   updateTripSchema,
   updateProfileSchema,
   itinerarySchema,
   suggestedPlaceSchema,
   generateItinerarySchema,
+  searchPhotosSchema,
+  importPhotoSchema,
   optimizeItinerarySchema,
   idParamSchema,
+  photoParamsSchema,
+  captionSchema,
+  subPlaceSchema,
+  guideContentSchema,
+  guideRequestSchema,
+  slugParamsSchema,
+  expenseSchema,
+  expenseParamsSchema,
+  memberSchema,
+  memberParamsSchema,
+  weatherParamsSchema,
+  costProfileSchema,
+  suggestedDestinationSchema,
+  estimateSchema,
+  discoverSchema,
 };

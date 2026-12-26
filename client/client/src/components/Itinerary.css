@@ -93,6 +93,27 @@
   --last-dot: 48px;
 }
 
+/* "Morning" sits above the first stop of each part of the day. */
+.day-part {
+  display: block;
+  height: 24px;
+  margin-bottom: 8px;
+  color: var(--day, var(--green));
+  font-weight: 750;
+}
+
+.route li:first-child:has(.day-part)::before {
+  top: 40px;
+}
+
+.route li:last-child:has(.day-part) {
+  --last-dot: 44px;
+}
+
+.route li:last-child:has(.day-part):has(.leg) {
+  --last-dot: 80px;
+}
+
 .leg {
   display: block;
   margin-bottom: 14px;

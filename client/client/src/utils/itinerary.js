@@ -41,6 +41,38 @@ export const dayTravel = (day) =>
     .slice(1)
     .reduce((total, stop, i) => total + travelMinutes(day.stops[i].location, stop.location), 0);
 
+const DAY_START = 9 * 60; // minutes after midnight
+const LATE = 22 * 60;
+
+const partOfDay = (minutes) => {
+  if (minutes < 12 * 60) return "Morning";
+  return minutes < 17 * 60 ? "Afternoon" : "Evening";
+};
+
+// When each stop starts, if the day begins at 9 AM and follows the visiting order.
+// Worked out instead of saved, so it is always right after moving or editing a stop.
+export function daySchedule(day) {
+  let clock = DAY_START;
+
+  const stops = day.stops.map((stop, i) => {
+    if (i > 0) clock += travelMinutes(day.stops[i - 1].location, stop.location);
+    const start = Math.round(clock / 5) * 5; // travel times are too rough for exact minutes
+    clock += Number(stop.durationMinutes) || 0;
+    return { start, part: partOfDay(start) };
+  });
+
+  return {
+    stops: stops.map((stop, i) => ({ ...stop, isNewPart: stop.part !== stops[i - 1]?.part })),
+    isTooLong: clock > LATE,
+  };
+}
+
+// 545 -> "9:05 AM"
+export function formatTime(minutes) {
+  const hours = Math.floor(minutes / 60) % 24;
+  return `${hours % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+}
+
 export const hasLocations = (itinerary) =>
   itinerary.days.some((day) => day.stops.some((stop) => stop.location));
 
@@ -55,6 +87,15 @@ export function formatMoney(amount, currency = "INR") {
     maximumFractionDigits: 0,
   }).format(amount);
 }
+
+// Keeps paise and cents, for amounts that people really pay each other.
+export const formatExact = (amount, currency = "INR") =>
+  new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount);
 
 export function formatDuration(minutes) {
   const hours = Math.floor(minutes / 60);

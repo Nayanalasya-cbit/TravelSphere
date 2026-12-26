@@ -1,9 +1,19 @@
 const express = require("express");
-const { registerUser, loginUser } = require("../controllers/authController");
+const {
+  registerUser,
+  loginUser,
+  forgotPassword,
+  resetPassword,
+} = require("../controllers/authController");
 const protect = require("../middleware/authMiddleware");
 const validate = require("../middleware/validate");
-const { authLimiter, loginLimiter } = require("../middleware/rateLimiters");
-const { registerSchema, loginSchema } = require("../validation/schemas");
+const { authLimiter, loginLimiter, resetEmailLimiter } = require("../middleware/rateLimiters");
+const {
+  registerSchema,
+  loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} = require("../validation/schemas");
 
 const router = express.Router();
 
@@ -18,6 +28,20 @@ router.post(
   validate({ body: loginSchema }),
   loginLimiter,
   loginUser
+);
+
+router.post(
+  "/forgot-password",
+  authLimiter,
+  validate({ body: forgotPasswordSchema }),
+  resetEmailLimiter,
+  forgotPassword
+);
+router.post(
+  "/reset-password",
+  authLimiter,
+  validate({ body: resetPasswordSchema }),
+  resetPassword
 );
 
 router.get("/profile", protect, (req, res) => {

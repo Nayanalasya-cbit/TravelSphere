@@ -34,4 +34,4 @@ const requireImage = (req, res, next) => {
   next();
 };
 
-module.exports = { upload, requireImage };
+module.exports = { upload, requireImage, looksLikeImage, MAX_FILE_SIZE };

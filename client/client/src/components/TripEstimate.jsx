@@ -130,7 +130,7 @@ function TripEstimate({ request, estimate, onChangeRequest }) {
         {feasibility?.status !== "too_low" && (
           <Link
             to="/trips/new"
-            state={{ destination, days, currency, budget: budget ?? Math.ceil(levels.standard.total) }}
+            state={{ destination, days, currency, travellers, budget: budget ?? Math.ceil(levels.standard.total) }}
             className="button accent"
           >
             Plan this trip

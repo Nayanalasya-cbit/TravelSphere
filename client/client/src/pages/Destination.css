@@ -208,6 +208,11 @@
   gap: 20px;
 }
 
+.guide-weather {
+  margin-bottom: 20px;
+}
+
+.guide-weather,
 .guide section {
   display: grid;
   gap: 14px;
@@ -233,7 +238,8 @@
   gap: 18px 28px;
 }
 
-.guide .dishes {
+.guide .dishes,
+.trip-preview .dishes {
   padding: 0;
   list-style: none;
 }
@@ -263,6 +269,7 @@
 
 @media (max-width: 600px) {
   .explorer-tools,
+  .guide-weather,
   .guide section {
     padding: 16px;
   }

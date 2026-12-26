@@ -33,7 +33,7 @@ function PhotoPicker({ place, selectedTitle, onSelect }) {
     <div className="photo-picker">
       <div className="photo-search">
         <label className="field">
-          Find a photo
+          Search free photos
           <input
             type="search"
             value={search}

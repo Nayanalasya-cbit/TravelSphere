@@ -26,6 +26,23 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+
+    // Logins made before this moment stop working.
+    passwordChangedAt: {
+      type: Date,
+    },
+
+    // Only a hash of the reset token is stored, so a leaked database
+    // can't be used to reset anyone's password.
+    resetTokenHash: {
+      type: String,
+      select: false,
+    },
+
+    resetTokenExpiresAt: {
+      type: Date,
+      select: false,
+    },
   },
   {
     timestamps: true,

@@ -9,7 +9,7 @@ function FeatureGrid({ scrapbookPath = "/trips/new" }) {
       to: "/trips/new",
       icon: "route",
       title: "Plan day by day and track spending",
-      text: "Get a daily route with every place checked on the map, then log what you spend.",
+      text: "Get a daily route with every place checked on the map, then log and split what you spend.",
       isMain: true,
     },
     {
@@ -40,7 +40,7 @@ function FeatureGrid({ scrapbookPath = "/trips/new" }) {
       to: "/guide",
       icon: "guide",
       title: "Pack, eat and speak",
-      text: "Packing lists, local dishes and useful phrases.",
+      text: "Best time to go, packing, local dishes and useful phrases.",
     },
     {
       to: scrapbookPath,

@@ -4,9 +4,11 @@ import {
   MAX_STOPS_PER_DAY,
   dayColor,
   dayMinutes,
+  daySchedule,
   dayTravel,
   formatDuration,
   formatMoney,
+  formatTime,
   travelMinutes,
 } from "../utils/itinerary";
 import "./Itinerary.css";
@@ -49,6 +51,8 @@ function ItineraryEditor({ itinerary, currency, openStop, onOpenStop, onChange }
     onOpenStop({ dayIndex, stopIndex: stops.length });
   };
 
+  const schedules = itinerary.days.map(daySchedule);
+
   return (
     <div className="days">
       {itinerary.days.map((day, dayIndex) => (
@@ -76,12 +80,14 @@ function ItineraryEditor({ itinerary, currency, openStop, onOpenStop, onChange }
           <ol className="route">
             {day.stops.map((stop, stopIndex) => {
               const label = `Day ${dayIndex + 1} stop ${stopIndex + 1}`;
+              const { start, part, isNewPart } = schedules[dayIndex].stops[stopIndex];
               const setStop = (changes) => updateStop(dayIndex, stopIndex, changes);
               const isOpen =
                 openStop?.dayIndex === dayIndex && openStop?.stopIndex === stopIndex;
 
               return (
                 <li key={stopIndex}>
+                  {isNewPart && <span className="day-part">{part}</span>}
                   {stopIndex > 0 && (
                     <span className="leg">
                       {travelMinutes(day.stops[stopIndex - 1].location, stop.location)} min travel
@@ -92,7 +98,7 @@ function ItineraryEditor({ itinerary, currency, openStop, onOpenStop, onChange }
                     <div>
                       <strong>{stop.name || "New stop"}</strong>
                       <span className="stop-facts">
-                        {formatDuration(Number(stop.durationMinutes))},{" "}
+                        {formatTime(start)}, {formatDuration(Number(stop.durationMinutes))},{" "}
                         {Number(stop.estimatedCost)
                           ? formatMoney(Number(stop.estimatedCost), currency)
                           : "free"}
@@ -208,6 +214,9 @@ function ItineraryEditor({ itinerary, currency, openStop, onOpenStop, onChange }
               );
             })}
           </ol>
+          {schedules[dayIndex].isTooLong && (
+            <p className="stop-warning">This day would end after 10 PM. Move or shorten a stop.</p>
+          )}
 
           <button
             type="button"

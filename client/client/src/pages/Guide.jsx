@@ -1,29 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import { Dishes, Phrases } from "../components/LocalGuide";
 import SuggestField from "../components/SuggestField";
+import Weather from "../components/Weather";
 import api, { getErrorMessage } from "../api/client";
 import { cityOf } from "../utils/places";
 import { MONTHS } from "../utils/planner";
 import "./Destination.css";
 
-const DIETS = [
-  { key: "veg", label: "Vegetarian" },
-  { key: "vegan", label: "Vegan" },
-  { key: "non-veg", label: "Non-veg" },
-  { key: "halal", label: "Halal" },
-];
-
-const WHERE = {
-  street: "Street food",
-  restaurant: "Restaurant",
-  either: "Street or restaurant",
-};
-
 function GuideContent({ place, guide }) {
-  const [diet, setDiet] = useState("");
-  const dishes = guide.dishes.filter(({ diets }) => !diet || diets.includes(diet));
-
   return (
     <div className="guide">
       <section>
@@ -40,64 +26,12 @@ function GuideContent({ place, guide }) {
 
       <section className="wide">
         <h2>What to eat in {cityOf(place)}</h2>
-        <div className="chips" role="group" aria-label="Diet">
-          <button type="button" className="chip" aria-pressed={!diet} onClick={() => setDiet("")}>
-            Everything
-          </button>
-          {DIETS.map(({ key, label }) => (
-            <button
-              key={key}
-              type="button"
-              className="chip"
-              aria-pressed={diet === key}
-              onClick={() => setDiet(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {dishes.length === 0 && <p>No dish in this guide is marked for that diet.</p>}
-        <ul className="dishes">
-          {dishes.map((dish) => (
-            <li key={dish.name}>
-              <h3>{dish.name}</h3>
-              <p>{dish.description}</p>
-              <p className="muted">
-                {WHERE[dish.where]}, {dish.price}
-              </p>
-            </li>
-          ))}
-        </ul>
-        {diet && (
-          <p className="message warning">
-            Recipes differ from place to place. Always ask about ingredients, above all if you
-            have an allergy.
-          </p>
-        )}
+        <Dishes dishes={guide.dishes} />
       </section>
 
       <section className="wide">
         <h2>Useful phrases in {guide.language}</h2>
-        <div className="table-scroll">
-          <table className="phrases">
-            <thead>
-              <tr>
-                <th scope="col">English</th>
-                <th scope="col">Local</th>
-                <th scope="col">Sounds like</th>
-              </tr>
-            </thead>
-            <tbody>
-              {guide.phrases.map((phrase) => (
-                <tr key={phrase.meaning}>
-                  <td>{phrase.meaning}</td>
-                  <td>{phrase.local}</td>
-                  <td>{phrase.pronunciation}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Phrases phrases={guide.phrases} />
       </section>
 
       <p className="hint wide">
@@ -182,6 +116,13 @@ function Guide() {
             Show guide
           </button>
         </form>
+
+        {place && (
+          <section className="guide-weather" aria-labelledby="weather-title">
+            <h2 id="weather-title">When to go</h2>
+            <Weather place={place} month={Number(month) || undefined} />
+          </section>
+        )}
 
         {isLoading && <p role="status">Writing your guide. This can take up to half a minute.</p>}
         {error && (

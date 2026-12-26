@@ -1,3 +1,5 @@
+import { cityOf } from "./places";
+
 // Keep the keys in step with server/utils/constants.js
 export const PLACE_CATEGORIES = [
   { key: "nature", label: "Hills and nature" },
@@ -25,7 +27,11 @@ export const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-export const destinationPath = (name) => `/destinations/${slugify(name)}`;
+// Suggestions say "Kerala, India", but the curated list on the server is called "kerala".
+export const destinationSlug = (name) =>
+  slugify(POPULAR.includes(cityOf(name)) ? cityOf(name) : name);
+
+export const destinationPath = (name) => `/destinations/${destinationSlug(name)}`;
 
 const MAX_STAY = 14; // days at one place
 
@@ -89,6 +95,39 @@ export const costTier = (avgDailyCost) => {
   return "High cost";
 };
 
+const MAX_TRIP_DAYS = 30;
+
+const median = (values) => {
+  const sorted = values.toSorted((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+};
+
+// Compares a budget with the usual daily cost of the places there, all in INR.
+// The journey is not included. days may be null while the user is still typing.
+// status: "comfortable" | "tight" | "too_low", or null without days
+export function checkBudget(places, { budget, days, travellers }) {
+  const costs = places.map(({ avgDailyCost }) => avgDailyCost * travellers);
+  const typicalDay = median(costs);
+  const cheapestDay = Math.min(...costs);
+  const daysFor = (cost) => Math.min(MAX_TRIP_DAYS, Math.floor(budget / cost));
+
+  let status = null;
+  if (days) {
+    status = "too_low";
+    if (typicalDay * days <= budget) status = "comfortable";
+    else if (cheapestDay * days <= budget) status = "tight";
+  }
+
+  return {
+    typicalDay,
+    status,
+    maxDays: daysFor(typicalDay),
+    maxCheapDays: daysFor(cheapestDay),
+    missing: days ? Math.max(0, typicalDay * days - budget) : 0,
+  };
+}
+
 const MAX_NOTE = 200; // same limit as the server
 
 // Turns the chosen places into the start of a new trip, one itinerary day per day of stay.
@@ -99,6 +138,7 @@ export function toTripStart(name, { chosen, totalDays, totalCost }, { budget, tr
     currency: "INR",
     days: totalDays,
     budget: budget ?? totalCost,
+    travellers,
     description: chosen
       .map(({ place, days }) => `${place.name} (${days} ${days === 1 ? "day" : "days"})`)
       .join(", "),

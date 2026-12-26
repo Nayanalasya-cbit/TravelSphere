@@ -2,15 +2,19 @@ import {
   dayColor,
   dayCost,
   dayMinutes,
+  daySchedule,
   dayTravel,
   formatDuration,
   formatMoney,
+  formatTime,
   travelMinutes,
 } from "../utils/itinerary";
 import "./Itinerary.css";
 
 // Read-only plan: every day is a route line with its stops.
 function ItineraryView({ itinerary, currency }) {
+  const schedules = itinerary.days.map(daySchedule);
+
   return (
     <div className="days">
       {itinerary.days.map((day, dayIndex) => (
@@ -33,6 +37,9 @@ function ItineraryView({ itinerary, currency }) {
               <ol className="route">
                 {day.stops.map((stop, stopIndex) => (
                   <li key={stopIndex}>
+                    {schedules[dayIndex].stops[stopIndex].isNewPart && (
+                      <span className="day-part">{schedules[dayIndex].stops[stopIndex].part}</span>
+                    )}
                     {stopIndex > 0 && (
                       <span className="leg">
                         {travelMinutes(day.stops[stopIndex - 1].location, stop.location)} min travel
@@ -40,6 +47,7 @@ function ItineraryView({ itinerary, currency }) {
                     )}
                     <strong>{stop.name}</strong>
                     <span className="stop-facts">
+                      {formatTime(schedules[dayIndex].stops[stopIndex].start)},{" "}
                       {formatDuration(stop.durationMinutes)},{" "}
                       {stop.estimatedCost ? formatMoney(stop.estimatedCost, currency) : "free"}
                     </span>
@@ -50,6 +58,9 @@ function ItineraryView({ itinerary, currency }) {
                   </li>
                 ))}
               </ol>
+              {schedules[dayIndex].isTooLong && (
+                <p className="stop-warning">This day would end after 10 PM.</p>
+              )}
             </>
           )}
         </section>

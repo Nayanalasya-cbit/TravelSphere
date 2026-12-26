@@ -91,3 +91,38 @@ test("tells 'not on the map' apart from 'could not check'", async () => {
   fakeMap(() => 503);
   assert.equal(await geocoder.locateDestination("Goa"), undefined);
 });
+
+test("uses the fast lookup first and asks the map only for the rest", async () => {
+  fakeMap(() => [HIT]);
+  const geocoder = createGeocoder({
+    cache,
+    intervalMs: 0,
+    findCoordinates: async () =>
+      new Map([
+        ["Fort Aguada", { lat: 15.49, lon: 73.76, title: "Fort Aguada" }],
+        ["Fontainhas", { lat: 17.19, lon: -25.1, title: "Fontainhas" }], // another country
+        ["Goa Food", { lat: 15.4, lon: 73.9, title: "Goa" }], // the destination itself
+      ]),
+  });
+  const names = ["Fort Aguada", "Fontainhas", "Goa Food"];
+  const results = await geocoder.locatePlaces("Goa, India", CENTER, names, 1000);
+
+  assert.deepEqual(results.get("Fort Aguada").location, { lat: 15.49, lon: 73.76 });
+  assert.deepEqual(
+    urls.map(({ url }) => url.searchParams.get("q")),
+    ["fontainhas", "goa food"]
+  );
+});
+
+test("still works when the fast lookup fails", async () => {
+  fakeMap(() => [HIT]);
+  const geocoder = createGeocoder({
+    cache,
+    intervalMs: 0,
+    findCoordinates: async () => {
+      throw new Error("down");
+    },
+  });
+  const results = await geocoder.locatePlaces("Goa", CENTER, ["A"], 1000);
+  assert.equal(results.get("A").status, "found");
+});

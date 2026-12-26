@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SplitBill from "./SplitBill";
 import api, { getErrorMessage } from "../api/client";
 import { formatMoney } from "../utils/itinerary";
 import "./TripSpending.css";
@@ -14,7 +15,10 @@ const CATEGORIES = [
 ];
 const EMPTY_FORM = { title: "", amount: "", category: "food" };
 
-function TripSpending({ tripId, budget, currency }) {
+function TripSpending({ tripId, budget, currency, initialMembers }) {
+  const [members, setMembers] = useState(initialMembers);
+  const [payer, setPayer] = useState(null); // null = the first person, "" = not shared
+  const [notSharing, setNotSharing] = useState([]); // so new people share by default
   const [expenses, setExpenses] = useState(null); // null while loading
   const [form, setForm] = useState(EMPTY_FORM);
   const [busy, setBusy] = useState(false);
@@ -43,20 +47,37 @@ function TripSpending({ tripId, budget, currency }) {
     setBusy(true);
     try {
       onDone(await request());
+      return true;
     } catch (err) {
       setError(getErrorMessage(err, fallback));
+      return false;
     } finally {
       setBusy(false);
     }
   };
 
+  const canSplit = members.length > 1;
+  const paidBy = canSplit ? (payer ?? members[0]._id) : "";
+  const sharing = members.filter(({ _id }) => !notSharing.includes(_id));
+
   const addExpense = (e) => {
     e.preventDefault();
+    if (paidBy && sharing.length === 0) {
+      setError("Choose at least one person who shares this.");
+      return;
+    }
+
     run(
-      () => api.post(url, { ...form, amount: Number(form.amount) }),
+      () =>
+        api.post(url, {
+          ...form,
+          amount: Number(form.amount),
+          ...(paidBy && { paidBy, splitBetween: sharing.map(({ _id }) => _id) }),
+        }),
       (res) => {
         setExpenses((current) => [...current, res.data]);
         setForm((current) => ({ ...EMPTY_FORM, category: current.category }));
+        setPayer((current) => current || null); // "Don't split" is for one expense only
       },
       "Could not add this."
     );
@@ -68,6 +89,34 @@ function TripSpending({ tripId, budget, currency }) {
       () => setExpenses((current) => current.filter((expense) => expense._id !== id)),
       "Could not delete this."
     );
+
+  const addMember = (name) =>
+    run(
+      () => api.post(`/api/trips/${tripId}/members`, { name }),
+      (res) => setMembers((current) => [...current, res.data]),
+      "Could not add this person."
+    );
+
+  const removeMember = (id) =>
+    run(
+      () => api.delete(`/api/trips/${tripId}/members/${id}`),
+      () => {
+        setMembers((current) => current.filter(({ _id }) => _id !== id));
+        setPayer((current) => (current === id ? null : current));
+      },
+      "Could not remove this person."
+    );
+
+  const toggleSharing = (id) =>
+    setNotSharing((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    );
+
+  // "Asha paid, shared by 3"
+  const describeSplit = (expense) => {
+    const name = members.find(({ _id }) => _id === expense.paidBy)?.name;
+    return name ? `, ${name} paid, shared by ${expense.splitBetween.length}` : "";
+  };
 
   const updateField = (e) => {
     const { name, value } = e.target;
@@ -152,6 +201,35 @@ function TripSpending({ tripId, budget, currency }) {
               </select>
             </label>
             <button type="submit" className="button" disabled={busy || !expenses}>Add</button>
+
+            {canSplit && (
+              <div className="expense-split">
+                <label className="field">
+                  Paid by
+                  <select value={paidBy} onChange={(e) => setPayer(e.target.value)}>
+                    {members.map(({ _id, name }) => (
+                      <option key={_id} value={_id}>{name}</option>
+                    ))}
+                    <option value="">Don&apos;t split this</option>
+                  </select>
+                </label>
+                {paidBy && (
+                  <fieldset>
+                    <legend>Shared by</legend>
+                    {members.map(({ _id, name }) => (
+                      <label key={_id}>
+                        <input
+                          type="checkbox"
+                          checked={!notSharing.includes(_id)}
+                          onChange={() => toggleSharing(_id)}
+                        />
+                        {name}
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+              </div>
+            )}
           </form>
 
           {expenses?.length > 0 && (
@@ -160,7 +238,10 @@ function TripSpending({ tripId, budget, currency }) {
                 <li key={expense._id}>
                   <span>
                     {expense.title}
-                    <small>{CATEGORIES.find(({ key }) => key === expense.category)?.label}</small>
+                    <small>
+                      {CATEGORIES.find(({ key }) => key === expense.category)?.label}
+                      {describeSplit(expense)}
+                    </small>
                   </span>
                   <strong>{money(expense.amount)}</strong>
                   <button
@@ -175,6 +256,18 @@ function TripSpending({ tripId, budget, currency }) {
                 </li>
               ))}
             </ul>
+          )}
+
+          {expenses && (
+            <SplitBill
+              tripId={tripId}
+              currency={currency}
+              members={members}
+              expenses={expenses}
+              busy={busy}
+              onAdd={addMember}
+              onRemove={removeMember}
+            />
           )}
         </>
       )}
