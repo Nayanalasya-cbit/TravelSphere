@@ -51,7 +51,7 @@ function ItineraryMap({ itinerary }) {
         const icon = L.divIcon({
           className: "map-stop",
           html: `<span style="background:${color}">${stopIndex + 1}</span>`,
-          iconSize: [26, 26],
+          iconSize: [28, 28],
         });
         const text = `Day ${dayIndex + 1}, stop ${stopIndex + 1}: ${stop.name}`;
         L.marker(point, { icon, alt: text }).bindPopup(label(text)).addTo(layer);
@@ -66,12 +66,7 @@ function ItineraryMap({ itinerary }) {
     }
   }, [itinerary]);
 
-  return (
-    <>
-      <div ref={containerRef} className="itinerary-map" />
-      <small>Lines show the visiting order, not real roads.</small>
-    </>
-  );
+  return <div ref={containerRef} className="itinerary-map" />;
 }
 
 export default ItineraryMap;

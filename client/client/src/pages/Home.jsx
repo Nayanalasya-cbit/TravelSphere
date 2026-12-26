@@ -1,57 +1,90 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
+import Brand from "../components/Brand";
+import FeatureGrid from "../components/FeatureGrid";
+import "../components/Itinerary.css";
 import "./Home.css";
 
+// Day 1 of a real plan the app made for Goa.
+const EXAMPLE_STOPS = ["Gunpowder", "Chapora Fort", "Vagator Beach", "Anjuna Beach"];
+
+const STEPS = [
+  {
+    title: "AI suggests places",
+    text: "Tell it where, how long and how much. It returns more places than you need.",
+  },
+  {
+    title: "The map checks them",
+    text: "Each one is looked up on OpenStreetMap or Wikipedia. You see which ones were not found.",
+  },
+  {
+    title: "The route is worked out",
+    text: "Nearby places share a day, in an order that cuts travel and fits your budget.",
+  },
+];
+
 function Home() {
+  if (localStorage.getItem("token")) return <Navigate to="/dashboard" replace />;
+
   return (
     <div className="home">
-      <div className="hero">
-        <h1>🌍 TravelSphere</h1>
+      <header className="home-nav">
+        <Brand />
+        <Link to="/login">Log in</Link>
+      </header>
 
-        <p>
-          Plan, organize and explore your dream trips with
-          AI-powered itineraries.
-        </p>
+      <main>
+        <section className="hero">
+          <div className="hero-text">
+            <h1>Trips that make sense on the map</h1>
+            <p>
+              TravelSphere plans your days with AI, checks every place on a real map, and
+              puts the stops in an order you can actually travel.
+            </p>
+            <Link to="/register" className="button accent">Create a free account</Link>
+          </div>
 
-        <div className="hero-buttons">
-          <Link to="/register">
-            <button>Get Started</button>
-          </Link>
+          <figure className="sign hero-sign">
+            <div className="sign-inner">
+              <p className="hero-place">Goa</p>
+              <p className="hero-day">Day 1</p>
+              <ol className="route on-sign">
+                {EXAMPLE_STOPS.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ol>
+              <p className="hero-left-out">
+                Left out: Curlies Beach Shack, not found on the map
+              </p>
+            </div>
+          </figure>
+        </section>
 
-          <Link to="/login">
-            <button>Login</button>
-          </Link>
-        </div>
-      </div>
+        <section className="home-features" aria-labelledby="features-title">
+          <h2 id="features-title">What you can do</h2>
+          <FeatureGrid />
+        </section>
 
-      <div className="features">
-        <div className="feature-card">
-          <h3>🤖 AI Itineraries</h3>
-          <p>
-            Generate personalized travel plans instantly.
+        <section className="steps" aria-labelledby="steps-title">
+          <h2 id="steps-title">How a plan is made</h2>
+          <ol>
+            {STEPS.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="muted">
+            Then it&apos;s yours to change: rename, reorder, add or remove any stop.
           </p>
-        </div>
+        </section>
+      </main>
 
-        <div className="feature-card">
-          <h3>📍 Trip Management</h3>
-          <p>
-            Create, update and manage all your trips.
-          </p>
-        </div>
-
-        <div className="feature-card">
-          <h3>🖼️ Photo Uploads</h3>
-          <p>
-            Store and showcase trip memories securely.
-          </p>
-        </div>
-
-        <div className="feature-card">
-          <h3>🗺️ Maps Integration</h3>
-          <p>
-            View destinations directly on Google Maps.
-          </p>
-        </div>
-      </div>
+      <footer className="home-credits hint">
+        Maps: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+        Place locations: OpenStreetMap and Wikipedia. City names:{" "}
+        <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Photos: Wikimedia Commons.
+      </footer>
     </div>
   );
 }

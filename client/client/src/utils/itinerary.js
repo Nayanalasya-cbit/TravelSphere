@@ -13,7 +13,8 @@ export const EMPTY_STOP = {
   location: null,
 };
 
-const DAY_COLORS = ["#2563eb", "#dc2626", "#15803d", "#9333ea", "#c2410c", "#0e7490", "#be185d"];
+// Every colour is dark enough for white text on top.
+const DAY_COLORS = ["#0b5d3b", "#1f5fbf", "#a3264b", "#8a5200", "#6b3fa0", "#00707a", "#4a5568"];
 export const dayColor = (dayIndex) => DAY_COLORS[dayIndex % DAY_COLORS.length];
 
 const sum = (items, pick) => items.reduce((total, item) => total + (Number(pick(item)) || 0), 0);
@@ -77,4 +78,35 @@ export function toPayload(itinerary) {
       })),
     })),
   };
+}
+
+// Finds the first mistake in a plan, so the editor can open that stop.
+// Returns { dayIndex, stopIndex, message } or null.
+export function findPlanProblem(itinerary) {
+  for (const [dayIndex, day] of itinerary.days.entries()) {
+    if (!day.title.trim()) {
+      return { dayIndex, stopIndex: null, message: `Day ${dayIndex + 1} needs a title.` };
+    }
+
+    for (const [stopIndex, stop] of day.stops.entries()) {
+      const minutes = toNumber(stop.durationMinutes);
+      const cost = toNumber(stop.estimatedCost);
+      let problem = "";
+
+      if (!stop.name.trim()) problem = "add a place name";
+      else if (!Number.isInteger(minutes) || minutes < 5 || minutes > 720) {
+        problem = "minutes must be a whole number from 5 to 720";
+      } else if (cost === null || !(cost >= 0)) problem = "add a cost, or 0 if it is free";
+
+      if (problem) {
+        return {
+          dayIndex,
+          stopIndex,
+          message: `Day ${dayIndex + 1}, stop ${stopIndex + 1}: ${problem}.`,
+        };
+      }
+    }
+  }
+
+  return null;
 }

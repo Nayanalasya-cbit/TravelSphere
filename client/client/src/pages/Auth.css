@@ -1,75 +1,67 @@
 .auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc, #e0f2fe);
-  display: flex;
-  justify-content: center;
+  background: var(--white);
+}
+
+.auth-side {
+  display: grid;
   align-items: center;
-  padding: 24px;
+  padding: 48px;
+  background: var(--yellow);
 }
 
-.auth-card {
-  width: 100%;
-  max-width: 430px;
-  background: white;
-  padding: 36px;
-  border-radius: 26px;
-  box-shadow: 0 25px 60px rgba(15,23,42,0.16);
-}
-
-.auth-card h1 {
-  margin: 0 0 26px;
-  text-align: center;
-  color: #0f172a;
-  font-size: 34px;
-}
-
-.auth-card form {
-  width: 100%;
-}
-
-.auth-card input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 15px;
-  margin-bottom: 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 14px;
-  font-size: 15px;
-}
-
-.auth-card button {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 15px;
-  border: none;
-  border-radius: 999px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
+.auth-sign-title {
+  margin-bottom: 14px;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
   font-weight: 800;
-  cursor: pointer;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-.auth-card p {
-  text-align: center;
-  margin-top: 20px;
-  color: #475569;
+.auth-main {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 48px 32px;
+  margin: 0 auto;
 }
 
-.auth-card a {
-  color: #2563eb;
-  font-weight: 800;
-  text-decoration: none;
+.auth-main .brand {
+  margin-bottom: 20px;
 }
 
-@media (max-width: 480px) {
+.auth-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .text-button {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 800px) {
   .auth-page {
-    padding: 16px;
+    display: block;
+    border-top: 12px solid var(--yellow);
   }
 
-  .auth-card {
-    max-width: 100%;
-    padding: 28px 20px;
-    border-radius: 20px;
+  .auth-side {
+    display: none;
+  }
+
+  .auth-main {
+    padding: 28px 16px 48px;
   }
 }

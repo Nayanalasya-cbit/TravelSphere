@@ -1,55 +1,92 @@
-* {
-  box-sizing: border-box;
+.quick-search {
+  background: var(--yellow);
 }
 
-.dashboard-container {
-  min-height: 100vh;
-  padding: 40px;
-  background: linear-gradient(135deg, #4facfe, #00f2fe);
-}
-
-.dashboard-title {
-  text-align: center;
-  color: white;
-  margin-bottom: 30px;
-  font-size: 42px;
-}
-
-.trip-form {
-  background: white;
-  padding: 30px;
-  border-radius: 18px;
-  width: 100%; /* overrides the 400px in index.css */
-  max-width: 700px;
-  margin: auto;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-}
-
-.trip-form input {
-  width: 100%;
-  padding: 13px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-}
-
-.trip-form button {
-  padding: 12px 22px;
-  border: none;
-  border-radius: 10px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-  margin-right: 10px;
-}
-
-.trip-grid {
+.quick-search-inner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 22px;
-  margin-top: 30px;
+  gap: 18px;
+  max-width: var(--page);
+  padding: 36px 24px;
+  margin: 0 auto;
 }
 
-.dashboard-container h2 {
-  color: white;
+.quick-search h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 850;
+}
+
+.quick-search form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 620px;
+}
+
+.quick-search .field {
+  flex: 1;
+}
+
+.quick-search input {
+  border-color: var(--ink);
+}
+
+.dashboard {
+  display: grid;
+  gap: 44px;
+}
+
+.dashboard section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.popular {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.popular .sign {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.popular .sign:hover {
+  background: var(--green-dark);
+}
+
+.popular .sign-inner {
+  display: block;
+  padding: 18px 18px 14px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+@media (max-width: 600px) {
+  .quick-search-inner {
+    padding: 24px 16px;
+  }
+
+  .popular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .popular .sign-inner {
+    padding: 12px 12px 8px;
+    font-size: 1.125rem;
+  }
 }

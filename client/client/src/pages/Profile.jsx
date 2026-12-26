@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import api, { getErrorMessage } from "../api/client";
 import { uploadImage, IMAGE_TYPES } from "../api/uploadImage";
+import "./Trips.css";
 
 function Profile() {
   const [user, setUser] = useState(null);
@@ -48,79 +50,83 @@ function Profile() {
       setName(res.data.name);
       setAvatar(null);
       setFileInputKey((key) => key + 1);
-      setNotice("Profile updated.");
+      setNotice("Profile saved.");
     } catch (err) {
-      setError(getErrorMessage(err, "Could not update your profile."));
+      setError(getErrorMessage(err, "Could not save your profile."));
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div>
+    <>
+      <title>Profile | TravelSphere</title>
       <Navbar />
 
-      <div style={{ padding: "20px" }}>
-        <h1>Profile</h1>
+      <main className="page">
+        <div className="page-header">
+          <h1>Profile</h1>
+        </div>
 
-        {!user && !loadError && <p>Loading...</p>}
+        {!user && !loadError && <p>Loading your profile...</p>}
 
         {loadError && (
-          <div className="form-error" role="alert">
+          <div className="message error" role="alert">
             <p>{loadError}</p>
-            <button onClick={() => window.location.reload()}>Try again</button>
+            <button className="button" onClick={() => window.location.reload()}>Try again</button>
           </div>
         )}
 
         {user && (
-          <>
-            {user.avatar && (
-              <img
-                src={user.avatar}
-                alt="avatar"
-                width="150"
-                style={{
-                  borderRadius: "50%",
-                }}
-              />
+          <form className="profile" onSubmit={updateProfile}>
+            {user.avatar ? (
+              <img src={user.avatar} alt="Your profile" className="avatar" />
+            ) : (
+              <div className="avatar initial" aria-hidden="true">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
             )}
 
-            {error && <div className="form-error" role="alert">{error}</div>}
-            {notice && <div className="form-notice" role="status">{notice}</div>}
+            {error && <div className="message error" role="alert">{error}</div>}
+            {notice && <div className="message" role="status">{notice}</div>}
 
-            <form onSubmit={updateProfile}>
-              <br />
-
+            <label className="field">
+              Name
               <input
                 type="text"
-                aria-label="Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
+                maxLength={80}
                 required
               />
+            </label>
 
-              <br /><br />
+            <label className="field">
+              Email
+              <input type="email" value={user.email} disabled />
+            </label>
 
+            <label className="field">
+              New photo
               <input
                 key={fileInputKey}
                 type="file"
-                aria-label="Profile photo"
                 accept={IMAGE_TYPES}
                 onChange={(e) => setAvatar(e.target.files[0] ?? null)}
               />
+            </label>
 
-              <br /><br />
-
-              <button type="submit" disabled={saving}>
-                {saving ? "Saving..." : "Update Profile"}
+            <div className="button-row">
+              <button type="submit" className="button" disabled={saving}>
+                {saving ? "Saving..." : "Save profile"}
               </button>
-            </form>
-
-            <p>{user.email}</p>
-          </>
+              <Link to="/forgot-password" className="button secondary">Change password</Link>
+            </div>
+          </form>
         )}
-      </div>
-    </div>
+      </main>
+    </>
   );
 }
 

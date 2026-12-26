@@ -16,11 +16,11 @@ class ErrorBoundary extends Component {
     if (!this.state.hasError) return this.props.children;
 
     return (
-      <div role="alert" style={{ padding: "60px 20px", textAlign: "center" }}>
+      <main className="page" role="alert">
         <h1>Something went wrong</h1>
         <p>Your saved trips are safe. Reload the page to continue.</p>
-        <button onClick={() => window.location.reload()}>Reload page</button>
-      </div>
+        <button className="button" onClick={() => window.location.reload()}>Reload page</button>
+      </main>
     );
   }
 }

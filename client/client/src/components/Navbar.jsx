@@ -1,36 +1,25 @@
-import { Link } from "react-router-dom";
-
-const linkStyle = {
-  color: "white",
-  textDecoration: "none",
-  marginRight: "20px",
-};
+import { NavLink } from "react-router-dom";
+import Brand from "./Brand";
 
 function Navbar() {
+  const logout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/login";
+  };
+
   return (
-    <nav
-      style={{
-        background: "#2563eb",
-        padding: "15px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-      }}
-    >
-      <h2 style={{ color: "white" }}>
-        TravelSphere 🌍
-      </h2>
+    <header className="navbar">
+      <nav className="navbar-inner" aria-label="Main">
+        <Brand />
 
-      <div>
-        <Link to="/dashboard" style={linkStyle}>
-          Dashboard
-        </Link>
-
-        <Link to="/profile" style={linkStyle}>
-          Profile
-        </Link>
-      </div>
-    </nav>
+        <div className="nav-links">
+          <NavLink to="/dashboard">Home</NavLink>
+          <NavLink to="/trips">My trips</NavLink>
+          <NavLink to="/profile">Profile</NavLink>
+          <button type="button" onClick={logout}>Log out</button>
+        </div>
+      </nav>
+    </header>
   );
 }
 

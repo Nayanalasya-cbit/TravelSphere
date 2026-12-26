@@ -1,0 +1,396 @@
+/* My trips */
+
+.page-message {
+  margin-bottom: 24px;
+}
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 32px 24px;
+}
+
+.trip-card {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.trip-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.trip-photo .sign-inner {
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.trip-card-text {
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.trip-card:hover h2 {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.empty-state {
+  max-width: 560px;
+}
+
+.empty-state .sign-inner {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.empty-state h2 {
+  font-size: 2.25rem;
+}
+
+/* One trip */
+
+.trip-header {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.trip-header.with-photo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.trip-header h1 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.trip-header img {
+  width: 100%;
+  height: 100%;
+  max-height: 340px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.trip-header figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.trip-header figure img {
+  flex: 1;
+  min-height: 0;
+}
+
+.trip-place {
+  margin: 6px 0 16px;
+  color: var(--yellow);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.trip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 22px 0;
+}
+
+.trip-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  margin: 0;
+}
+
+.trip-facts dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.trip-facts dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.plan-main {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.plan-layout .map-panel {
+  position: sticky;
+  top: 16px;
+}
+
+.plan-layout .map-frame {
+  height: calc(100vh - 80px);
+  max-height: 640px;
+}
+
+.map-frame {
+  height: 340px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #dfe8e3;
+}
+
+.map-panel .hint {
+  margin-top: 6px;
+}
+
+/* Editor */
+
+.trip-form {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.trip-form-details,
+.trip-form-plan {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding: 26px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.trip-form-plan .page-header {
+  margin-bottom: 0;
+}
+
+/* Suggestions while typing */
+
+.suggest {
+  position: relative;
+}
+
+.suggest ul {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  padding: 6px 0;
+  margin: 4px 0 0;
+  border: 1px solid #8a9b92;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 8px 20px rgb(8 40 26 / 18%);
+  font-weight: 400;
+  list-style: none;
+}
+
+.suggest ul[hidden] {
+  display: none;
+}
+
+.suggest li {
+  padding: 9px 12px 7px;
+  cursor: pointer;
+}
+
+.suggest li:hover,
+.suggest li[aria-selected="true"] {
+  background: #dcebe3;
+}
+
+.ideas {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.ideas .text-button {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* Photo finder */
+
+.photo-picker {
+  display: grid;
+  gap: 12px;
+}
+
+.photo-search {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.photo-search .field {
+  flex: 1;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.photo-option {
+  padding: 0;
+  border: 4px solid transparent;
+  border-radius: var(--radius);
+  background: #dfe8e3;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.photo-option img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.photo-option:hover {
+  border-color: var(--line);
+}
+
+.photo-option[aria-pressed="true"] {
+  border-color: var(--yellow);
+}
+
+.photo-preview {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  background: var(--ground);
+}
+
+.save-bar .message {
+  flex: 1 1 280px;
+}
+
+/* A road with moving lane marks, shown while a plan is being made. */
+.road {
+  height: 22px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, var(--white) 0 26px, transparent 26px 52px)
+      0 center / 52px 4px repeat-x,
+    #3b4741;
+  animation: drive 0.9s linear infinite;
+}
+
+@keyframes drive {
+  to {
+    background-position:
+      -52px center,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .trip-form,
+  .plan-layout,
+  .trip-header.with-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan-layout .map-panel {
+    position: static;
+    order: -1;
+  }
+
+  .plan-layout .map-frame {
+    height: 320px;
+  }
+
+  .trip-header img {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .plan-main,
+  .trip-form-details,
+  .trip-form-plan {
+    padding: 18px;
+  }
+}
+
+/* Profile */
+
+.profile {
+  display: grid;
+  gap: 20px;
+  max-width: 520px;
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar.initial {
+  display: grid;
+  place-items: center;
+  padding-top: 8px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 3rem;
+  font-weight: 800;
+}

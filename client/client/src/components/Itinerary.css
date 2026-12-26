@@ -1,108 +1,238 @@
-.itinerary-editor {
-  margin: 20px 0;
+/* A day is drawn as a route line with one dot per stop. --day is its colour,
+   the same as on the map. */
+
+.days {
+  display: grid;
+  gap: 40px;
 }
 
-.itinerary-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.itinerary-total {
-  font-weight: bold;
-}
-
-.itinerary-day {
-  margin: 18px 0;
-  padding: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
+.day {
+  --day: var(--green);
   min-width: 0;
 }
 
-.itinerary-day legend {
-  padding: 0 8px;
-  font-weight: bold;
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
-.itinerary-stop {
+.day-badge {
+  flex: none;
+  padding: 6px 10px 3px;
+  border-radius: 4px;
+  background: var(--day);
+  color: var(--white);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.day-title {
+  flex: 1;
+}
+
+.day-title input {
+  font-weight: 700;
+}
+
+.route {
+  padding: 0;
+  margin: 18px 0 8px;
+  list-style: none;
+}
+
+.route li {
+  position: relative;
+  padding: 0 0 20px 34px;
+  overflow-wrap: anywhere;
+}
+
+/* The line */
+.route li::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 6px;
+  background: var(--day, var(--green));
+  content: "";
+}
+
+.route li:first-child::before {
+  top: 8px;
+}
+
+.route li:last-child::before {
+  bottom: auto;
+  height: var(--last-dot, 12px);
+}
+
+/* The dot sits next to the stop's name. */
+.route li strong {
+  position: relative;
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.route li strong::before {
+  position: absolute;
+  top: 2px;
+  left: -34px;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--day, var(--green));
+  border-radius: 50%;
+  background: var(--white);
+  content: "";
+}
+
+/* A travel time above the name pushes the last dot down. */
+.route li:last-child:has(.leg) {
+  --last-dot: 48px;
+}
+
+.leg {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.stop-facts,
+.stop-note,
+.stop-warning {
+  display: block;
+}
+
+.stop-note {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.stop-warning {
+  color: #7a4b00;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.route.on-sign {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.route.on-sign li {
+  padding-bottom: 16px;
+}
+
+.route.on-sign li:last-child {
+  padding-bottom: 0;
+}
+
+.route.on-sign li::before {
+  background: var(--yellow);
+}
+
+.route.on-sign li::after {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--yellow);
+  border-radius: 50%;
+  background: var(--green);
+  content: "";
+}
+
+/* Editing */
+
+.stop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.stop-row > div:first-child {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.stop-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #8a9b92;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stop-fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 12px;
-  padding: 12px 0;
-  border-top: 1px solid #e2e8f0;
+  gap: 14px;
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: var(--radius);
+  background: var(--ground);
 }
 
-.itinerary-stop label {
-  font-size: 13px;
-  color: #475569;
-}
-
-.itinerary-stop .stop-name,
-.itinerary-stop .stop-notes,
-.itinerary-stop .stop-actions {
+.stop-wide {
   grid-column: 1 / -1;
 }
 
-.trip-form select {
-  width: 100%;
-  padding: 13px;
-  margin-top: 5px;
-  margin-bottom: 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background: white;
+.stop-fields .text-button {
+  justify-self: start;
 }
 
-.trip-form .itinerary-remove {
-  background: #dc2626;
-}
-
-.travel-leg {
-  display: block;
-  grid-column: 1 / -1;
-  margin-bottom: 8px;
-  color: #475569;
-}
+/* Map */
 
 .itinerary-map {
-  height: 320px;
-  margin: 14px 0 4px;
-  border-radius: 12px;
+  height: 100%;
+  min-height: 340px;
   z-index: 0; /* keeps Leaflet's controls below the rest of the page */
+  font-family: inherit;
 }
 
 .map-stop span {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 2px solid white;
+  width: 28px;
+  height: 28px;
+  padding-top: 3px;
+  border: 2px solid var(--white);
   border-radius: 50%;
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.itinerary-view {
-  margin-bottom: 14px;
-  overflow-wrap: anywhere;
-}
-
-.itinerary-view summary {
-  cursor: pointer;
-  font-weight: bold;
-  color: #2563eb;
-}
-
-.itinerary-view li {
-  margin-bottom: 10px;
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 750;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
 }
 
 @media (max-width: 480px) {
-  .itinerary-stop {
-    grid-template-columns: 1fr;
+  .stop-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

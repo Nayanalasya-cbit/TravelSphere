@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import AuthLayout from "../components/AuthLayout";
+import PasswordField from "../components/PasswordField";
 import api, { getErrorMessage } from "../api/client";
-import "./Auth.css";
 
 function Register() {
   const [name, setName] = useState("");
@@ -30,48 +31,44 @@ function Register() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-        <h1>Create Account</h1>
+    <AuthLayout title="Create an account">
+      {error && <div className="message error" role="alert">{error}</div>}
 
-        {error && <div className="form-error" role="alert">{error}</div>}
-
-        <form onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <label className="field">
+          Name
           <input
             type="text"
-            placeholder="Enter Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            autoComplete="name"
+            maxLength={80}
             required
           />
+        </label>
 
+        <label className="field">
+          Email
           <input
             type="email"
-            placeholder="Enter Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
             required
           />
+        </label>
 
-          <input
-            type="password"
-            placeholder="Enter Password (8+ characters)"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            minLength={8}
-            required
-          />
+        <PasswordField label="Password" value={password} onChange={setPassword} isNew />
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Creating account..." : "Register"}
-          </button>
-        </form>
+        <button type="submit" className="button wide" disabled={loading}>
+          {loading ? "Creating account..." : "Create account"}
+        </button>
+      </form>
 
-        <p>
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-      </div>
-    </div>
+      <p>
+        Already have an account? <Link to="/login">Log in</Link>
+      </p>
+    </AuthLayout>
   );
 }
 

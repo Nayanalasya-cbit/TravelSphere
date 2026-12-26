@@ -1,6 +1,7 @@
 import { useState } from "react";
-import "./Auth.css";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import AuthLayout from "../components/AuthLayout";
+import PasswordField from "../components/PasswordField";
 import api, { getErrorMessage } from "../api/client";
 
 function Login() {
@@ -26,7 +27,7 @@ function Login() {
       const res = await api.post("/api/auth/login", { email, password });
 
       localStorage.setItem("token", res.data.token);
-      navigate("/dashboard");
+      navigate(location.state?.from ?? "/dashboard", { replace: true });
     } catch (err) {
       setError(getErrorMessage(err, "Login failed. Please try again."));
       setLoading(false);
@@ -34,40 +35,34 @@ function Login() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-        <h1>Login</h1>
+    <AuthLayout title="Log in">
+      {notice && !error && <div className="message" role="status">{notice}</div>}
+      {error && <div className="message error" role="alert">{error}</div>}
 
-        {notice && !error && <div className="form-notice">{notice}</div>}
-        {error && <div className="form-error" role="alert">{error}</div>}
-
-        <form onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <label className="field">
+          Email
           <input
             type="email"
-            placeholder="Enter Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
             required
           />
+        </label>
 
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+        <PasswordField label="Password" value={password} onChange={setPassword} />
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
+        <button type="submit" className="button wide" disabled={loading}>
+          {loading ? "Logging in..." : "Log in"}
+        </button>
+      </form>
 
-        <p>
-          New here? <Link to="/register">Create an account</Link>
-        </p>
-      </div>
-    </div>
+      <Link to="/forgot-password">Forgot your password?</Link>
+      <p>
+        New here? <Link to="/register">Create an account</Link>
+      </p>
+    </AuthLayout>
   );
 }
 

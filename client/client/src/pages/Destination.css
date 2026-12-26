@@ -1,0 +1,278 @@
+.explorer-tools {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.explorer-search {
+  grid-column: span 2;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 7px 14px 5px;
+  border: 1px solid #8a9b92;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--green);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+  font-weight: 650;
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-matches {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin: 32px 0;
+}
+
+.place-group {
+  display: grid;
+  gap: 16px;
+  margin: 36px 0;
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.place-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.place-card.added {
+  border-color: var(--green);
+}
+
+.place-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #dfe8e3;
+}
+
+.place-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place-photo a {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 4px 8px 2px;
+  background: rgb(255 255 255 / 88%);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.place-photo .sign {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+.place-photo .sign-inner {
+  display: flex;
+  align-items: flex-end;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.place-text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 8px;
+  padding: 16px 18px 0;
+}
+
+.place-text h3 {
+  font-size: 1.25rem;
+}
+
+.place-text dl {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+}
+
+.place-text dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.place-text dt {
+  color: var(--muted);
+}
+
+.place-text dd {
+  margin: 0;
+  font-weight: 650;
+  text-align: right;
+}
+
+.place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px 18px;
+}
+
+.day-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+}
+
+.selection-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  margin-top: 24px;
+  border-radius: 12px 12px 0 0;
+  background: var(--green);
+  color: var(--white);
+}
+
+.selection-bar .over {
+  color: #ffe27a;
+  font-weight: 650;
+}
+
+/* Local guide */
+
+.guide-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  max-width: 760px;
+  margin: 20px 0 28px;
+}
+
+.guide-form .field {
+  flex: 1 1 180px;
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.guide section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.guide .wide {
+  grid-column: 1 / -1;
+}
+
+.guide ul {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.dishes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 18px 28px;
+}
+
+.guide .dishes {
+  padding: 0;
+  list-style: none;
+}
+
+.phrases {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.phrases th,
+.phrases td {
+  padding: 9px 12px 7px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.phrases td:nth-child(2) {
+  font-size: 1.125rem;
+}
+
+@media (max-width: 800px) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .explorer-tools,
+  .guide section {
+    padding: 16px;
+  }
+
+  .explorer-tools .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .explorer-search {
+    grid-column: auto;
+  }
+}
