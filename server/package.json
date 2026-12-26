@@ -7,7 +7,10 @@
     "start": "node server.js",
     "test": "node --test --test-force-exit tests/*.test.js",
     "verify": "node scripts/verify-phase1.mjs",
-    "verify:2a": "node scripts/verify-phase2a.mjs"
+    "verify:2a": "node scripts/verify-phase2a.mjs",
+    "verify:2b": "node scripts/verify-phase2b.mjs",
+    "benchmark": "node eval/benchmark-optimizer.js",
+    "eval": "node eval/run.js"
   },
   "keywords": [],
   "author": "",

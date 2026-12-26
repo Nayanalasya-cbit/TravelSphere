@@ -9,6 +9,14 @@ const stopSchema = new mongoose.Schema(
     durationMinutes: { type: Number, required: true, min: 1 },
     estimatedCost: { type: Number, required: true, min: 0 },
     notes: { type: String, default: "", trim: true },
+    // null means the place could not be confirmed on the map.
+    location: {
+      type: new mongoose.Schema(
+        { lat: { type: Number, required: true }, lon: { type: Number, required: true } },
+        { _id: false }
+      ),
+      default: null,
+    },
   },
   { _id: false }
 );

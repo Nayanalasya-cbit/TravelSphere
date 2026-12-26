@@ -1,12 +1,23 @@
-const itineraryGenerator = require("../services/itineraryGenerator");
+const { createItineraryGenerator } = require("../services/itineraryGenerator");
+const { createGeocoder } = require("../services/geocoder");
+const { suggestPlaces } = require("../services/placeSuggester");
+const placeCache = require("../services/placeCache");
 
-// Returns a plan without saving it. It is stored when the user saves the trip.
+const generator = createItineraryGenerator({
+  suggestPlaces,
+  geocoder: createGeocoder({ cache: placeCache }),
+});
+
+// Both return a plan without saving it. It is stored when the user saves the trip.
 const generateItinerary = async (req, res) => {
-  const itinerary = await itineraryGenerator.generateItinerary(req.body);
+  res.status(200).json(await generator.generateItinerary(req.body));
+};
 
-  res.status(200).json({ itinerary });
+const optimizeItinerary = async (req, res) => {
+  res.status(200).json(await generator.optimizeItinerary(req.body));
 };
 
 module.exports = {
   generateItinerary,
+  optimizeItinerary,
 };

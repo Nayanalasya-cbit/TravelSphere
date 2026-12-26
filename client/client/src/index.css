@@ -33,3 +33,25 @@ button {
 button:hover {
   background: #1d4ed8;
 }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error,
+.form-notice {
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.form-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.form-notice {
+  background: #dcfce7;
+  color: #166534;
+}

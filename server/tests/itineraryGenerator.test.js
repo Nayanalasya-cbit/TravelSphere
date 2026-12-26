@@ -1,89 +1,91 @@
-// Run with: npm test   (no database, network or API key needed)
-const { test, beforeEach, afterEach } = require("node:test");
+const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { generateItinerary } = require("../services/itineraryGenerator");
+const { createItineraryGenerator } = require("../services/itineraryGenerator");
+const { itinerarySchema } = require("../validation/schemas");
+const { place } = require("./helpers");
 
 const REQUEST = { destination: "Goa", budget: 20000, currency: "INR", days: 2 };
-const stop = (changes) => ({
-  name: "Fort Aguada",
-  category: "sight",
-  durationMinutes: 90,
-  estimatedCost: 50,
-  notes: "Go early",
-  ...changes,
-});
-const plan = (dayCount, changes) => ({
-  days: Array.from({ length: dayCount }, () => ({ title: "North Goa", stops: [stop(changes)] })),
-});
+const suggestions = Array.from({ length: 8 }, (_, i) => place(`Place ${i}`));
 
-const originalFetch = globalThis.fetch;
-const originalConsoleError = console.error;
-let prompts;
-
-// Each entry answers one Gemini call: a number is an HTTP error, anything else is the answer.
-const fakeGemini = (...answers) => {
-  globalThis.fetch = async (url, options) => {
-    prompts.push(JSON.parse(options.body).contents[0].parts[0].text);
-    const answer = answers.shift();
-    if (typeof answer === "number") {
-      return new Response(JSON.stringify({ error: { message: "failed" } }), { status: answer });
-    }
-    const text = typeof answer === "string" ? answer : JSON.stringify(answer);
-    return new Response(
-      JSON.stringify({ candidates: [{ content: { parts: [{ text }] }, finishReason: "STOP" }] })
-    );
-  };
+// statusOf(name, index) decides what the fake map says about each place.
+const createGenerator = ({ places = suggestions, center = { lat: 15, lon: 74 }, statusOf }) => {
+  let suggestCalls = 0;
+  const generator = createItineraryGenerator({
+    suggestPlaces: async () => {
+      suggestCalls += 1;
+      return places;
+    },
+    geocoder: {
+      locateDestination: async () => center,
+      locatePlaces: async (destination, area, names) =>
+        new Map(
+          names.map((name, i) => {
+            const status = statusOf ? statusOf(name, i) : "found";
+            return [
+              name,
+              status === "found"
+                ? { status, location: { lat: 15 + i * 0.01, lon: 74 }, osmId: `node/${i}` }
+                : { status },
+            ];
+          })
+        ),
+    },
+  });
+  return { ...generator, suggestCalls: () => suggestCalls };
 };
 
-beforeEach(() => {
-  prompts = [];
-  process.env.GEMINI_API_KEY = "test-key";
-  console.error = () => {};
+const allStops = (itinerary) => itinerary.days.flatMap((day) => day.stops);
+
+test("returns a plan that passes the save validation", async () => {
+  const { itinerary } = await createGenerator({}).generateItinerary(REQUEST);
+  assert.ok(itinerarySchema.safeParse(itinerary).success);
+  assert.equal(itinerary.days.length, 2);
+  assert.ok(allStops(itinerary).every((stop) => stop.location));
 });
 
-afterEach(() => {
-  globalThis.fetch = originalFetch;
-  console.error = originalConsoleError;
-});
-
-test("returns a valid plan after one call", async () => {
-  fakeGemini(plan(2));
-  assert.deepEqual(await generateItinerary(REQUEST), plan(2));
-  assert.equal(prompts.length, 1);
-});
-
-test("retries a wrong day count and tells the model what was wrong", async () => {
-  fakeGemini(plan(1), plan(2));
-  assert.equal((await generateItinerary(REQUEST)).days.length, 2);
-  assert.match(prompts[1], /expected 2 days but got 1/);
-});
-
-for (const [name, answer] of [
-  ["cut-off JSON", '{"days":[{"title":'],
-  ["negative cost", plan(2, { estimatedCost: -1 })],
-  ["unknown category", plan(2, { category: "nightlife" })],
-  ["a day over 14 hours", { days: [{ title: "Long", stops: [stop({ durationMinutes: 700 }), stop({ durationMinutes: 700 })] }, plan(1).days[0]] }],
-  ["a day with no stops", { days: [{ title: "Empty", stops: [] }, plan(1).days[0]] }],
-]) {
-  test(`gives 502 after two answers with ${name}`, async () => {
-    fakeGemini(answer, answer);
-    await assert.rejects(generateItinerary(REQUEST), { status: 502 });
-    assert.equal(prompts.length, 2);
+test("leaves out places that are not on the map and says so", async () => {
+  const generator = createGenerator({
+    statusOf: (name) => (name === "Place 0" ? "not_found" : "found"),
   });
-}
-
-test("retries a 503 once", async () => {
-  fakeGemini(503, plan(2));
-  assert.equal((await generateItinerary(REQUEST)).days.length, 2);
+  const { itinerary, skipped } = await generator.generateItinerary(REQUEST);
+  assert.ok(!allStops(itinerary).some((stop) => stop.name === "Place 0"));
+  assert.ok(skipped.some((s) => s.name === "Place 0" && s.reason === "not_found"));
 });
 
-test("gives 503 when the quota is used up", async () => {
-  fakeGemini(429, 429);
-  await assert.rejects(generateItinerary(REQUEST), { status: 503 });
+test("still plans, without locations, when the map service is down", async () => {
+  const { itinerary } = await createGenerator({
+    center: undefined,
+    statusOf: () => "not_checked",
+  }).generateItinerary(REQUEST);
+  assert.ok(allStops(itinerary).length > 0);
+  assert.ok(allStops(itinerary).every((stop) => stop.location === null));
 });
 
-test("does not retry a rejected request", async () => {
-  fakeGemini(400);
-  await assert.rejects(generateItinerary(REQUEST), { status: 502 });
-  assert.equal(prompts.length, 1);
+test("rejects an unknown destination before calling the AI", async () => {
+  const generator = createGenerator({ center: null });
+  await assert.rejects(generator.generateItinerary(REQUEST), { status: 422 });
+  assert.equal(generator.suggestCalls(), 0);
+});
+
+test("says so when nothing fits the budget", async () => {
+  await assert.rejects(createGenerator({}).generateItinerary({ ...REQUEST, budget: 1 }), {
+    status: 422,
+  });
+});
+
+test("optimizing keeps all stops, fills in locations, and never adds travel", async () => {
+  const toStop = ({ priority, ...stop }) => ({ ...stop, location: null });
+  const itinerary = {
+    days: [
+      { title: "Mine", stops: [suggestions[0], suggestions[5], suggestions[1]].map(toStop) },
+      { title: "Free", stops: [] },
+      { title: "Also mine", stops: [suggestions[6], suggestions[2], suggestions[7]].map(toStop) },
+    ],
+  };
+  const result = await createGenerator({}).optimizeItinerary({ destination: "Goa", itinerary });
+
+  assert.equal(allStops(result.itinerary).length, 6);
+  assert.equal(result.itinerary.days[1].title, "Free");
+  assert.ok(allStops(result.itinerary).every((stop) => stop.location));
+  assert.ok(result.travelMinutes.after <= result.travelMinutes.before);
 });

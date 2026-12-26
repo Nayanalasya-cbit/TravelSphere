@@ -24,4 +24,13 @@ const loginLimiter = createLimiter({
   keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${req.body.email}`,
 });
 
-module.exports = { authLimiter, loginLimiter };
+// Planning uses the shared Gemini quota and map queue, so limit it per user.
+// Must run after protect().
+const aiLimiter = createLimiter({
+  limit: 20,
+  keyGenerator: (req) => req.user.id,
+  handler: (req, res, next) =>
+    next(new ApiError(429, "You've planned a lot of trips. Please wait a few minutes.")),
+});
+
+module.exports = { authLimiter, loginLimiter, aiLimiter };

@@ -1,71 +1,60 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import Navbar from "../components/Navbar";
-
-const API_URL = "https://travelsphere-lvz4.onrender.com";
+import api, { getErrorMessage } from "../api/client";
+import { uploadImage, IMAGE_TYPES } from "../api/uploadImage";
 
 function Profile() {
   const [user, setUser] = useState(null);
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState(null);
-
-  const token = localStorage.getItem("token");
-
-  const fetchProfile = async () => {
-    const res = await axios.get(
-      `${API_URL}/api/users/profile`,
-      {
-        headers: {
-          Authorization: token,
-        },
-      }
-    );
-
-    setUser(res.data);
-    setName(res.data.name);
-  };
+  const [fileInputKey, setFileInputKey] = useState(0); // new key = empty file input
+  const [loadError, setLoadError] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    fetchProfile();
+    let ignore = false;
+
+    api
+      .get("/api/users/profile")
+      .then((res) => {
+        if (ignore) return;
+        setUser(res.data);
+        setName(res.data.name);
+      })
+      .catch((err) => {
+        if (!ignore) setLoadError(getErrorMessage(err, "Could not load your profile."));
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const updateProfile = async (e) => {
     e.preventDefault();
+    setError("");
+    setNotice("");
+    setSaving(true);
 
-    let avatarUrl = user.avatar || "";
+    try {
+      const changes = { name };
+      if (avatar) changes.avatar = await uploadImage(avatar);
 
-    if (avatar) {
-      const formData = new FormData();
-      formData.append("image", avatar);
+      const res = await api.put("/api/users/profile", changes);
 
-      const uploadRes = await axios.post(
-        `${API_URL}/api/upload`,
-        formData
-      );
-
-      avatarUrl = uploadRes.data.imageUrl;
+      setUser(res.data);
+      setName(res.data.name);
+      setAvatar(null);
+      setFileInputKey((key) => key + 1);
+      setNotice("Profile updated.");
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not update your profile."));
+    } finally {
+      setSaving(false);
     }
-
-    const res = await axios.put(
-      `${API_URL}/api/users/profile`,
-      {
-        name,
-        avatar: avatarUrl,
-      },
-      {
-        headers: {
-          Authorization: token,
-        },
-      }
-    );
-
-    setUser(res.data);
-    alert("Profile updated successfully");
   };
-
-  if (!user) {
-    return <h2>Loading...</h2>;
-  }
 
   return (
     <div>
@@ -74,41 +63,62 @@ function Profile() {
       <div style={{ padding: "20px" }}>
         <h1>Profile</h1>
 
-        {user.avatar && (
-          <img
-            src={user.avatar}
-            alt="avatar"
-            width="150"
-            style={{
-              borderRadius: "50%",
-            }}
-          />
+        {!user && !loadError && <p>Loading...</p>}
+
+        {loadError && (
+          <div className="form-error" role="alert">
+            <p>{loadError}</p>
+            <button onClick={() => window.location.reload()}>Try again</button>
+          </div>
         )}
 
-        <form onSubmit={updateProfile}>
-          <br />
+        {user && (
+          <>
+            {user.avatar && (
+              <img
+                src={user.avatar}
+                alt="avatar"
+                width="150"
+                style={{
+                  borderRadius: "50%",
+                }}
+              />
+            )}
 
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
+            {error && <div className="form-error" role="alert">{error}</div>}
+            {notice && <div className="form-notice" role="status">{notice}</div>}
 
-          <br /><br />
+            <form onSubmit={updateProfile}>
+              <br />
 
-          <input
-            type="file"
-            onChange={(e) => setAvatar(e.target.files[0])}
-          />
+              <input
+                type="text"
+                aria-label="Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
 
-          <br /><br />
+              <br /><br />
 
-          <button type="submit">
-            Update Profile
-          </button>
-        </form>
+              <input
+                key={fileInputKey}
+                type="file"
+                aria-label="Profile photo"
+                accept={IMAGE_TYPES}
+                onChange={(e) => setAvatar(e.target.files[0] ?? null)}
+              />
 
-        <p>{user.email}</p>
+              <br /><br />
+
+              <button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Update Profile"}
+              </button>
+            </form>
+
+            <p>{user.email}</p>
+          </>
+        )}
       </div>
     </div>
   );

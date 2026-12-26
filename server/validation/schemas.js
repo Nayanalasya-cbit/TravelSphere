@@ -30,6 +30,11 @@ const days = z
 
 const currency = z.enum(CURRENCIES, { error: "Choose a supported currency" });
 
+const location = z.strictObject({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+});
+
 const stopSchema = z.strictObject({
   name: text("Stop name", 120),
   category: z.enum(CATEGORIES, { error: "Choose a valid category" }),
@@ -43,6 +48,14 @@ const stopSchema = z.strictObject({
     .min(0, "Cost cannot be negative")
     .max(1_000_000_000, "Cost is too large"),
   notes: z.string().trim().max(200, "Notes must be 200 characters or fewer").default(""),
+  location: location.nullable().default(null), // null = not confirmed on the map
+});
+
+// One suggestion from the AI. slice() because a long tip is no reason to reject a place.
+const suggestedPlaceSchema = z.object({
+  ...stopSchema.omit({ location: true }).shape,
+  notes: z.string().default("").transform((value) => value.trim().slice(0, 200)),
+  priority: z.number().int().min(1).max(5),
 });
 
 const itinerarySchema = z.strictObject({
@@ -109,7 +122,12 @@ const generateItinerarySchema = z.strictObject({
   destination: text("Destination", 120),
   budget,
   currency: currency.default("INR"),
-  days,
+  days: days.max(14, "AI planning covers up to 14 days"),
+});
+
+const optimizeItinerarySchema = z.strictObject({
+  destination: text("Destination", 120),
+  itinerary: itinerarySchema,
 });
 
 const idParamSchema = z.object({
@@ -123,6 +141,8 @@ module.exports = {
   updateTripSchema,
   updateProfileSchema,
   itinerarySchema,
+  suggestedPlaceSchema,
   generateItinerarySchema,
+  optimizeItinerarySchema,
   idParamSchema,
 };

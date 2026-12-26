@@ -1,23 +1,10 @@
-const attractions = {
-  Goa: [
-    "Baga Beach",
-    "Calangute Beach",
-    "Fort Aguada"
-  ],
+import ItineraryView from "./ItineraryView";
+import { getAttractions } from "../utils/attractions";
+import { formatMoney } from "../utils/itinerary";
 
-  Hyderabad: [
-    "Charminar",
-    "Golconda Fort",
-    "Ramoji Film City"
-  ],
+function TripCard({ trip, onDelete, onEdit, isDeleting, disabled }) {
+  const attractions = getAttractions(trip.destination);
 
-  Delhi: [
-    "India Gate",
-    "Red Fort",
-    "Qutub Minar"
-  ]
-};
-function TripCard({ trip, onDelete, onEdit }) {
   return (
     <div
       style={{
@@ -46,23 +33,32 @@ function TripCard({ trip, onDelete, onEdit }) {
 
         <p><strong>Destination:</strong> {trip.destination}</p>
         <p><strong>Description:</strong> {trip.description}</p>
-        <p><strong>Budget:</strong> {trip.budget}</p>
-        {attractions[trip.destination] && (
-  <>
-    <p>
-      <strong>Nearby Attractions:</strong>
-    </p>
+        <p>
+          <strong>Budget:</strong>{" "}
+          {trip.budget == null ? "Not set" : formatMoney(trip.budget, trip.currency)}
+        </p>
+        {trip.days && <p><strong>Days:</strong> {trip.days}</p>}
 
-    <ul>
-      {attractions[trip.destination].map((place) => (
-        <li key={place}>{place}</li>
-      ))}
-    </ul>
-  </>
-)}
+        {attractions.length > 0 && (
+          <>
+            <p>
+              <strong>Nearby Attractions:</strong>
+            </p>
+
+            <ul>
+              {attractions.map((place) => (
+                <li key={place}>{place}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {trip.itinerary && (
+          <ItineraryView itinerary={trip.itinerary} currency={trip.currency} />
+        )}
 
         <a
-          href={`https://www.google.com/maps/search/?api=1&query=${trip.destination}`}
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trip.destination)}`}
           target="_blank"
           rel="noreferrer"
           style={{
@@ -80,6 +76,7 @@ function TripCard({ trip, onDelete, onEdit }) {
 
         <button
           onClick={() => onDelete(trip._id)}
+          disabled={disabled}
           style={{
             background: "#dc2626",
             color: "white",
@@ -89,11 +86,12 @@ function TripCard({ trip, onDelete, onEdit }) {
             cursor: "pointer",
           }}
         >
-          Delete
+          {isDeleting ? "Deleting..." : "Delete"}
         </button>
 
         <button
           onClick={() => onEdit(trip)}
+          disabled={disabled}
           style={{
             marginLeft: "10px",
             background: "#16a34a",

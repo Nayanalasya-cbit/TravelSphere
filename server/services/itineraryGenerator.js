@@ -1,166 +1,147 @@
-// Knows nothing about Express, so scripts and tests can call it directly.
-const {
-  GoogleGenerativeAI,
-  GoogleGenerativeAIAbortError,
-} = require("@google/generative-ai");
+// AI suggests places -> the map confirms them -> the optimizer builds the days.
+// Knows nothing about Express or MongoDB, so scripts and tests can call it directly.
 const ApiError = require("../utils/ApiError");
-const { CATEGORIES } = require("../utils/constants");
-const { itinerarySchema } = require("../validation/schemas");
+const { optimize } = require("./optimizer");
+const { routeMinutes } = require("./travel");
 
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const MAX_ATTEMPTS = 2;
-const TIMEOUT_MS = 40_000; // per attempt; two attempts stay under the client's 90 s
-const RETRY_DELAY_MS = 1_000;
-const MAX_MINUTES_PER_DAY = 14 * 60;
+const LOOKUP_BUDGET_MS = 45_000; // about 40 places at one per second
+const MIN_CONFIRMED_PER_DAY = 2;
+const MAX_TITLE_LENGTH = 100;
 
-// The shape Gemini must return. Zod still checks the result afterwards,
-// because a schema guarantees structure, not sensible values.
-const RESPONSE_SCHEMA = {
-  type: "object",
-  properties: {
-    days: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          title: { type: "string", description: "Short theme for the day" },
-          stops: {
-            type: "array",
-            description: "Stops in visiting order",
-            items: {
-              type: "object",
-              properties: {
-                name: { type: "string", description: "Real, specific place name" },
-                category: { type: "string", format: "enum", enum: CATEGORIES },
-                durationMinutes: { type: "integer" },
-                estimatedCost: { type: "number" },
-                notes: { type: "string", description: "One practical tip, under 150 characters" },
-              },
-              required: ["name", "category", "durationMinutes", "estimatedCost", "notes"],
-            },
-          },
-        },
-        required: ["title", "stops"],
-      },
-    },
-  },
-  required: ["days"],
+const toStop = ({ name, category, durationMinutes, estimatedCost, notes, location }) => ({
+  name,
+  category,
+  durationMinutes,
+  estimatedCost,
+  notes,
+  location,
+});
+
+// "Fort Aguada & Anjuna Beach": the two most important stops, in visiting order.
+const makeTitle = (stops) => {
+  if (stops.length === 0) return "Free day";
+
+  const top = [...stops].sort((a, b) => (b.priority ?? 3) - (a.priority ?? 3)).slice(0, 2);
+  return stops
+    .filter((stop) => top.includes(stop))
+    .map((stop) => stop.name)
+    .join(" & ")
+    .slice(0, MAX_TITLE_LENGTH)
+    .trim();
 };
 
-// Raised when Gemini answered, but the plan is unusable.
-class InvalidPlanError extends Error {}
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const isTimeout = (error) =>
-  error instanceof GoogleGenerativeAIAbortError || error.name === "AbortError";
-
-const isRetryable = (error) =>
-  error instanceof InvalidPlanError || error.status === 429 || error.status >= 500;
-
-const buildPrompt = ({ destination, budget, currency, days }, previousProblem) => {
-  const stopsPerDay = days <= 7 ? "3 to 5" : "2 to 3"; // keeps long trips fast
-
-  return `Plan a trip for one traveller.
-
-Destination: ${destination}
-Total budget: ${budget} ${currency}
-Number of days: ${days}
-
-Rules:
-- Return exactly ${days} day(s), with ${stopsPerDay} stops each, in visiting order.
-- Use real, specific places in or near the destination. Do not repeat a place.
-- Group stops that are close together on the same day.
-- durationMinutes is time spent at the stop, from 5 to 720. A day must total under 12 hours.
-- estimatedCost is in ${currency}: entry fees, food and local transport for that stop. Use 0 if it is free.
-- Leave out hotels and travel to the destination. All costs together must stay within the budget.
-${previousProblem ? `\nYour previous answer was rejected: ${previousProblem}. Fix this.\n` : ""}`;
+const findDestination = async (geocoder, destination) => {
+  const center = await geocoder.locateDestination(destination);
+  if (center === null) {
+    throw new ApiError(
+      422,
+      `We couldn't find "${destination}" on the map. Check the spelling, or try a nearby city.`
+    );
+  }
+  return center; // undefined when the map service is down: carry on without it
 };
 
-const parsePlan = (response, expectedDays) => {
-  let raw;
-  try {
-    raw = JSON.parse(response.text()); // text() throws if the answer was blocked
-  } catch {
-    throw new InvalidPlanError("the answer was blocked or was not complete JSON");
-  }
+const createItineraryGenerator = ({
+  suggestPlaces,
+  geocoder,
+  lookupBudgetMs = LOOKUP_BUDGET_MS,
+}) => {
+  // -> { itinerary, skipped: [{ name, reason: "not_found" | "not_checked" | "no_room" }] }
+  const generateItinerary = async (request) => {
+    const center = await findDestination(geocoder, request.destination);
+    const suggestions = await suggestPlaces(request);
+    const lookups = await geocoder.locatePlaces(
+      request.destination,
+      center,
+      suggestions.map((place) => place.name),
+      lookupBudgetMs
+    );
 
-  const parsed = itinerarySchema.safeParse(raw);
-  if (!parsed.success) {
-    const { path, message } = parsed.error.issues[0];
-    throw new InvalidPlanError(`${path.join(".")}: ${message}`);
-  }
+    const confirmed = [];
+    const unconfirmed = [];
+    const seenOsmIds = new Set();
 
-  const { days } = parsed.data;
-  if (days.length !== expectedDays) {
-    throw new InvalidPlanError(`expected ${expectedDays} days but got ${days.length}`);
-  }
+    for (const place of suggestions) {
+      const { status, location = null, osmId } = lookups.get(place.name);
 
-  days.forEach(({ stops }, index) => {
-    if (stops.length === 0) throw new InvalidPlanError(`day ${index + 1} has no stops`);
-
-    const minutes = stops.reduce((sum, stop) => sum + stop.durationMinutes, 0);
-    if (minutes > MAX_MINUTES_PER_DAY) {
-      throw new InvalidPlanError(`day ${index + 1} is ${minutes} minutes long`);
+      if (status !== "found") unconfirmed.push({ ...place, location: null, status });
+      else if (!seenOsmIds.has(osmId)) {
+        // Two names for the same spot count once.
+        seenOsmIds.add(osmId);
+        confirmed.push({ ...place, location, status });
+      }
     }
-  });
 
-  return parsed.data;
-};
+    // Prefer confirmed places. Use the others only when there are too few.
+    const needsMore = confirmed.length < request.days * MIN_CONFIRMED_PER_DAY;
+    const pool = needsMore ? [...confirmed, ...unconfirmed] : confirmed;
 
-// 503: temporary, worth retrying. 502: Gemini's answer or our request was bad.
-const toApiError = (error) => {
-  if (error instanceof InvalidPlanError) {
-    return new ApiError(502, "The AI service returned an unusable plan. Please try again.");
-  }
-  if (isTimeout(error)) {
-    return new ApiError(503, "The AI service took too long to respond. Please try again.");
-  }
-  if (error.status === 429) {
-    return new ApiError(503, "The AI service is busy or over its quota. Please try again later.");
-  }
-  if (error.status === undefined || error.status >= 500) {
-    return new ApiError(503, "The AI service is unavailable right now. Please try again.");
-  }
-  return new ApiError(502, "The AI service rejected the request. Please try again later.");
-};
+    const { days, unused } = optimize({
+      places: pool,
+      days: request.days,
+      budget: request.budget,
+    });
 
-// request: { destination, budget, currency, days } -> { days: [{ title, stops }] }
-const generateItinerary = async (request) => {
-  if (!process.env.GEMINI_API_KEY) {
-    console.error("GEMINI_API_KEY is not set");
-    throw new ApiError(503, "AI itineraries are not available right now.");
-  }
-
-  const modelName = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const model = new GoogleGenerativeAI(process.env.GEMINI_API_KEY).getGenerativeModel(
-    {
-      model: modelName,
-      generationConfig: {
-        responseMimeType: "application/json",
-        responseSchema: RESPONSE_SCHEMA,
-      },
-    },
-    { timeout: TIMEOUT_MS }
-  );
-
-  let previousProblem;
-
-  for (let attempt = 1; ; attempt += 1) {
-    try {
-      const result = await model.generateContent(buildPrompt(request, previousProblem));
-      return parsePlan(result.response, request.days);
-    } catch (error) {
-      console.error(
-        `Gemini attempt ${attempt} failed (model=${modelName}, status=${error.status ?? "none"}):`,
-        error.message
-      );
-      if (attempt >= MAX_ATTEMPTS || !isRetryable(error)) throw toApiError(error);
-
-      if (error instanceof InvalidPlanError) previousProblem = error.message;
-      else await wait(RETRY_DELAY_MS);
+    if (days.every((stops) => stops.length === 0)) {
+      throw new ApiError(422, "No plan fits this budget. Try a higher budget.");
     }
-  }
+
+    const leftOut = needsMore ? unused : [...unused, ...unconfirmed];
+
+    return {
+      itinerary: {
+        days: days.map((stops) => ({ title: makeTitle(stops), stops: stops.map(toStop) })),
+      },
+      skipped: leftOut.map(({ name, status }) => ({
+        name,
+        reason: status === "found" ? "no_room" : status,
+      })),
+    };
+  };
+
+  // Keeps every stop, finds missing locations, and moves stops to cut travel.
+  // -> { itinerary, travelMinutes: { before, after } }
+  const optimizeItinerary = async ({ destination, itinerary }) => {
+    const stops = itinerary.days.flatMap((day) => day.stops);
+    const missing = [...new Set(stops.filter((s) => !s.location).map((s) => s.name))];
+
+    let lookups = new Map();
+    if (missing.length > 0) {
+      const center = await findDestination(geocoder, destination);
+      lookups = await geocoder.locatePlaces(destination, center, missing, lookupBudgetMs);
+    }
+
+    const places = stops.map((stop) => ({
+      ...stop,
+      location: stop.location ?? lookups.get(stop.name)?.location ?? null,
+    }));
+
+    let next = 0;
+    const initialDays = itinerary.days.map((day) => day.stops.map(() => next++));
+    const { days } = optimize({ places, initialDays });
+
+    const travel = (list) => list.reduce((sum, day) => sum + routeMinutes(day), 0);
+    const daysBefore = initialDays.map((indexes) => indexes.map((i) => places[i]));
+
+    return {
+      itinerary: {
+        days: days.map((dayStops, i) => {
+          // Keep the user's title unless different stops moved in.
+          const sameStops =
+            dayStops.length === daysBefore[i].length &&
+            dayStops.every((stop) => daysBefore[i].includes(stop));
+
+          return {
+            title: sameStops ? itinerary.days[i].title : makeTitle(dayStops),
+            stops: dayStops.map(toStop),
+          };
+        }),
+      },
+      travelMinutes: { before: travel(daysBefore), after: travel(days) },
+    };
+  };
+
+  return { generateItinerary, optimizeItinerary };
 };
 
-module.exports = { generateItinerary };
+module.exports = { createItineraryGenerator };

@@ -1,147 +1,222 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import Navbar from "../components/Navbar";
 import TripCard from "../components/TripCard";
+import ItineraryEditor from "../components/ItineraryEditor";
+import api, { getErrorMessage } from "../api/client";
+import { uploadImage, IMAGE_TYPES } from "../api/uploadImage";
+import { CURRENCIES, MAX_AI_DAYS, toPayload } from "../utils/itinerary";
 import "./Dashboard.css";
 
-const API_URL = "https://travelsphere-lvz4.onrender.com";
+// Gemini plus one map lookup per second for new places.
+const PLANNING_TIMEOUT_MS = 180_000;
+
+const EMPTY_FORM = {
+  title: "",
+  destination: "",
+  description: "",
+  budget: "",
+  currency: "INR",
+  days: "",
+};
 
 function Dashboard() {
   const [trips, setTrips] = useState([]);
+  const [loadingTrips, setLoadingTrips] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
-  const [title, setTitle] = useState("");
-  const [destination, setDestination] = useState("");
-  const [description, setDescription] = useState("");
-  const [budget, setBudget] = useState("");
-  const [days, setDays] = useState("");
-  const [itinerary, setItinerary] = useState("");
+  const [form, setForm] = useState(EMPTY_FORM);
   const [image, setImage] = useState(null);
+  const [fileInputKey, setFileInputKey] = useState(0); // new key = empty file input
   const [editingId, setEditingId] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
 
-  const token = localStorage.getItem("token");
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
 
-  const fetchTrips = async () => {
-    const res = await axios.get(`${API_URL}/api/trips/my-trips`, {
-      headers: {
-        Authorization: token,
-      },
-    });
+  const [itinerary, setItinerary] = useState(null);
+  const [planNotice, setPlanNotice] = useState("");
+  const [planning, setPlanning] = useState(null); // null, "generate" or "optimize"
+  const [aiError, setAiError] = useState(null); // { kind, message }
 
-    setTrips(res.data);
-  };
+  // Planning also blocks save, edit and cancel, so a late answer
+  // can't land on another trip.
+  const isBusy = saving || planning !== null || deletingId !== null;
 
   useEffect(() => {
-    fetchTrips();
+    let ignore = false;
+
+    api
+      .get("/api/trips/my-trips")
+      .then((res) => {
+        if (!ignore) setTrips(res.data);
+      })
+      .catch((err) => {
+        if (!ignore) setLoadError(getErrorMessage(err, "Could not load your trips."));
+      })
+      .finally(() => {
+        if (!ignore) setLoadingTrips(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
-  const createTrip = async (e) => {
-    e.preventDefault();
-
-    let imageUrl = "";
-
-    if (image) {
-      const formData = new FormData();
-      formData.append("image", image);
-
-      const uploadRes = await axios.post(
-        `${API_URL}/api/upload`,
-        formData
-      );
-
-      imageUrl = uploadRes.data.imageUrl;
-    }
-
-    if (editingId) {
-      await axios.put(
-        `${API_URL}/api/trips/${editingId}`,
-        {
-          title,
-          destination,
-          description,
-          budget,
-          image: imageUrl,
-        },
-        {
-          headers: {
-            Authorization: token,
-          },
-        }
-      );
-
-      setEditingId(null);
-    } else {
-      await axios.post(
-        `${API_URL}/api/trips`,
-        {
-          title,
-          destination,
-          description,
-          budget,
-          image: imageUrl,
-        },
-        {
-          headers: {
-            Authorization: token,
-          },
-        }
-      );
-    }
-
-    setTitle("");
-    setDestination("");
-    setDescription("");
-    setBudget("");
-    setDays("");
-    setImage(null);
-    setItinerary("");
-
-    fetchTrips();
+  const updateField = (e) => {
+    const { name, value } = e.target;
+    setForm((current) => ({ ...current, [name]: value }));
   };
 
-  const generateItinerary = async () => {
+  const clearImage = () => {
+    setImage(null);
+    setFileInputKey((key) => key + 1);
+  };
+
+  const resetForm = () => {
+    setForm(EMPTY_FORM);
+    setEditingId(null);
+    setFormError("");
+    setItinerary(null);
+    setAiError(null);
+    setPlanNotice("");
+    clearImage();
+  };
+
+  const saveTrip = async (e) => {
+    e.preventDefault();
+    setFormError("");
+    setSaving(true);
+
     try {
-      const res = await axios.post(
-        `${API_URL}/api/ai/itinerary`,
-        {
-          destination,
-          budget,
-          days,
-        },
-        {
-          headers: {
-            Authorization: token,
-          },
-        }
-      );
+      const payload = {
+        ...form,
+        budget: Number(form.budget),
+        days: Number(form.days),
+        itinerary: itinerary && toPayload(itinerary), // null means "no plan"
+      };
+
+      // Send image only when a new photo was chosen.
+      // Leaving it out tells the server to keep the current one.
+      if (image) payload.image = await uploadImage(image);
+
+      if (editingId) {
+        const res = await api.put(`/api/trips/${editingId}`, payload);
+        setTrips((current) =>
+          current.map((trip) => (trip._id === editingId ? res.data.trip : trip))
+        );
+      } else {
+        const res = await api.post("/api/trips", payload);
+        setTrips((current) => [...current, res.data.trip]);
+      }
+
+      resetForm();
+    } catch (err) {
+      setFormError(getErrorMessage(err, "Could not save the trip."));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Runs one planning request. The current plan stays until a new one arrives.
+  const plan = async (kind, path, body, describe) => {
+    setAiError(null);
+    setPlanNotice("");
+    setPlanning(kind);
+
+    try {
+      const res = await api.post(path, body, { timeout: PLANNING_TIMEOUT_MS });
 
       setItinerary(res.data.itinerary);
-    } catch (error) {
-      console.log(error);
+      setPlanNotice(describe(res.data));
+    } catch (err) {
+      setAiError({ kind, message: getErrorMessage(err, "Could not plan this trip.") });
+    } finally {
+      setPlanning(null);
     }
   };
 
+  const generateItinerary = () =>
+    plan(
+      "generate",
+      "/api/ai/itinerary",
+      {
+        destination: form.destination,
+        budget: Number(form.budget),
+        currency: form.currency,
+        days: Number(form.days),
+      },
+      ({ skipped }) => {
+        const notFound = skipped
+          .filter(({ reason }) => reason === "not_found")
+          .map(({ name }) => name);
+        return notFound.length > 0
+          ? `Suggested but not found on the map: ${notFound.join(", ")}.`
+          : "";
+      }
+    );
+
+  const optimizeItinerary = () =>
+    plan(
+      "optimize",
+      "/api/ai/optimize",
+      { destination: form.destination, itinerary: toPayload(itinerary) },
+      ({ travelMinutes: { before, after } }) =>
+        after < before
+          ? `Estimated travel between stops: ${before} min before, ${after} min now.`
+          : "This is already the best order we could find."
+    );
+
   const editTrip = (trip) => {
+    resetForm();
     setEditingId(trip._id);
-    setTitle(trip.title);
-    setDestination(trip.destination);
-    setDescription(trip.description);
-    setBudget(trip.budget);
+    setForm({
+      title: trip.title,
+      destination: trip.destination,
+      description: trip.description,
+      budget: trip.budget ?? "",
+      currency: trip.currency ?? "INR",
+      days: trip.days ?? "",
+    });
+    setItinerary(trip.itinerary ?? null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const deleteTrip = async (id) => {
-    await axios.delete(`${API_URL}/api/trips/${id}`, {
-      headers: {
-        Authorization: token,
-      },
-    });
+    setDeleteError("");
+    setDeletingId(id);
 
-    fetchTrips();
+    try {
+      await api.delete(`/api/trips/${id}`);
+
+      setTrips((current) => current.filter((trip) => trip._id !== id));
+      if (id === editingId) resetForm();
+    } catch (err) {
+      setDeleteError(getErrorMessage(err, "Could not delete the trip."));
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   const logout = () => {
     localStorage.removeItem("token");
     window.location.href = "/login";
   };
+
+  const canGenerate =
+    form.destination.trim() &&
+    form.budget &&
+    form.days &&
+    Number(form.days) <= MAX_AI_DAYS;
+
+  const daysMismatch =
+    itinerary && Number(form.days) !== itinerary.days.length;
+
+  let generateLabel = itinerary ? "Regenerate (replaces this plan)" : "Generate AI Itinerary";
+  if (planning === "generate") generateLabel = "Planning...";
+
+  let submitLabel = editingId ? "Update Trip" : "Create Trip";
+  if (saving) submitLabel = "Saving...";
 
   return (
     <div>
@@ -158,83 +233,197 @@ function Dashboard() {
           {editingId ? "Update Trip" : "Create Trip"}
         </h2>
 
-        <form className="trip-form" onSubmit={createTrip}>
+        <form className="trip-form" onSubmit={saveTrip}>
+          {formError && <div className="form-error" role="alert">{formError}</div>}
+
           <input
             type="text"
+            name="title"
             placeholder="Title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            value={form.title}
+            onChange={updateField}
+            maxLength={120}
+            required
           />
 
           <br /><br />
 
           <input
             type="text"
+            name="destination"
             placeholder="Destination"
-            value={destination}
-            onChange={(e) => setDestination(e.target.value)}
+            value={form.destination}
+            onChange={updateField}
+            maxLength={120}
+            required
           />
 
           <br /><br />
 
           <input
             type="text"
+            name="description"
             placeholder="Description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-
-          <br /><br />
-
-          <input
-            type="text"
-            placeholder="Budget"
-            value={budget}
-            onChange={(e) => setBudget(e.target.value)}
+            value={form.description}
+            onChange={updateField}
+            maxLength={2000}
+            required
           />
 
           <br /><br />
 
           <input
             type="number"
+            name="budget"
+            placeholder="Budget"
+            value={form.budget}
+            onChange={updateField}
+            min="0.01"
+            step="any"
+            required
+          />
+
+          <br /><br />
+
+          <select
+            name="currency"
+            aria-label="Currency"
+            value={form.currency}
+            onChange={updateField}
+            disabled={Boolean(itinerary)}
+          >
+            {CURRENCIES.map((currency) => (
+              <option key={currency}>{currency}</option>
+            ))}
+          </select>
+
+          {itinerary && (
+            <small>Remove the itinerary to change currency. Its costs are not converted.</small>
+          )}
+
+          <br /><br />
+
+          <input
+            type="number"
+            name="days"
             placeholder="Days"
-            value={days}
-            onChange={(e) => setDays(e.target.value)}
+            value={form.days}
+            onChange={updateField}
+            min="1"
+            max="30"
+            step="1"
+            required
           />
 
           <br /><br />
 
           <input
+            key={fileInputKey}
             type="file"
-            onChange={(e) => setImage(e.target.files[0])}
+            aria-label="Trip photo"
+            accept={IMAGE_TYPES}
+            onChange={(e) => setImage(e.target.files[0] ?? null)}
           />
 
-          <br /><br />
-
-          <button type="submit">
-            {editingId ? "Update Trip" : "Create Trip"}
-          </button>
+          {editingId && <small>Leave the photo empty to keep the current one.</small>}
 
           <br /><br />
 
           <button
             type="button"
             onClick={generateItinerary}
+            disabled={isBusy || !canGenerate}
           >
-            Generate AI Itinerary
+            {generateLabel}
           </button>
-        </form>
 
-        {itinerary && (
-          <div className="ai-box">
-            <h3>AI Itinerary</h3>
-            {itinerary}
-          </div>
-        )}
+          {!canGenerate && (
+            <small>
+              Fill in destination, budget and days (up to {MAX_AI_DAYS}) first.
+            </small>
+          )}
+
+          {itinerary && (
+            <button
+              type="button"
+              onClick={optimizeItinerary}
+              disabled={isBusy || !form.destination.trim()}
+            >
+              {planning === "optimize" ? "Optimizing..." : "Check places and optimize route"}
+            </button>
+          )}
+
+          {planning && (
+            <p role="status">
+              Checking every place on the map. A new destination can take up to two minutes.
+            </p>
+          )}
+
+          {planNotice && (
+            <div className="form-notice" role="status">{planNotice}</div>
+          )}
+
+          {aiError && (
+            <div className="form-error" role="alert">
+              <p>{aiError.message}</p>
+              <button
+                type="button"
+                onClick={aiError.kind === "optimize" ? optimizeItinerary : generateItinerary}
+                disabled={isBusy || !canGenerate}
+              >
+                Try again
+              </button>
+            </div>
+          )}
+
+          {itinerary && (
+            <ItineraryEditor
+              itinerary={itinerary}
+              currency={form.currency}
+              budget={form.budget}
+              onChange={setItinerary}
+              onRemove={() => setItinerary(null)}
+            />
+          )}
+
+          {daysMismatch && (
+            <div className="form-error" role="alert">
+              This plan has {itinerary.days.length} day(s) but the trip has{" "}
+              {form.days || "no"} day(s). Regenerate the plan, remove it, or change
+              the days back.
+            </div>
+          )}
+
+          <br /><br />
+
+          <button type="submit" disabled={isBusy || Boolean(daysMismatch)}>
+            {submitLabel}
+          </button>
+
+          {editingId && (
+            <button type="button" onClick={resetForm} disabled={isBusy}>
+              Cancel
+            </button>
+          )}
+        </form>
 
         <hr />
 
         <h2>My Trips</h2>
+
+        {loadingTrips && <p>Loading your trips...</p>}
+        {deleteError && <div className="form-error" role="alert">{deleteError}</div>}
+
+        {loadError && (
+          <div className="form-error" role="alert">
+            <p>{loadError}</p>
+            <button onClick={() => window.location.reload()}>Try again</button>
+          </div>
+        )}
+
+        {!loadingTrips && !loadError && trips.length === 0 && (
+          <p>No trips yet. Create your first one above.</p>
+        )}
 
         <div className="trip-grid">
           {trips.map((trip) => (
@@ -243,6 +432,8 @@ function Dashboard() {
               trip={trip}
               onDelete={deleteTrip}
               onEdit={editTrip}
+              isDeleting={deletingId === trip._id}
+              disabled={isBusy}
             />
           ))}
         </div>

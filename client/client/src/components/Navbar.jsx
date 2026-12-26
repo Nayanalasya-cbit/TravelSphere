@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
 
+const linkStyle = {
+  color: "white",
+  textDecoration: "none",
+  marginRight: "20px",
+};
+
 function Navbar() {
   return (
     <nav
@@ -8,6 +14,7 @@ function Navbar() {
         padding: "15px",
         display: "flex",
         justifyContent: "space-between",
+        alignItems: "center",
       }}
     >
       <h2 style={{ color: "white" }}>
@@ -15,15 +22,12 @@ function Navbar() {
       </h2>
 
       <div>
-        <Link
-          to="/dashboard"
-          style={{
-            color: "white",
-            textDecoration: "none",
-            marginRight: "20px",
-          }}
-        >
+        <Link to="/dashboard" style={linkStyle}>
           Dashboard
+        </Link>
+
+        <Link to="/profile" style={linkStyle}>
+          Profile
         </Link>
       </div>
     </nav>

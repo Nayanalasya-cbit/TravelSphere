@@ -1,0 +1,7206 @@
+{
+ "answers": {
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Goa\",\"days\":3,\"budget\":15000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: North Goa Beaches and Culture",
+     "stops": [
+      {
+       "name": "Aguada Fort",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 50,
+       "notes": "Arrive early to beat the crowd and get great sea views.",
+       "location": null
+      },
+      {
+       "name": "Sinquerim Beach",
+       "category": "activity",
+       "durationMinutes": 120,
+       "estimatedCost": 500,
+       "notes": "Great spot for relaxing and trying a watersport.",
+       "location": null
+      },
+      {
+       "name": "Thalassa",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 1200,
+       "notes": "Enjoy Greek cuisine with a stunning cliffside sunset view.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Old Goa Heritage and Panjim",
+     "stops": [
+      {
+       "name": "Basilica of Bom Jesus",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Dress modestly as this is a revered historical church.",
+       "location": null
+      },
+      {
+       "name": "Fontainhas",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Walk through the Latin Quarter to see colorful Portuguese houses.",
+       "location": null
+      },
+      {
+       "name": "Viva Panjim",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 900,
+       "notes": "Try authentic Goan fish curry for lunch.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: South Goa Nature and Spice",
+     "stops": [
+      {
+       "name": "Dudhsagar Falls",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 500,
+       "notes": "Take a jeep safari through the sanctuary to reach the falls.",
+       "location": null
+      },
+      {
+       "name": "Sahakari Spice Farm",
+       "category": "activity",
+       "durationMinutes": 120,
+       "estimatedCost": 800,
+       "notes": "Includes a guided spice tour and a traditional Goan buffet lunch.",
+       "location": null
+      },
+      {
+       "name": "Palolem Beach",
+       "category": "rest",
+       "durationMinutes": 120,
+       "estimatedCost": 500,
+       "notes": "Wind down your trip with a peaceful evening by the bay.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Goa\",\"days\":3,\"budget\":15000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Basilica of Bom Jesus",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Visit early to avoid crowds and appreciate the baroque architecture.",
+    "priority": 5
+   },
+   {
+    "name": "Fort Aguada",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 50,
+    "notes": "Great spot for panoramic views of the Arabian Sea.",
+    "priority": 4
+   },
+   {
+    "name": "Palolem Beach",
+    "category": "activity",
+    "durationMinutes": 180,
+    "estimatedCost": 500,
+    "notes": "Relax on the white sand or try paddleboarding.",
+    "priority": 5
+   },
+   {
+    "name": "Anjuna Flea Market",
+    "category": "shopping",
+    "durationMinutes": 120,
+    "estimatedCost": 1000,
+    "notes": "Held every Wednesday, perfect for clothes and souvenirs.",
+    "priority": 3
+   },
+   {
+    "name": "Dudhsagar Falls",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 400,
+    "notes": "Take a jeep safari through the jungle to reach the falls.",
+    "priority": 5
+   },
+   {
+    "name": "Britto's",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1200,
+    "notes": "Famous beach shack in Baga offering Goan fish curry.",
+    "priority": 4
+   },
+   {
+    "name": "Chapora Fort",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Famous from the movie Dil Chahta Hai, ideal at sunset.",
+    "priority": 2
+   },
+   {
+    "name": "Panjim Inn",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 900,
+    "notes": "Authentic Goan-Portuguese dining in the Latin Quarter.",
+    "priority": 3
+   },
+   {
+    "name": "Aguada Lighthouse",
+    "category": "sight",
+    "durationMinutes": 30,
+    "estimatedCost": 20,
+    "notes": "Historic lighthouse located within the fort complex.",
+    "priority": 1
+   },
+   {
+    "name": "Gunpowder",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1100,
+    "notes": "Serves amazing South Indian and coastal cuisine in a garden.",
+    "priority": 5
+   },
+   {
+    "name": "Reis Magos Fort",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 50,
+    "notes": "Less crowded than Aguada, features a nice art gallery.",
+    "priority": 2
+   },
+   {
+    "name": "Mum's Kitchen",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1000,
+    "notes": "Dedicated to preserving traditional Goan mother-recipes.",
+    "priority": 4
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Hyderabad\",\"days\":2,\"budget\":5000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Historic Hyderabad",
+     "stops": [
+      {
+       "name": "Charminar",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 25,
+       "notes": "Visit early in the morning to avoid heavy crowds.",
+       "location": null
+      },
+      {
+       "name": "Makkah Masjid",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Dress modestly as it is a place of worship.",
+       "location": null
+      },
+      {
+       "name": "Shah Ghouse Cafe",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 250,
+       "notes": "Try their famous authentic Hyderabadi biryani.",
+       "location": null
+      },
+      {
+       "name": "Chowmahalla Palace",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 100,
+       "notes": "Explore the grand courtyards and vintage car collection.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Culture and Lake View",
+     "stops": [
+      {
+       "name": "Golconda Fort",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 25,
+       "notes": "Wear comfortable shoes for climbing the steps.",
+       "location": null
+      },
+      {
+       "name": "Pista House",
+       "category": "food",
+       "durationMinutes": 45,
+       "estimatedCost": 200,
+       "notes": "Enjoy a cup of Irani chai with osmania biscuits.",
+       "location": null
+      },
+      {
+       "name": "Hussain Sagar",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 55,
+       "notes": "Take a boat ride to see the Buddha statue.",
+       "location": null
+      },
+      {
+       "name": "Lumbini Park",
+       "category": "activity",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Watch the laser show in the evening.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Hyderabad\",\"days\":2,\"budget\":5000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Charminar",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 25,
+    "notes": "Visit early in the morning to avoid heavy crowds and traffic.",
+    "priority": 5
+   },
+   {
+    "name": "Golconda Fort",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 25,
+    "notes": "Hire a licensed guide at the entrance for historical context.",
+    "priority": 5
+   },
+   {
+    "name": "Chowmahalla Palace",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 100,
+    "notes": "Explore the vintage car collection in the main courtyard.",
+    "priority": 4
+   },
+   {
+    "name": "Salalar Jung Museum",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 50,
+    "notes": "Wear comfortable shoes as the museum has extensive galleries.",
+    "priority": 4
+   },
+   {
+    "name": "Qutb Shahi Tombs",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 20,
+    "notes": "Great spot for photography during late afternoon golden hour.",
+    "priority": 3
+   },
+   {
+    "name": "Paradise Restaurant",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 400,
+    "notes": "Try their iconic Hyderabadi chicken dum biryani.",
+    "priority": 5
+   },
+   {
+    "name": "Laad Bazaar",
+    "category": "shopping",
+    "durationMinutes": 90,
+    "estimatedCost": 500,
+    "notes": "Bargain politely when purchasing traditional lac bangles.",
+    "priority": 2
+   },
+   {
+    "name": "Hussain Sagar",
+    "category": "rest",
+    "durationMinutes": 45,
+    "estimatedCost": 50,
+    "notes": "Take a peaceful evening stroll along the Tank Bund promenade.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Jaipur\",\"days\":3,\"budget\":12000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Majestic Forts and Palaces",
+     "stops": [
+      {
+       "name": "Amber Palace",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 500,
+       "notes": "Arrive early to beat the crowds and enjoy the stunning mirror work inside.",
+       "location": null
+      },
+      {
+       "name": "Panna Meena ka Kund",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Great spot for photography, located just a short drive from Amber Palace.",
+       "location": null
+      },
+      {
+       "name": "Jal Mahal",
+       "category": "sight",
+       "durationMinutes": 30,
+       "estimatedCost": 0,
+       "notes": "View the beautiful water palace from the lakeside promenade.",
+       "location": null
+      },
+      {
+       "name": "Rawat Mishthan Bhandar",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 300,
+       "notes": "Try their famous pyaaz kachori for a delicious local snack.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: City Heritage and Culture",
+     "stops": [
+      {
+       "name": "City Palace of Jaipur",
+       "category": "sight",
+       "durationMinutes": 150,
+       "estimatedCost": 700,
+       "notes": "Explore the museums and the breathtaking Peacock Gate.",
+       "location": null
+      },
+      {
+       "name": "Jantar Mantar",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 200,
+       "notes": "UNESCO World Heritage site featuring the world's largest stone sundial.",
+       "location": null
+      },
+      {
+       "name": "Hawa Mahal",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 200,
+       "notes": "Iconic facade with 953 small windows; best viewed from across the street.",
+       "location": null
+      },
+      {
+       "name": "LMB Hotel Restaurant",
+       "category": "food",
+       "durationMinutes": 75,
+       "estimatedCost": 800,
+       "notes": "Taste traditional Rajasthani thali in the heart of the old city.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Sunset Views and Local Shopping",
+     "stops": [
+      {
+       "name": "Albert Hall Museum",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 300,
+       "notes": "Admire the Indo-Saracenic architecture and extensive artifact collections.",
+       "location": null
+      },
+      {
+       "name": "Bapu Bazaar",
+       "category": "shopping",
+       "durationMinutes": 120,
+       "estimatedCost": 1500,
+       "notes": "Perfect place to buy traditional mojris, textiles, and handicrafts.",
+       "location": null
+      },
+      {
+       "name": "Nahargarh Fort",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 200,
+       "notes": "Head up here in the late afternoon for a panoramic sunset view of Jaipur.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Jaipur\",\"days\":3,\"budget\":12000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Amber Fort",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 550,
+    "notes": "Arrive early in the morning to beat the crowds and the afternoon heat.",
+    "priority": 5
+   },
+   {
+    "name": "Hawa Mahal",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 200,
+    "notes": "Best photographed from across the street in the morning light.",
+    "priority": 5
+   },
+   {
+    "name": "City Palace",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 700,
+    "notes": "Hire an official audio guide at the entrance for detailed history.",
+    "priority": 4
+   },
+   {
+    "name": "Jantar Mantar",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 200,
+    "notes": "This astronomical observatory has the world's largest stone sundial.",
+    "priority": 4
+   },
+   {
+    "name": "Nahargarh Fort",
+    "category": "sight",
+    "durationMinutes": 150,
+    "estimatedCost": 200,
+    "notes": "Plan to stay here until sunset for panoramic views of the entire city.",
+    "priority": 4
+   },
+   {
+    "name": "Albert Hall Museum",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 300,
+    "notes": "The Indo-Saracenic architecture looks stunning when illuminated at night.",
+    "priority": 3
+   },
+   {
+    "name": "Jaigarh Fort",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 200,
+    "notes": "Home to Jaivana, which was once the world's largest cannon on wheels.",
+    "priority": 2
+   },
+   {
+    "name": "Gatore ki Chhatriyan",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 30,
+    "notes": "A peaceful and less crowded complex of royal cremation memorials.",
+    "priority": 1
+   },
+   {
+    "name": "LMB",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 600,
+    "notes": "Try their famous Ghevar and traditional Rajasthani thali.",
+    "priority": 5
+   },
+   {
+    "name": "Suvarna Mahal",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 3500,
+    "notes": "Fine dining inside a palace setting with royal Indian cuisine.",
+    "priority": 3
+   },
+   {
+    "name": "Rawat Mishtan Bhandar",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 250,
+    "notes": "Grab some of their legendary spicy Pyaaz Kachori for a quick snack.",
+    "priority": 4
+   },
+   {
+    "name": "Tapri Central",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 600,
+    "notes": "A popular modern tea house offering great views and fusion snacks.",
+    "priority": 2
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Kyoto\",\"days\":4,\"budget\":60000,\"currency\":\"JPY\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Historic Higashiyama and Gion",
+     "stops": [
+      {
+       "name": "Kiyomizu-dera",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 400,
+       "notes": "Arrive early to beat the crowds and enjoy the view.",
+       "location": null
+      },
+      {
+       "name": "Ninenzaka",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Great preserved street for traditional souvenirs.",
+       "location": null
+      },
+      {
+       "name": "Gion",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Walk along Hanami-koji street in the late afternoon.",
+       "location": null
+      },
+      {
+       "name": "Gion Tanto",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 2000,
+       "notes": "Try the delicious okonomiyaki.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Northern Kyoto Temples",
+     "stops": [
+      {
+       "name": "Kinkaku-ji",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 500,
+       "notes": "The Golden Pavilion is stunning in the morning light.",
+       "location": null
+      },
+      {
+       "name": "Ryoan-ji",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 600,
+       "notes": "Take time to contemplate the famous rock garden.",
+       "location": null
+      },
+      {
+       "name": "Arashiyama Bamboo Grove",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Stroll through the towering stalks of bamboo.",
+       "location": null
+      },
+      {
+       "name": "Arashiyama Yoshizumi",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 3500,
+       "notes": "Enjoy a traditional tofu set meal.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Central Kyoto and Culture",
+     "stops": [
+      {
+       "name": "Nijo Castle",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 800,
+       "notes": "Listen to the nightingale floors inside the palace.",
+       "location": null
+      },
+      {
+       "name": "Nishiki Market",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 2500,
+       "notes": "Sample various local street foods along the narrow arcade.",
+       "location": null
+      },
+      {
+       "name": "Kyoto Imperial Palace",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Explore the expansive historic gardens and grounds.",
+       "location": null
+      },
+      {
+       "name": "Pontocho Alley",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 4000,
+       "notes": "Dine alongside the Kamogawa river.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 4: Southern Shrines and Mountains",
+     "stops": [
+      {
+       "name": "Fushimi Inari-taisha",
+       "category": "sight",
+       "durationMinutes": 150,
+       "estimatedCost": 0,
+       "notes": "Hike through thousands of bright red torii gates.",
+       "location": null
+      },
+      {
+       "name": "Tofuku-ji",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 1000,
+       "notes": "Visit for the stunning moss and Zen gardens.",
+       "location": null
+      },
+      {
+       "name": "Kyoto Station",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 1500,
+       "notes": "Grab some sweets and bento before departure.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Kyoto\",\"days\":4,\"budget\":60000,\"currency\":\"JPY\"}]": [
+   {
+    "name": "Fushimi Inari Shrine",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 0,
+    "notes": "Arrive early around sunrise to beat the heavy crowds along the torii gates.",
+    "priority": 5
+   },
+   {
+    "name": "Kinkaku-ji",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 500,
+    "notes": "Best photographed from across the pond when the morning sun hits the pavilion.",
+    "priority": 5
+   },
+   {
+    "name": "Kiyomizu-dera",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 400,
+    "notes": "Wear comfortable shoes for the steep uphill walk through the historic streets.",
+    "priority": 5
+   },
+   {
+    "name": "Nishiki Market",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 2500,
+    "notes": "Bring cash for small street food stalls and try local skewers.",
+    "priority": 4
+   },
+   {
+    "name": "Arashiyama Bamboo Grove",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Combine this with a short walk to the nearby Tenryu-ji temple gardens.",
+    "priority": 5
+   },
+   {
+    "name": "Gion",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Be respectful of geiko and maiko and avoid taking close-up photos without permission.",
+    "priority": 4
+   },
+   {
+    "name": "Ginkaku-ji",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 500,
+    "notes": "Take the Philosopher's Path right after visiting for a peaceful walk.",
+    "priority": 3
+   },
+   {
+    "name": "Ryoan-ji",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 600,
+    "notes": "Take time to sit quietly and contemplate the famous rock garden.",
+    "priority": 3
+   },
+   {
+    "name": "Pontocho Alley",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 6000,
+    "notes": "Many restaurants offer scenic dining decks overlooking the Kamogawa river in summer.",
+    "priority": 4
+   },
+   {
+    "name": "Nijo Castle",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 800,
+    "notes": "Listen closely to the Nightingale floors that squeak to warn of intruders.",
+    "priority": 3
+   },
+   {
+    "name": "Kyoto National Museum",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 700,
+    "notes": "Check special exhibition schedules online before visiting.",
+    "priority": 2
+   },
+   {
+    "name": "Ippudo Kyoto Porta",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 1200,
+    "notes": "Located underground near Kyoto Station for quick and delicious tonkotsu ramen.",
+    "priority": 3
+   },
+   {
+    "name": "Kyoto International Manga Museum",
+    "category": "activity",
+    "durationMinutes": 90,
+    "estimatedCost": 900,
+    "notes": "Great rainy day activity where you can freely read manga on wooden shelves.",
+    "priority": 2
+   },
+   {
+    "name": "Tofuku-ji",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 1000,
+    "notes": "Visit during autumn to see the breathtaking views of colorful maple leaves.",
+    "priority": 3
+   },
+   {
+    "name": "Gyoza Hohei",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 2000,
+    "notes": "Famous for delicate gyoza paired with local craft beer or highballs.",
+    "priority": 3
+   },
+   {
+    "name": "Kyoto Tower",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 900,
+    "notes": "Offers a panoramic view of the entire city grid right outside Kyoto Station.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Paris\",\"days\":3,\"budget\":400,\"currency\":\"EUR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Classic Paris Highlights",
+     "stops": [
+      {
+       "name": "Louvre Museum",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 22,
+       "notes": "Book timed entry tickets in advance online.",
+       "location": null
+      },
+      {
+       "name": "Café Marly",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 35,
+       "notes": "Enjoy views of the Louvre pyramid from the terrace.",
+       "location": null
+      },
+      {
+       "name": "Jardin des Tuileries",
+       "category": "rest",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Great spot to relax by the fountains.",
+       "location": null
+      },
+      {
+       "name": "Place de la Concorde",
+       "category": "sight",
+       "durationMinutes": 30,
+       "estimatedCost": 0,
+       "notes": "Notice the historic Luxor Obelisk in the center.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Historic Heart and Islands",
+     "stops": [
+      {
+       "name": "Cathédrale Notre-Dame de Paris",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Admire the Gothic architecture from the square.",
+       "location": null
+      },
+      {
+       "name": "Sainte-Chapelle",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 13,
+       "notes": "Check out the stunning stained glass windows.",
+       "location": null
+      },
+      {
+       "name": "Berthillon",
+       "category": "food",
+       "durationMinutes": 30,
+       "estimatedCost": 6,
+       "notes": "Famous artisan ice cream on Île Saint-Louis.",
+       "location": null
+      },
+      {
+       "name": "Panthéon",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 11,
+       "notes": "Crypt holds the tombs of notable French citizens.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Eiffel Tower and West Paris",
+     "stops": [
+      {
+       "name": "Eiffel Tower",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 29,
+       "notes": "Take the stairs to the second floor to save time.",
+       "location": null
+      },
+      {
+       "name": "Champ de Mars",
+       "category": "rest",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Perfect grassy area for a casual picnic.",
+       "location": null
+      },
+      {
+       "name": "Musée d'Orsay",
+       "category": "sight",
+       "durationMinutes": 150,
+       "estimatedCost": 16,
+       "notes": "Home to the largest collection of Impressionist art.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Paris\",\"days\":3,\"budget\":400,\"currency\":\"EUR\"}]": [
+   {
+    "name": "Eiffel Tower",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 29.4,
+    "notes": "Book your summit elevator tickets months in advance to avoid long lines.",
+    "priority": 5
+   },
+   {
+    "name": "Louvre Museum",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 22,
+    "notes": "Enter via the Carrousel du Louvre entrance to bypass the main pyramid queue.",
+    "priority": 5
+   },
+   {
+    "name": "Cathédrale Notre-Dame de Paris",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Exterior visits are still stunning while restoration works are being finalized.",
+    "priority": 4
+   },
+   {
+    "name": "Musée d'Orsay",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 16,
+    "notes": "Home to the largest collection of Impressionist masterpieces in the world.",
+    "priority": 4
+   },
+   {
+    "name": "Sainte-Chapelle",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 11.5,
+    "notes": "Visit on a sunny day to see the stained glass windows at their most vibrant.",
+    "priority": 3
+   },
+   {
+    "name": "Palais Garnier",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 14,
+    "notes": "Self-guided tours let you explore the opulent grand staircase and auditorium.",
+    "priority": 3
+   },
+   {
+    "name": "Montmartre",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Watch out for petition scammers near the steps of the Sacré-Cœur.",
+    "priority": 2
+   },
+   {
+    "name": "Panthéon",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 11.5,
+    "notes": "Descend into the crypt to see the tombs of Voltaire and Rousseau.",
+    "priority": 1
+   },
+   {
+    "name": "Le Comptoir de la Relais",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 45,
+    "notes": "Famous bistro offering classic French dishes; arrive early as they do not take reservations.",
+    "priority": 5
+   },
+   {
+    "name": "L'As du Fallafel",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 15,
+    "notes": "Grab a legendary falafel pita to go and eat it while strolling through the Marais.",
+    "priority": 3
+   },
+   {
+    "name": "Boulangerie Utopie",
+    "category": "food",
+    "durationMinutes": 30,
+    "estimatedCost": 8,
+    "notes": "Try their award-winning charcoal black sesame baguette or inventive pastries.",
+    "priority": 2
+   },
+   {
+    "name": "Café de Flore",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 20,
+    "notes": "Historic café ideal for people-watching, though prices for coffee are quite high.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Mysuru\",\"days\":2,\"budget\":1500,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Royal Heritage and Markets",
+     "stops": [
+      {
+       "name": "Mysore Palace",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 100,
+       "notes": "Arrive early to avoid heavy crowds at the main gate.",
+       "location": null
+      },
+      {
+       "name": "Guru Sweet Mart",
+       "category": "food",
+       "durationMinutes": 45,
+       "estimatedCost": 150,
+       "notes": "Try the original Mysore Pak.",
+       "location": null
+      },
+      {
+       "name": "Devaraja Market",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 200,
+       "notes": "Great place to buy fresh flowers and sandalwood oil.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Hilltop Views and Art",
+     "stops": [
+      {
+       "name": "Chamundeshwari Temple",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Dress modestly and watch out for the monkeys.",
+       "location": null
+      },
+      {
+       "name": "Mahishasura Statue",
+       "category": "sight",
+       "durationMinutes": 30,
+       "estimatedCost": 0,
+       "notes": "Good spot for panoramic city photos.",
+       "location": null
+      },
+      {
+       "name": "Mysore Sand Sculpture Museum",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 60,
+       "notes": "Intricate indoor sand art creations.",
+       "location": null
+      },
+      {
+       "name": "Original Vinayaka Mylari",
+       "category": "food",
+       "durationMinutes": 45,
+       "estimatedCost": 100,
+       "notes": "Famous for soft dosas with butter.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Mysuru\",\"days\":2,\"budget\":1500,\"currency\":\"INR\"}]": [
+   {
+    "name": "Mysore Palace",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 100,
+    "notes": "Visit on Sunday evening to see the illumination.",
+    "priority": 5
+   },
+   {
+    "name": "Chamundeshwari Temple",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Dress modestly and expect long queues on weekends.",
+    "priority": 4
+   },
+   {
+    "name": "Mysore Zoo",
+    "category": "activity",
+    "durationMinutes": 150,
+    "estimatedCost": 100,
+    "notes": "One of India's oldest zoos, wear comfortable walking shoes.",
+    "priority": 3
+   },
+   {
+    "name": "Devaraja Market",
+    "category": "shopping",
+    "durationMinutes": 60,
+    "estimatedCost": 200,
+    "notes": "Great for buying sandalwood oil and fresh flowers.",
+    "priority": 3
+   },
+   {
+    "name": "St. Philomena's Cathedral",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Inspired by Cologne Cathedral, photography is allowed.",
+    "priority": 2
+   },
+   {
+    "name": "Jaganmohan Palace",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 50,
+    "notes": "Houses a rich collection of traditional Indian paintings.",
+    "priority": 1
+   },
+   {
+    "name": "Hotel Vinayaka Mylari",
+    "category": "food",
+    "durationMinutes": 30,
+    "estimatedCost": 100,
+    "notes": "Arrive early for the famous buttery soft dosa.",
+    "priority": 5
+   },
+   {
+    "name": "Green Leaf",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 300,
+    "notes": "Popular vegetarian restaurant serving good South Indian meals.",
+    "priority": 2
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Singapore\",\"days\":3,\"budget\":350,\"currency\":\"SGD\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Culture and Waterfront",
+     "stops": [
+      {
+       "name": "Buddha Tooth Relic Temple",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Dress modestly covering shoulders and knees.",
+       "location": null
+      },
+      {
+       "name": "Maxwell Food Centre",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 8,
+       "notes": "Try the famous Tian Tian Hainanese Chicken Rice.",
+       "location": null
+      },
+      {
+       "name": "Marina Bay Sands SkyPark Observation Deck",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 26,
+       "notes": "Book your time slot in advance online.",
+       "location": null
+      },
+      {
+       "name": "Satay by the Bay",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 15,
+       "notes": "Great spot for local skewered meats with skyline views.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Gardens and Heritage",
+     "stops": [
+      {
+       "name": "Cloud Forest",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 53,
+       "notes": "Bring a light jacket as the indoor waterfall area is cool.",
+       "location": null
+      },
+      {
+       "name": "Lau Pa Sat",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 12,
+       "notes": "Experience satay street at night for dinner.",
+       "location": null
+      },
+      {
+       "name": "Singapore Flyer",
+       "category": "activity",
+       "durationMinutes": 45,
+       "estimatedCost": 40,
+       "notes": "Offers panoramic views of the city and Marina Bay.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Nature and Shopping",
+     "stops": [
+      {
+       "name": "Singapore Botanic Gardens",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 5,
+       "notes": "Visit the National Orchid Garden section.",
+       "location": null
+      },
+      {
+       "name": "Newton Food Centre",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Famous for local seafood dishes like chili crab.",
+       "location": null
+      },
+      {
+       "name": "Orchard Road",
+       "category": "shopping",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Great for window shopping and modern mall architecture.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Singapore\",\"days\":3,\"budget\":350,\"currency\":\"SGD\"}]": [
+   {
+    "name": "Gardens by the Bay",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 28,
+    "notes": "Visit the Supertree Grove for the evening light show.",
+    "priority": 5
+   },
+   {
+    "name": "Maxwell Food Centre",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 8,
+    "notes": "Try the famous Tian Tian Hainanese Chicken Rice.",
+    "priority": 5
+   },
+   {
+    "name": "Singapore Botanic Gardens",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 5,
+    "notes": "The National Orchid Garden has a small admission fee.",
+    "priority": 4
+   },
+   {
+    "name": "Marina Bay Sands Skypark",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 26,
+    "notes": "Book your ticket in advance to secure sunset views.",
+    "priority": 4
+   },
+   {
+    "name": "Lau Pa Sat",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 15,
+    "notes": "Come at night when Satay Street closes to traffic.",
+    "priority": 4
+   },
+   {
+    "name": "ArtScience Museum",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 21,
+    "notes": "Check out the permanent Future World exhibition.",
+    "priority": 3
+   },
+   {
+    "name": "Chinatown Complex Market and Food Centre",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 7,
+    "notes": "One of the largest hawker centres in Singapore.",
+    "priority": 3
+   },
+   {
+    "name": "National Gallery Singapore",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 20,
+    "notes": "Housed in the former Supreme Court and City Hall.",
+    "priority": 3
+   },
+   {
+    "name": "Tekka Centre",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 10,
+    "notes": "Great spot for authentic South Indian cuisine.",
+    "priority": 2
+   },
+   {
+    "name": "Buddha Tooth Relic Temple",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Dress modestly with shoulders and knees covered.",
+    "priority": 2
+   },
+   {
+    "name": "Singapore Flyer",
+    "category": "activity",
+    "durationMinutes": 30,
+    "estimatedCost": 40,
+    "notes": "A slower alternative to the observation deck.",
+    "priority": 1
+   },
+   {
+    "name": "Haji Lane",
+    "category": "shopping",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Explore colorful murals and independent boutiques.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Udaipur\",\"days\":2,\"budget\":6000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Historic Heart of Udaipur",
+     "stops": [
+      {
+       "name": "City Palace, Udaipur",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 400,
+       "notes": "Arrive early to beat the crowds and enjoy the stunning lake views.",
+       "location": null
+      },
+      {
+       "name": "Jagdish Temple",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Observe the intricate carvings and peaceful atmosphere.",
+       "location": null
+      },
+      {
+       "name": "Ambrai Restaurant",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 800,
+       "notes": "Try traditional Rajasthani dishes with a view of the illuminated Lake Palace.",
+       "location": null
+      },
+      {
+       "name": "Bagore ki Haveli",
+       "category": "activity",
+       "durationMinutes": 60,
+       "estimatedCost": 150,
+       "notes": "Book tickets in advance for the cultural dance show in the evening.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Lakes and Gardens",
+     "stops": [
+      {
+       "name": "Saheliyon-ki-Bari",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Walk through the lush lawns and marvel at the historical fountains.",
+       "location": null
+      },
+      {
+       "name": "Fateh Sagar Lake",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 200,
+       "notes": "Take a quick boat ride for refreshing views of the surrounding hills.",
+       "location": null
+      },
+      {
+       "name": "Udai Art Studio",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 500,
+       "notes": "Great spot to pick up authentic miniature paintings and local crafts.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Udaipur\",\"days\":2,\"budget\":6000,\"currency\":\"INR\"}]": [
+   {
+    "name": "City Palace, Udaipur",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 400,
+    "notes": "Arrive early in the morning to beat the massive crowds and heat.",
+    "priority": 5
+   },
+   {
+    "name": "Lake Pichola",
+    "category": "activity",
+    "durationMinutes": 60,
+    "estimatedCost": 400,
+    "notes": "Take a sunset boat ride from Bansi Ghat for the best views.",
+    "priority": 5
+   },
+   {
+    "name": "Jagdish Temple",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Remove shoes at the entrance and admire the intricate stone carvings.",
+    "priority": 4
+   },
+   {
+    "name": "Saheliyon-ki-Bari",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 20,
+    "notes": "Enjoy the peaceful atmosphere and historic marble fountains.",
+    "priority": 3
+   },
+   {
+    "name": "Ambrai Restaurant",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1200,
+    "notes": "Book a lakeside table in advance for dinner to see the illuminated palace.",
+    "priority": 5
+   },
+   {
+    "name": "Bagore ki Haveli",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 150,
+    "notes": "Buy tickets for the Dharohar folk dance show by late afternoon.",
+    "priority": 4
+   },
+   {
+    "name": "Fateh Sagar Lake",
+    "category": "activity",
+    "durationMinutes": 45,
+    "estimatedCost": 50,
+    "notes": "Great spot for a relaxed evening walk along the promenade.",
+    "priority": 2
+   },
+   {
+    "name": "Millets of Mewar",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 500,
+    "notes": "Try their healthy fusion traditional dishes and vegan options.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Bangkok\",\"days\":4,\"budget\":9000,\"currency\":\"THB\"}]": {
+   "days": [
+    {
+     "title": "Historic Rattanakosin and River",
+     "stops": [
+      {
+       "name": "Wat Phra Kaew",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 500,
+       "notes": "Dress modestly with covered shoulders and knees.",
+       "location": null
+      },
+      {
+       "name": "Grand Palace",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Ticket from Wat Phra Kaew covers entry here.",
+       "location": null
+      },
+      {
+       "name": "Tha Tien",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 150,
+       "notes": "Enjoy local street food with a river view.",
+       "location": null
+      },
+      {
+       "name": "Wat Arun Ratchawaram Ratchawaramahawihan",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 100,
+       "notes": "Take the cross-river ferry for a few baht.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Modern Bangkok and Shopping",
+     "stops": [
+      {
+       "name": "Erawan Shrine",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 50,
+       "notes": "Buy a small worship set onsite for offerings.",
+       "location": null
+      },
+      {
+       "name": "CentralwOrld",
+       "category": "shopping",
+       "durationMinutes": 180,
+       "estimatedCost": 500,
+       "notes": "Huge mall with diverse retail and dining options.",
+       "location": null
+      },
+      {
+       "name": "Pratunam Market",
+       "category": "shopping",
+       "durationMinutes": 120,
+       "estimatedCost": 300,
+       "notes": "Great place to bargain for affordable clothing.",
+       "location": null
+      },
+      {
+       "name": "Go Ang Pratunam Chicken Rice",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 100,
+       "notes": "Famous for delicious and cheap Hainanese chicken rice.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Culture and Chinatown",
+     "stops": [
+      {
+       "name": "Wat Traimit",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 100,
+       "notes": "Home to the world's largest solid gold Buddha statue.",
+       "location": null
+      },
+      {
+       "name": "Yaowarat Road",
+       "category": "food",
+       "durationMinutes": 150,
+       "estimatedCost": 400,
+       "notes": "Visit in the evening for incredible street food.",
+       "location": null
+      },
+      {
+       "name": "Sampeng Lane",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 200,
+       "notes": "Busy wholesale market narrow alleyways.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Parks and Weekend Vibe",
+     "stops": [
+      {
+       "name": "Lumphini Park",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Spot giant monitor lizards roaming freely near the lake.",
+       "location": null
+      },
+      {
+       "name": "Bangkok Art and Culture Centre",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Free contemporary art galleries and local craft shops.",
+       "location": null
+      },
+      {
+       "name": "Baan Khun Mae",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 400,
+       "notes": "Traditional Thai cuisine in a comfortable setting.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Bangkok\",\"days\":4,\"budget\":9000,\"currency\":\"THB\"}]": [
+   {
+    "name": "The Grand Palace",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 500,
+    "notes": "Dress modestly covering shoulders and knees before entering.",
+    "priority": 5
+   },
+   {
+    "name": "Wat Pho",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 300,
+    "notes": "Check out the massive Reclining Buddha inside.",
+    "priority": 5
+   },
+   {
+    "name": "Wat Arun",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 100,
+    "notes": "Best viewed and photographed from across the river at sunset.",
+    "priority": 4
+   },
+   {
+    "name": "Chatuchak Weekend Market",
+    "category": "shopping",
+    "durationMinutes": 240,
+    "estimatedCost": 1000,
+    "notes": "Go early in the morning to beat the intense afternoon heat.",
+    "priority": 4
+   },
+   {
+    "name": "Khao San Road",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 500,
+    "notes": "Lively nightlife hub great for people watching.",
+    "priority": 2
+   },
+   {
+    "name": "Jim Thompson House",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 200,
+    "notes": "Guided tour is required to enter the heritage houses.",
+    "priority": 3
+   },
+   {
+    "name": "Lumphini Park",
+    "category": "rest",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Spot the giant monitor lizards wandering freely near the ponds.",
+    "priority": 3
+   },
+   {
+    "name": "MBK Center",
+    "category": "shopping",
+    "durationMinutes": 120,
+    "estimatedCost": 800,
+    "notes": "Seven floors of affordable electronics, souvenirs, and clothes.",
+    "priority": 2
+   },
+   {
+    "name": "Asiatique The Riverfront",
+    "category": "shopping",
+    "durationMinutes": 150,
+    "estimatedCost": 600,
+    "notes": "Take the free shuttle boat from Saphan Taksin pier.",
+    "priority": 3
+   },
+   {
+    "name": "Wat Traimit",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 100,
+    "notes": "Home to the world's largest solid gold Buddha statue.",
+    "priority": 2
+   },
+   {
+    "name": "ICONSIAM",
+    "category": "shopping",
+    "durationMinutes": 180,
+    "estimatedCost": 1000,
+    "notes": "Visit the indoor floating market on the ground floor.",
+    "priority": 4
+   },
+   {
+    "name": "Bangkok Art and Culture Centre",
+    "category": "activity",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Free contemporary art galleries right in the city center.",
+    "priority": 1
+   },
+   {
+    "name": "Thipsamai",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 200,
+    "notes": "Famous for legendary Pad Thai wrapped in egg.",
+    "priority": 5
+   },
+   {
+    "name": "Jay Fai",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1500,
+    "notes": "Michelin-starred street food known for crab omelettes.",
+    "priority": 5
+   },
+   {
+    "name": "Or Tor Kor Market",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 400,
+    "notes": "Clean market offering premium Thai fruits and local dishes.",
+    "priority": 4
+   },
+   {
+    "name": "Guay Jub Ouan Pochana",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 200,
+    "notes": "Try their peppery rolled rice noodle soup in Chinatown.",
+    "priority": 3
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Goa\",\"days\":7,\"budget\":40000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Historic Panaji & Fontainhas",
+     "stops": [
+      {
+       "name": "Fontainhas",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Walk through the colorful Latin Quarter and admire the Portuguese heritage architecture.",
+       "location": null
+      },
+      {
+       "name": "Panjim Inn",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 800,
+       "notes": "Enjoy authentic Goan cuisine in a historic heritage hotel setting.",
+       "location": null
+      },
+      {
+       "name": "Church of Our Lady of the Immaculate Conception",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 50,
+       "notes": "Climb the zig-zag stairs for a great view of the city.",
+       "location": null
+      },
+      {
+       "name": "Mandovi River",
+       "category": "activity",
+       "durationMinutes": 90,
+       "estimatedCost": 500,
+       "notes": "Take a scenic evening sunset cruise.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Old Goa Heritage",
+     "stops": [
+      {
+       "name": "Basilica of Bom Jesus",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Visit the tomb holding the mortal remains of St. Francis Xavier.",
+       "location": null
+      },
+      {
+       "name": "Se Cathedral",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "One of the largest churches in Asia, known for its Portuguese-Manueline architecture.",
+       "location": null
+      },
+      {
+       "name": "Vivenda dos Lobos",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 900,
+       "notes": "Relish traditional home-cooked Goan food.",
+       "location": null
+      },
+      {
+       "name": "Museum of Christian Art",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 100,
+       "notes": "Explore rare artifacts reflecting Indo-Portuguese Christian art.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: North Goa Beaches & Forts",
+     "stops": [
+      {
+       "name": "Fort Aguada",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 50,
+       "notes": "Explore the 17th-century Portuguese fort and lighthouse overlooking the Arabian Sea.",
+       "location": null
+      },
+      {
+       "name": "Sinquerim Beach",
+       "category": "activity",
+       "durationMinutes": 120,
+       "estimatedCost": 1500,
+       "notes": "Try out exciting water sports like jet skiing or parasailing.",
+       "location": null
+      },
+      {
+       "name": "Thalassa",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 1500,
+       "notes": "Dine at this famous cliffside Greek restaurant.",
+       "location": null
+      },
+      {
+       "name": "Vagator Beach",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Watch the sunset from the scenic red cliffs.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 4: Markets & Nightlife",
+     "stops": [
+      {
+       "name": "Anjuna Beach",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Walk along the famous rocky shoreline.",
+       "location": null
+      },
+      {
+       "name": "Curlies Beach Shack",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 1000,
+       "notes": "Grab lunch right on the beach.",
+       "location": null
+      },
+      {
+       "name": "Anjuna Flea Market",
+       "category": "shopping",
+       "durationMinutes": 120,
+       "estimatedCost": 2000,
+       "notes": "Shop for souvenirs, clothes, and trinkets. Bargaining is key.",
+       "location": null
+      },
+      {
+       "name": "Cafe Lilliput",
+       "category": "food",
+       "durationMinutes": 120,
+       "estimatedCost": 1200,
+       "notes": "Experience the vibrant beachside nightlife and music.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 5: Tropical Spice & Nature",
+     "stops": [
+      {
+       "name": "Sahakari Spice Farm",
+       "category": "activity",
+       "durationMinutes": 180,
+       "estimatedCost": 800,
+       "notes": "Take a guided tour of the spice plantation and enjoy a traditional buffet lunch.",
+       "location": null
+      },
+      {
+       "name": "Dudhsagar Falls",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 500,
+       "notes": "Take a jeep safari to view the magnificent four-tiered waterfall.",
+       "location": null
+      },
+      {
+       "name": "Navtara Veg Restaurant",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 400,
+       "notes": "Stop here for delicious South Indian snacks on your way back.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 6: South Goa Serenity",
+     "stops": [
+      {
+       "name": "Colva Beach",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Stroll along the long stretch of soft white sand.",
+       "location": null
+      },
+      {
+       "name": "Martins Corner",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 1500,
+       "notes": "Try the legendary Goan prawn curry and local drinks.",
+       "location": null
+      },
+      {
+       "name": "Cabo de Rama Fort",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Visit one of the oldest forts in Goa for panoramic ocean views.",
+       "location": null
+      },
+      {
+       "name": "Palolem Beach",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Relax in the crescent-shaped bay known for its calm waters.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 7: Island Trip & Departure",
+     "stops": [
+      {
+       "name": "Divar Island",
+       "category": "sight",
+       "durationMinutes": 150,
+       "estimatedCost": 100,
+       "notes": "Take a short ferry ride to explore the serene, untouched island villages.",
+       "location": null
+      },
+      {
+       "name": "Pousada by the Beach",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 1500,
+       "notes": "Have a wonderful farewell lunch by the shore.",
+       "location": null
+      },
+      {
+       "name": "Panjim Market",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 1000,
+       "notes": "Buy authentic Goan cashews, bebinca, and local spices before leaving.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Goa\",\"days\":7,\"budget\":40000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Basilica of Bom Jesus",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Dress modestly as it is a sacred religious site.",
+    "priority": 5
+   },
+   {
+    "name": "Fort Aguada",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 50,
+    "notes": "Visit early in the morning to beat the afternoon heat.",
+    "priority": 4
+   },
+   {
+    "name": "Anjuna Beach",
+    "category": "activity",
+    "durationMinutes": 180,
+    "estimatedCost": 500,
+    "notes": "Great spot for watching the sunset with a drink.",
+    "priority": 3
+   },
+   {
+    "name": "Curlies Beach Shack",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 1200,
+    "notes": "Try the Goan prawn curry with steamed rice.",
+    "priority": 4
+   },
+   {
+    "name": "Dudhsagar Falls",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 1000,
+    "notes": "Jeep safari booking is mandatory at the entrance.",
+    "priority": 5
+   },
+   {
+    "name": "Chapora Fort",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Wear sturdy shoes as the uphill walk is rocky.",
+    "priority": 3
+   },
+   {
+    "name": "Panjim Inn",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 900,
+    "notes": "Experience authentic Portuguese-Goan cuisine.",
+    "priority": 4
+   },
+   {
+    "name": "Calangute Beach",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 800,
+    "notes": "Try parasailing if weather conditions permit.",
+    "priority": 2
+   },
+   {
+    "name": "Aguada Lighthouse",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 20,
+    "notes": "Offers panoramic views of the Arabian Sea.",
+    "priority": 2
+   },
+   {
+    "name": "Britto's",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 1500,
+    "notes": "Popular beachfront restaurant with live music.",
+    "priority": 3
+   },
+   {
+    "name": "Fontainhas",
+    "category": "sight",
+    "durationMinutes": 150,
+    "estimatedCost": 0,
+    "notes": "Take a walking tour to admire the colorful heritage houses.",
+    "priority": 5
+   },
+   {
+    "name": "Palolem Beach",
+    "category": "activity",
+    "durationMinutes": 200,
+    "estimatedCost": 300,
+    "notes": "Calmer waters make it ideal for kayaking.",
+    "priority": 5
+   },
+   {
+    "name": "Shree Mangesh Temple",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Follow the strict dress code before entering.",
+    "priority": 2
+   },
+   {
+    "name": "Fisherman's Wharf",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 1400,
+    "notes": "Enjoy the riverfront seating and seafood platters.",
+    "priority": 5
+   },
+   {
+    "name": "Grand Island",
+    "category": "activity",
+    "durationMinutes": 360,
+    "estimatedCost": 2500,
+    "notes": "Includes boat ride and scuba diving equipment.",
+    "priority": 5
+   },
+   {
+    "name": "Mandovi River",
+    "category": "transport",
+    "durationMinutes": 90,
+    "estimatedCost": 500,
+    "notes": "Take an evening sunset cruise from Panjim jetty.",
+    "priority": 3
+   },
+   {
+    "name": "Salim Ali Bird Sanctuary",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 100,
+    "notes": "Best visited early in the morning with binoculars.",
+    "priority": 1
+   },
+   {
+    "name": "Thalassa",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 1800,
+    "notes": "Greek restaurant perched on a cliff with great sunset views.",
+    "priority": 4
+   },
+   {
+    "name": "Arambol Beach",
+    "category": "activity",
+    "durationMinutes": 150,
+    "estimatedCost": 200,
+    "notes": "Visit the sweet water lake hidden behind the hill.",
+    "priority": 3
+   },
+   {
+    "name": "Reis Magos Fort",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 50,
+    "notes": "Closed on Mondays, check timings in advance.",
+    "priority": 2
+   },
+   {
+    "name": "Museum of Christian Art",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 100,
+    "notes": "Located in Old Goa, featuring unique Indo-Portuguese artifacts.",
+    "priority": 1
+   },
+   {
+    "name": "Gunpowder",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1100,
+    "notes": "Known for delicious South Indian and Kerala-style dishes.",
+    "priority": 4
+   },
+   {
+    "name": "Bogmalo Beach",
+    "category": "rest",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Quieter beach close to the airport to relax before leaving.",
+    "priority": 1
+   },
+   {
+    "name": "Sahakari Spice Farm",
+    "category": "activity",
+    "durationMinutes": 180,
+    "estimatedCost": 700,
+    "notes": "Guided tour includes a traditional Goan buffet lunch.",
+    "priority": 2
+   },
+   {
+    "name": "St. Cajetan Church",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Modeled after St. Peter's Basilica in Rome.",
+    "priority": 2
+   },
+   {
+    "name": "Black Sheep Bistro",
+    "category": "food",
+    "durationMinutes": 120,
+    "estimatedCost": 1600,
+    "notes": "Upscale dining experience with a focus on local ingredients.",
+    "priority": 3
+   },
+   {
+    "name": "Goa Science Centre",
+    "category": "activity",
+    "durationMinutes": 90,
+    "estimatedCost": 25,
+    "notes": "Interesting interactive exhibits if traveling with science fans.",
+    "priority": 1
+   },
+   {
+    "name": "Viva Panjim",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 800,
+    "notes": "Cozy home-style restaurant tucked away in Fontainhas.",
+    "priority": 3
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Delhi\",\"days\":3,\"budget\":2500,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Historic Old Delhi",
+     "stops": [
+      {
+       "name": "Jama Masjid",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Dress modestly and cover your head before entering.",
+       "location": null
+      },
+      {
+       "name": "Karim's",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 400,
+       "notes": "Try their famous mutton korma.",
+       "location": null
+      },
+      {
+       "name": "Chandni Chowk",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 200,
+       "notes": "Watch out for pickpockets in the crowded alleys.",
+       "location": null
+      },
+      {
+       "name": "Red Fort",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 50,
+       "notes": "Book tickets online to skip the long queue.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Imperial New Delhi",
+     "stops": [
+      {
+       "name": "Gurudwara Bangla Sahib",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Visit the community kitchen for a peaceful experience.",
+       "location": null
+      },
+      {
+       "name": "Connaught Place",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 300,
+       "notes": "Great spot for bookstores and architecture.",
+       "location": null
+      },
+      {
+       "name": "Saravana Bhavan",
+       "category": "food",
+       "durationMinutes": 45,
+       "estimatedCost": 250,
+       "notes": "Enjoy authentic South Indian filter coffee and dosas.",
+       "location": null
+      },
+      {
+       "name": "India Gate",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Beautifully lit up in the evening.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Monuments and Culture",
+     "stops": [
+      {
+       "name": "Humayun's Tomb",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 50,
+       "notes": "The precursor to the Taj Mahal architecture.",
+       "location": null
+      },
+      {
+       "name": "Lodhi Gardens",
+       "category": "rest",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Great place to relax among historical tombs.",
+       "location": null
+      },
+      {
+       "name": "Dilli Haat",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 100,
+       "notes": "Buy authentic handicrafts from various Indian states.",
+       "location": null
+      },
+      {
+       "name": "Khan Market",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 500,
+       "notes": "Try a snack at the iconic Khan Chacha.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Delhi\",\"days\":3,\"budget\":2500,\"currency\":\"INR\"}]": [
+   {
+    "name": "Red Fort",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 500,
+    "notes": "Book tickets online in advance to avoid long queues at the counter.",
+    "priority": 5
+   },
+   {
+    "name": "Qutub Minar",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 500,
+    "notes": "Early morning visits offer the best lighting for photography.",
+    "priority": 5
+   },
+   {
+    "name": "Humayun's Tomb",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 500,
+    "notes": "Take your time exploring the extensive Mughal gardens.",
+    "priority": 4
+   },
+   {
+    "name": "Lotus Temple",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Maintain silence inside the main worship hall.",
+    "priority": 3
+   },
+   {
+    "name": "Akshardham",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 250,
+    "notes": "Large bags and electronics are not allowed inside the complex.",
+    "priority": 4
+   },
+   {
+    "name": "Karim's",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 400,
+    "notes": "Try their famous mutton korma near Jama Masjid.",
+    "priority": 5
+   },
+   {
+    "name": "Parathe Wali Gali",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 150,
+    "notes": "Narrow alleyway packed with traditional stuffed paratha shops.",
+    "priority": 3
+   },
+   {
+    "name": "Indian Coffee House",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 100,
+    "notes": "Retro ambiance with affordable filter coffee and snacks.",
+    "priority": 2
+   },
+   {
+    "name": "National Museum",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 20,
+    "notes": "Great collection of ancient Indian artifacts and relics.",
+    "priority": 3
+   },
+   {
+    "name": "Dilli Haat",
+    "category": "shopping",
+    "durationMinutes": 90,
+    "estimatedCost": 30,
+    "notes": "Entry ticket required, great for handloom crafts from across India.",
+    "priority": 4
+   },
+   {
+    "name": "Lodhi Garden",
+    "category": "rest",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Popular spot for morning walks amongst historical tombs.",
+    "priority": 2
+   },
+   {
+    "name": "Agrasen ki Baoli",
+    "category": "sight",
+    "durationMinutes": 30,
+    "estimatedCost": 0,
+    "notes": "Historic stepped well hidden right in the modern city center.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"London\",\"days\":5,\"budget\":500,\"currency\":\"GBP\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Westminster & South Bank",
+     "stops": [
+      {
+       "name": "Big Ben",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Great photo spots are available from Westminster Bridge.",
+       "location": null
+      },
+      {
+       "name": "The Westminster Parliament Shop",
+       "category": "shopping",
+       "durationMinutes": 30,
+       "estimatedCost": 15,
+       "notes": "Find unique British souvenirs here.",
+       "location": null
+      },
+      {
+       "name": "The London Eye",
+       "category": "activity",
+       "durationMinutes": 60,
+       "estimatedCost": 35,
+       "notes": "Book tickets in advance to skip long lines.",
+       "location": null
+      },
+      {
+       "name": "Southbank Centre Food Market",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 18,
+       "notes": "Try the diverse street food stalls.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: City & Culture",
+     "stops": [
+      {
+       "name": "British Museum",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 0,
+       "notes": "Admission is free, but you must reserve a time slot.",
+       "location": null
+      },
+      {
+       "name": "Dishoom Covent Garden",
+       "category": "food",
+       "durationMinutes": 75,
+       "estimatedCost": 25,
+       "notes": "Famous for Bombay comfort food and house chai.",
+       "location": null
+      },
+      {
+       "name": "Seven Dials Market",
+       "category": "shopping",
+       "durationMinutes": 45,
+       "estimatedCost": 10,
+       "notes": "Explore the indoor cheese conveyor belt restaurant.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Royal London & Shopping",
+     "stops": [
+      {
+       "name": "Buckingham Palace",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Check schedule for the Changing of the Guard.",
+       "location": null
+      },
+      {
+       "name": "St. James's Park",
+       "category": "rest",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Look out for the resident pelicans.",
+       "location": null
+      },
+      {
+       "name": "Fortnum & Mason",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Famous luxury department store known for tea.",
+       "location": null
+      },
+      {
+       "name": "The Wolseley",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 30,
+       "notes": "Elegant grand cafe setting near Piccadilly.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 4: Historic Tower & Bridge",
+     "stops": [
+      {
+       "name": "Tower of London",
+       "category": "sight",
+       "durationMinutes": 150,
+       "estimatedCost": 34,
+       "notes": "See the Crown Jewels early to avoid crowds.",
+       "location": null
+      },
+      {
+       "name": "Tower Bridge",
+       "category": "activity",
+       "durationMinutes": 60,
+       "estimatedCost": 13,
+       "notes": "Walk across the high-level glass floor walkways.",
+       "location": null
+      },
+      {
+       "name": "Borough Market",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 22,
+       "notes": "London's oldest and most renowned food market.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 5: Museum Quarter & Parks",
+     "stops": [
+      {
+       "name": "Natural History Museum",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Don't miss the famous Hintze Hall dinosaur skeleton.",
+       "location": null
+      },
+      {
+       "name": "Hyde Park",
+       "category": "rest",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Relax by the Serpentine lake.",
+       "location": null
+      },
+      {
+       "name": "Harrods",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 15,
+       "notes": "Explore the famous opulent food halls.",
+       "location": null
+      },
+      {
+       "name": "Honest Burgers",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 18,
+       "notes": "Known for rosemary salted chips.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"London\",\"days\":5,\"budget\":500,\"currency\":\"GBP\"}]": [
+   {
+    "name": "British Museum",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 0,
+    "notes": "Book free timed entry tickets online in advance to skip long queues.",
+    "priority": 5
+   },
+   {
+    "name": "Tower of London",
+    "category": "sight",
+    "durationMinutes": 150,
+    "estimatedCost": 33.6,
+    "notes": "Join a Yeoman Warder tour for entertaining historical stories.",
+    "priority": 5
+   },
+   {
+    "name": "Borough Market",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 15,
+    "notes": "Visit early on weekdays to avoid the heavy lunchtime crowds.",
+    "priority": 4
+   },
+   {
+    "name": "Hyde Park",
+    "category": "activity",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Rent a Santander Cycle to explore the vast pathways easily.",
+    "priority": 3
+   },
+   {
+    "name": "Tate Modern",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Check out the viewing platform on the top floor for great skyline views.",
+    "priority": 4
+   },
+   {
+    "name": "Dishoom Shoreditch",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 30,
+    "notes": "Try their famous house black daal and house chaat.",
+    "priority": 5
+   },
+   {
+    "name": "The National Gallery",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Focus on the Sainsbury Wing to see key masterpieces quickly.",
+    "priority": 4
+   },
+   {
+    "name": "Covent Garden",
+    "category": "shopping",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Watch the street performers in the central piazza.",
+    "priority": 3
+   },
+   {
+    "name": "Sky Garden",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Free tickets open three weeks ahead on Mondays and get booked fast.",
+    "priority": 4
+   },
+   {
+    "name": "Padella",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 20,
+    "notes": "No reservations accepted, so join the digital queue via your phone.",
+    "priority": 4
+   },
+   {
+    "name": "Westminster Abbey",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 29,
+    "notes": "Audio guide is included with the entry ticket price.",
+    "priority": 5
+   },
+   {
+    "name": "Camden Market",
+    "category": "shopping",
+    "durationMinutes": 90,
+    "estimatedCost": 10,
+    "notes": "Explore the maze of Stables Market for vintage clothing and crafts.",
+    "priority": 3
+   },
+   {
+    "name": "Natural History Museum",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Marvel at the Hintze Hall blue whale skeleton upon arrival.",
+    "priority": 4
+   },
+   {
+    "name": "Flat Iron Soho",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 25,
+    "notes": "They give you complimentary salted caramel ice cream at the end.",
+    "priority": 3
+   },
+   {
+    "name": "St. Paul's Cathedral",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 25,
+    "notes": "Climb the Golden Gallery for panoramic views if you are fit.",
+    "priority": 4
+   },
+   {
+    "name": "Primrose Hill",
+    "category": "rest",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Bring a blanket and enjoy the sunset overlooking the city skyline.",
+    "priority": 2
+   },
+   {
+    "name": "Victoria and Albert Museum",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Grab a coffee in the world's first museum cafe, the Morris Room.",
+    "priority": 3
+   },
+   {
+    "name": "The Churchill War Rooms",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 27.25,
+    "notes": "Step back in time to the underground bunker used during World War II.",
+    "priority": 4
+   },
+   {
+    "name": "Somerset House",
+    "category": "activity",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Admire the grand courtyard fountains in the summer months.",
+    "priority": 1
+   },
+   {
+    "name": "Poppies Fish & Chips",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 20,
+    "notes": "Retro 1940s-themed interior with freshly caught daily fish.",
+    "priority": 2
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Varanasi\",\"days\":2,\"budget\":4000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Spiritual Heart of Varanasi",
+     "stops": [
+      {
+       "name": "Dashashwamedh Ghat",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Arrive early to secure a good spot for the evening Ganga Aarti.",
+       "location": null
+      },
+      {
+       "name": "Kashi Vishwanath Temple",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Leave electronics in locker outside; strict security check.",
+       "location": null
+      },
+      {
+       "name": "Kachori Gali",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 150,
+       "notes": "Try authentic Banarasi breakfast of hot kachoris and jalebi.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Heritage and River Exploration",
+     "stops": [
+      {
+       "name": "Assi Ghat",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Great spot for morning yoga and tea by the river.",
+       "location": null
+      },
+      {
+       "name": "Manikarnika Ghat",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Observe respectfully; photography is strictly prohibited here.",
+       "location": null
+      },
+      {
+       "name": "Blue Lassi",
+       "category": "food",
+       "durationMinutes": 45,
+       "estimatedCost": 200,
+       "notes": "Famous for thick, fruit-topped traditional lassi bowls.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Varanasi\",\"days\":2,\"budget\":4000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Dashashwamedh Ghat",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Arrive early for the evening Ganga Aarti to secure a good viewing spot.",
+    "priority": 5
+   },
+   {
+    "name": "Kashi Vishwanath Temple",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Leave mobile phones and leather items at lockers outside before entering.",
+    "priority": 5
+   },
+   {
+    "name": "Sarnath Museum",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 25,
+    "notes": "Closed on Fridays. Houses the famous Lion Capital of Ashoka.",
+    "priority": 4
+   },
+   {
+    "name": "Assi Ghat",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Great spot for morning yoga and attending the Subah-e-Banaras event.",
+    "priority": 3
+   },
+   {
+    "name": "Ramnagar Fort",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 50,
+    "notes": "Cross the pontoon bridge or take a boat to reach the museum.",
+    "priority": 2
+   },
+   {
+    "name": "Kedar Ghat",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Distinctive South Indian architectural style with red and white steps.",
+    "priority": 1
+   },
+   {
+    "name": "Blue Lassi",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 150,
+    "notes": "Try their specialty fruit-topped lassis served in clay kullads.",
+    "priority": 4
+   },
+   {
+    "name": "Deena Chaat Bhandar",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 200,
+    "notes": "Must try the tamatar chaat and aloo tikki.",
+    "priority": 4
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Rome\",\"days\":3,\"budget\":350,\"currency\":\"EUR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Ancient Rome",
+     "stops": [
+      {
+       "name": "Colosseum",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 18,
+       "notes": "Book tickets online in advance to skip the long entry lines.",
+       "location": null
+      },
+      {
+       "name": "Roman Forum",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Included in your Colosseum ticket, wear comfortable shoes.",
+       "location": null
+      },
+      {
+       "name": "Trattoria Luzzi",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Try the authentic carbonara just a short walk away.",
+       "location": null
+      },
+      {
+       "name": "Palatine Hill",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Great panoramic views over the ancient ruins.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Vatican and Historic Center",
+     "stops": [
+      {
+       "name": "Vatican Museums",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 20,
+       "notes": "Cover shoulders and knees for entry compliance.",
+       "location": null
+      },
+      {
+       "name": "St. Peter's Basilica",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Climb the dome early for the best morning light.",
+       "location": null
+      },
+      {
+       "name": "Pizzeria Da Baffetto",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 15,
+       "notes": "Famous for traditional thin-crust Roman pizza.",
+       "location": null
+      },
+      {
+       "name": "Castel Sant'Angelo",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 16,
+       "notes": "Walk across the scenic bridge leading to the fortress.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Baroque Rome",
+     "stops": [
+      {
+       "name": "Pantheon",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 5,
+       "notes": "Admire the massive unreinforced concrete dome.",
+       "location": null
+      },
+      {
+       "name": "Trevi Fountain",
+       "category": "sight",
+       "durationMinutes": 30,
+       "estimatedCost": 0,
+       "notes": "Toss a coin over your left shoulder to ensure return.",
+       "location": null
+      },
+      {
+       "name": "Spanish Steps",
+       "category": "sight",
+       "durationMinutes": 30,
+       "estimatedCost": 0,
+       "notes": "Relax and people-watch on the historic stairway.",
+       "location": null
+      },
+      {
+       "name": "Armando al Pantheon",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 35,
+       "notes": "Book ahead for classic Roman cuisine in the center.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Rome\",\"days\":3,\"budget\":350,\"currency\":\"EUR\"}]": [
+   {
+    "name": "Colosseum",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 18,
+    "notes": "Book tickets online in advance to skip the massive queues.",
+    "priority": 5
+   },
+   {
+    "name": "Pantheon",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 5,
+    "notes": "Entry fee now applies for non-residents.",
+    "priority": 5
+   },
+   {
+    "name": "Vatican Museums",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 20,
+    "notes": "Dress code strictly enforced with covered shoulders and knees.",
+    "priority": 5
+   },
+   {
+    "name": "Trevi Fountain",
+    "category": "sight",
+    "durationMinutes": 30,
+    "estimatedCost": 0,
+    "notes": "Visit early in the morning to avoid the huge crowds.",
+    "priority": 4
+   },
+   {
+    "name": "Borghese Gallery",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 15,
+    "notes": "Reservations are strictly mandatory for all visitors.",
+    "priority": 4
+   },
+   {
+    "name": "Castel Sant'Angelo",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 16,
+    "notes": "Great panoramic views of the city from the rooftop terrace.",
+    "priority": 3
+   },
+   {
+    "name": "Palatine Hill",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 0,
+    "notes": "Included with your Colosseum ticket.",
+    "priority": 3
+   },
+   {
+    "name": "Trastevere",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Best explored by walking aimlessly through the narrow alleys.",
+    "priority": 2
+   },
+   {
+    "name": "Villa Farnesina",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 10,
+    "notes": "Quiet alternative to see incredible Renaissance frescoes.",
+    "priority": 1
+   },
+   {
+    "name": "Roscioli Salumeria con Cucina",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 45,
+    "notes": "Famous for authentic carbonara; booking weeks ahead is essential.",
+    "priority": 5
+   },
+   {
+    "name": "Da Enzo al 29",
+    "category": "food",
+    "durationMinutes": 75,
+    "estimatedCost": 30,
+    "notes": "Expect a queue as they do not take reservations for dinner.",
+    "priority": 4
+   },
+   {
+    "name": "Bonci Pizzarium",
+    "category": "food",
+    "durationMinutes": 30,
+    "estimatedCost": 12,
+    "notes": "Incredible pizza al taglio near the Cipro metro station.",
+    "priority": 3
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Munnar\",\"days\":3,\"budget\":9000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Tea Gardens and Town",
+     "stops": [
+      {
+       "name": "Tea Museum",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 150,
+       "notes": "Learn about the history of tea processing in Munnar.",
+       "location": null
+      },
+      {
+       "name": "Saravana Bhavan",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 250,
+       "notes": "Enjoy a traditional South Indian vegetarian lunch.",
+       "location": null
+      },
+      {
+       "name": "Mattupetty Dam",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 20,
+       "notes": "Great spot for boating and scenic views.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Waterfalls and Viewpoints",
+     "stops": [
+      {
+       "name": "Attukad Waterfalls",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Visit early to enjoy the misty morning atmosphere.",
+       "location": null
+      },
+      {
+       "name": "Pothamedu View Point",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 30,
+       "notes": "Offers panoramic vistas of tea and spice plantations.",
+       "location": null
+      },
+      {
+       "name": "Rapsy Restaurant",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 350,
+       "notes": "Popular local spot known for delicious parottas.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: National Park and Spice Tour",
+     "stops": [
+      {
+       "name": "Eravikulam National Park",
+       "category": "sight",
+       "durationMinutes": 180,
+       "estimatedCost": 200,
+       "notes": "Book tickets online in advance to spot the Nilgiri Tahr.",
+       "location": null
+      },
+      {
+       "name": "SN Restaurant",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 200,
+       "notes": "Try the local Kerala meals with fish curry.",
+       "location": null
+      },
+      {
+       "name": "Kannan Devan Hill Plantations",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 500,
+       "notes": "Buy authentic Munnar tea varieties as souvenirs.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Munnar\",\"days\":3,\"budget\":9000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Eravikulam National Park",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 500,
+    "notes": "Book tickets online in advance to avoid long queues.",
+    "priority": 5
+   },
+   {
+    "name": "Mattupetty Dam",
+    "category": "activity",
+    "durationMinutes": 90,
+    "estimatedCost": 300,
+    "notes": "Try boating in the reservoir and enjoy the scenic views.",
+    "priority": 4
+   },
+   {
+    "name": "Anamudi Peak",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 200,
+    "notes": "Permits required from forest department for trekking.",
+    "priority": 5
+   },
+   {
+    "name": "Tata Tea Museum",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 125,
+    "notes": "Learn about the history of tea processing in Munnar.",
+    "priority": 3
+   },
+   {
+    "name": "Saravana Bhavan",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 300,
+    "notes": "Great spot for quick South Indian vegetarian meals.",
+    "priority": 3
+   },
+   {
+    "name": "Top Station",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 50,
+    "notes": "Visit early in the morning for the best cloud-sea views.",
+    "priority": 5
+   },
+   {
+    "name": "Chinnar Wildlife Sanctuary",
+    "category": "activity",
+    "durationMinutes": 300,
+    "estimatedCost": 400,
+    "notes": "Wear comfortable walking shoes and carry water.",
+    "priority": 2
+   },
+   {
+    "name": "Rapsy Restaurant",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 450,
+    "notes": "Popular local eatery known for beef biryani and parottas.",
+    "priority": 4
+   },
+   {
+    "name": "Attukad Waterfalls",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Be careful on the narrow bridge leading to the viewpoint.",
+    "priority": 3
+   },
+   {
+    "name": "Silver Cascade Falls",
+    "category": "sight",
+    "durationMinutes": 30,
+    "estimatedCost": 0,
+    "notes": "Good quick stop for roadside photos on the way.",
+    "priority": 1
+   },
+   {
+    "name": "Hotel Sri Nivas",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 250,
+    "notes": "Enjoy traditional Kerala meals served on a banana leaf.",
+    "priority": 2
+   },
+   {
+    "name": "Kolukkumalai Tea Estate",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 2000,
+    "notes": "Requires a bumpy 4x4 jeep ride from Suryanelli.",
+    "priority": 5
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Mumbai\",\"days\":2,\"budget\":5000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: South Mumbai Heritage and Sea Views",
+     "stops": [
+      {
+       "name": "Gateway of India",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Arrive early to beat the crowd and watch the pigeons.",
+       "location": null
+      },
+      {
+       "name": "Leopold Cafe",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 800,
+       "notes": "Historic spot famous for its vibrant atmosphere and snacks.",
+       "location": null
+      },
+      {
+       "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 300,
+       "notes": "Explore the wonderful art and history collections.",
+       "location": null
+      },
+      {
+       "name": "Marine Drive",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Walk along the Queens Necklace during sunset.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Culture and Local Eats",
+     "stops": [
+      {
+       "name": "Siddhivinayak Temple",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Dress modestly and keep electronics safely stored.",
+       "location": null
+      },
+      {
+       "name": "Shiv Sagar",
+       "category": "food",
+       "durationMinutes": 45,
+       "estimatedCost": 400,
+       "notes": "Try their famous vegetarian Pav Bhaji.",
+       "location": null
+      },
+      {
+       "name": "Bandra-Worli Sea Link",
+       "category": "sight",
+       "durationMinutes": 30,
+       "estimatedCost": 0,
+       "notes": "Enjoy the scenic view of the bridge from Bandstand.",
+       "location": null
+      },
+      {
+       "name": "Linking Road",
+       "category": "shopping",
+       "durationMinutes": 120,
+       "estimatedCost": 1500,
+       "notes": "Great street shopping experience, remember to bargain.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Mumbai\",\"days\":2,\"budget\":5000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Gateway of India",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Visit early in the morning to avoid huge crowds and harsh sunlight.",
+    "priority": 5
+   },
+   {
+    "name": "Chhatrapati Shivaji Maharaj Terminus",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 0,
+    "notes": "Admire the stunning Victorian Gothic architecture from the outside.",
+    "priority": 4
+   },
+   {
+    "name": "Leopold Cafe",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 1200,
+    "notes": "Iconic historic restaurant, expect a short wait for a table during peak hours.",
+    "priority": 3
+   },
+   {
+    "name": "Marine Drive",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Great for a sunset walk along the promenade known as the Queens Necklace.",
+    "priority": 5
+   },
+   {
+    "name": "Elephanta Caves",
+    "category": "sight",
+    "durationMinutes": 240,
+    "estimatedCost": 600,
+    "notes": "Take the morning ferry from Gateway of India and wear comfortable walking shoes.",
+    "priority": 4
+   },
+   {
+    "name": "Britannia & Co. Restaurant",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 800,
+    "notes": "Famous for berry pulao, note that they close early after lunch hours.",
+    "priority": 2
+   },
+   {
+    "name": "Crawford Market",
+    "category": "shopping",
+    "durationMinutes": 90,
+    "estimatedCost": 500,
+    "notes": "Busy wholesale market, keep your belongings secure in the tight crowds.",
+    "priority": 2
+   },
+   {
+    "name": "Haji Ali Dargah",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Check tide schedules beforehand as the causeway floods during high tide.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Dubai\",\"days\":4,\"budget\":1500,\"currency\":\"AED\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Historic Deira and Creek",
+     "stops": [
+      {
+       "name": "Dubai Creek",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 1,
+       "notes": "Take an abra ride across the water.",
+       "location": null
+      },
+      {
+       "name": "Dubai Spice Souk",
+       "category": "shopping",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Bargain for saffron and spices.",
+       "location": null
+      },
+      {
+       "name": "Arabian Tea House Restaurant & Cafe",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 75,
+       "notes": "Try local Emirati cuisine.",
+       "location": null
+      },
+      {
+       "name": "Dubai Museum",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 3,
+       "notes": "Located inside Al Fahidi Fort.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Downtown Dubai",
+     "stops": [
+      {
+       "name": "The Dubai Mall",
+       "category": "shopping",
+       "durationMinutes": 180,
+       "estimatedCost": 0,
+       "notes": "Explore one of the largest malls in the world.",
+       "location": null
+      },
+      {
+       "name": "Dubai Aquarium & Underwater Zoo",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 150,
+       "notes": "Book tickets online in advance.",
+       "location": null
+      },
+      {
+       "name": "At the Top Burj Khalifa",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 179,
+       "notes": "Enjoy panoramic views from the observation deck.",
+       "location": null
+      },
+      {
+       "name": "Time Out Market Dubai",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 90,
+       "notes": "Great views of the Dubai Fountain.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Jumeirah Coastline",
+     "stops": [
+      {
+       "name": "Jumeirah Mosque",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 35,
+       "notes": "Join the cultural guided tour.",
+       "location": null
+      },
+      {
+       "name": "La Mer",
+       "category": "activity",
+       "durationMinutes": 120,
+       "estimatedCost": 0,
+       "notes": "Relax by the beach and walk around.",
+       "location": null
+      },
+      {
+       "name": "SALT La Mer",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 65,
+       "notes": "Famous for delicious burgers by the beach.",
+       "location": null
+      },
+      {
+       "name": "Jumeirah Public Beach",
+       "category": "rest",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Great spot for a photo with Burj Al Arab.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 4: Marina and Palm",
+     "stops": [
+      {
+       "name": "Dubai Marina Walk",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Stroll along the yacht-filled marina.",
+       "location": null
+      },
+      {
+       "name": "Pier 7",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 120,
+       "notes": "Enjoy lunch with a view over the water.",
+       "location": null
+      },
+      {
+       "name": "The Palm Fountain",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Catch the evening show at The Pointe.",
+       "location": null
+      },
+      {
+       "name": "Nakheel Mall",
+       "category": "shopping",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "Visit View at the Palm if time permits.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Hampi\",\"days\":2,\"budget\":3000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Ruins and Royal Enclosure",
+     "stops": [
+      {
+       "name": "Virupaksha Temple",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 50,
+       "notes": "Watch out for the temple elephant and dress modestly.",
+       "location": null
+      },
+      {
+       "name": "Lotus Mahal",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 40,
+       "notes": "Part of the Royal Enclosure, great Indo-Islamic architecture.",
+       "location": null
+      },
+      {
+       "name": "Elephant Stables",
+       "category": "sight",
+       "durationMinutes": 45,
+       "estimatedCost": 0,
+       "notes": "Located right next to Lotus Mahal, perfect for photos.",
+       "location": null
+      },
+      {
+       "name": "Mango Tree Restaurant",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 400,
+       "notes": "Enjoy riverside views while eating local thali.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: River Crossing and Sunset Hills",
+     "stops": [
+      {
+       "name": "Hampi Coracle Ride",
+       "category": "activity",
+       "durationMinutes": 30,
+       "estimatedCost": 500,
+       "notes": "Experience a traditional round boat ride across the Tungabhadra River.",
+       "location": null
+      },
+      {
+       "name": "Vittala Temple",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 40,
+       "notes": "Do not miss the famous stone chariot and musical pillars.",
+       "location": null
+      },
+      {
+       "name": "Laughing Buddha Cafe",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 450,
+       "notes": "Relaxing vibe on the hippie island side of Hampi.",
+       "location": null
+      },
+      {
+       "name": "Matanga Hill",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 0,
+       "notes": "Climb up for the best panoramic sunset view of Hampi.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Hampi\",\"days\":2,\"budget\":3000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Virupaksha Temple",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 50,
+    "notes": "Dress modestly and beware of the temple elephant.",
+    "priority": 5
+   },
+   {
+    "name": "Vittala Temple",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 40,
+    "notes": "Do not miss the iconic stone chariot and musical pillars.",
+    "priority": 5
+   },
+   {
+    "name": "Mango Tree Restaurant",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 400,
+    "notes": "Popular spot by the river with relaxing seating.",
+    "priority": 4
+   },
+   {
+    "name": "Matanga Hill",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Climb up early for the best sunrise view in Hampi.",
+    "priority": 4
+   },
+   {
+    "name": "Lotus Mahal",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 40,
+    "notes": "Part of the Zenana Enclosure; ticket includes Elephant Stables.",
+    "priority": 3
+   },
+   {
+    "name": "Ganga Cafe",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 350,
+    "notes": "Great rooftop views and diverse menu options.",
+    "priority": 3
+   },
+   {
+    "name": "Achyutaraya Temple",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "Quiet ruins nestled between Matanga and Gandhamadana hills.",
+    "priority": 2
+   },
+   {
+    "name": "Anjanadri Hill",
+    "category": "activity",
+    "durationMinutes": 120,
+    "estimatedCost": 0,
+    "notes": "Prepare to climb over 500 steps to reach the monkey temple.",
+    "priority": 1
+   }
+  ],
+  "[\"llm-only\",\"gemini-3.5-flash-lite\",{\"destination\":\"Darjeeling\",\"days\":3,\"budget\":8000,\"currency\":\"INR\"}]": {
+   "days": [
+    {
+     "title": "Day 1: Sunrise and Tea Gardens",
+     "stops": [
+      {
+       "name": "Tiger Hill Darjeeling",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 50,
+       "notes": "Arrive early for the sunrise over Kanchenjunga.",
+       "location": null
+      },
+      {
+       "name": "Ghoom Monastery",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 20,
+       "notes": "Observe the large Buddha statue and peaceful ambiance.",
+       "location": null
+      },
+      {
+       "name": "Batasia Loop",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 15,
+       "notes": "Enjoy panoramic views of the railway and mountains.",
+       "location": null
+      },
+      {
+       "name": "Happy Valley Tea Estate",
+       "category": "sight",
+       "durationMinutes": 90,
+       "estimatedCost": 100,
+       "notes": "Take a guided walk through the lush tea gardens.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 2: Culture and Himalayan Wildlife",
+     "stops": [
+      {
+       "name": "Himalayan Mountaineering Institute",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 110,
+       "notes": "Explore the mountaineering museum and gear displays.",
+       "location": null
+      },
+      {
+       "name": "Padmaja Naidu Himalayan Zoological Park",
+       "category": "sight",
+       "durationMinutes": 120,
+       "estimatedCost": 110,
+       "notes": "Spot red pandas and snow leopards in their habitat.",
+       "location": null
+      },
+      {
+       "name": "Tibetan Refugee Self Help Centre",
+       "category": "shopping",
+       "durationMinutes": 90,
+       "estimatedCost": 500,
+       "notes": "Buy authentic Tibetan handicrafts and woolen items.",
+       "location": null
+      },
+      {
+       "name": "Keventers",
+       "category": "food",
+       "durationMinutes": 60,
+       "estimatedCost": 450,
+       "notes": "Try their iconic breakfast and milkshakes.",
+       "location": null
+      }
+     ]
+    },
+    {
+     "title": "Day 3: Heritage and Local Flavors",
+     "stops": [
+      {
+       "name": "Japanese Peace Pagoda Darjeeling",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "A serene spot offering great views of the town.",
+       "location": null
+      },
+      {
+       "name": "Mahakal Temple",
+       "category": "sight",
+       "durationMinutes": 60,
+       "estimatedCost": 0,
+       "notes": "A sacred site located on Observatory Hill.",
+       "location": null
+      },
+      {
+       "name": "Chowrasta",
+       "category": "shopping",
+       "durationMinutes": 120,
+       "estimatedCost": 1000,
+       "notes": "Stroll around the central square and shop for souvenirs.",
+       "location": null
+      },
+      {
+       "name": "Glenary's",
+       "category": "food",
+       "durationMinutes": 90,
+       "estimatedCost": 700,
+       "notes": "Enjoy baked goods and tea with colonial architecture.",
+       "location": null
+      }
+     ]
+    }
+   ]
+  },
+  "[\"suggestions\",\"gemini-3.5-flash-lite\",{\"destination\":\"Darjeeling\",\"days\":3,\"budget\":8000,\"currency\":\"INR\"}]": [
+   {
+    "name": "Tiger Hill",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 50,
+    "notes": "Arrive before 4:30 AM to catch the sunrise over Kanchenjunga.",
+    "priority": 5
+   },
+   {
+    "name": "Batasia Loop",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 20,
+    "notes": "Great views of the toy train and the surrounding mountains.",
+    "priority": 4
+   },
+   {
+    "name": "Padmaja Naidu Himalayan Zoological Park",
+    "category": "sight",
+    "durationMinutes": 180,
+    "estimatedCost": 110,
+    "notes": "Home to red pandas and snow leopards; wear comfortable walking shoes.",
+    "priority": 5
+   },
+   {
+    "name": "Himalayan Mountaineering Institute",
+    "category": "sight",
+    "durationMinutes": 90,
+    "estimatedCost": 100,
+    "notes": "Explore the museum showcasing memorabilia from historic Everest expeditions.",
+    "priority": 4
+   },
+   {
+    "name": "Happy Valley Tea Estate",
+    "category": "sight",
+    "durationMinutes": 120,
+    "estimatedCost": 150,
+    "notes": "Take a guided factory tour to learn about orthodox tea processing.",
+    "priority": 4
+   },
+   {
+    "name": "Japanese Peace Pagoda",
+    "category": "sight",
+    "durationMinutes": 60,
+    "estimatedCost": 0,
+    "notes": "A peaceful spot offering panoramic vistas of the valley.",
+    "priority": 3
+   },
+   {
+    "name": "Ghoom Monastery",
+    "category": "sight",
+    "durationMinutes": 45,
+    "estimatedCost": 20,
+    "notes": "Houses a 15-foot statue of the Maitreya Buddha.",
+    "priority": 3
+   },
+   {
+    "name": "Darjeeling Himalayan Railway",
+    "category": "activity",
+    "durationMinutes": 150,
+    "estimatedCost": 1500,
+    "notes": "Book your joyride ticket online in advance to secure a seat.",
+    "priority": 5
+   },
+   {
+    "name": "Glenary's",
+    "category": "food",
+    "durationMinutes": 90,
+    "estimatedCost": 800,
+    "notes": "Try their signature pastries while enjoying the window view.",
+    "priority": 4
+   },
+   {
+    "name": "Keventers",
+    "category": "food",
+    "durationMinutes": 45,
+    "estimatedCost": 400,
+    "notes": "Grab a classic meat cutlet and a hot chocolate on the rooftop.",
+    "priority": 4
+   },
+   {
+    "name": "Himalayan Java Coffee",
+    "category": "food",
+    "durationMinutes": 60,
+    "estimatedCost": 350,
+    "notes": "A cozy cafe to relax with locally sourced pour-over coffee.",
+    "priority": 2
+   },
+   {
+    "name": "Chowrasta",
+    "category": "shopping",
+    "durationMinutes": 120,
+    "estimatedCost": 500,
+    "notes": "The main town square, perfect for strolling and buying curios.",
+    "priority": 3
+   }
+  ]
+ },
+ "places": {
+  "destination|goa": {
+   "lat": 15.3004543,
+   "lon": 74.0855134,
+   "osmId": "relation/11251493",
+   "box": [
+    14.7529315,
+    15.8007631,
+    73.6756012,
+    74.3361139
+   ]
+  },
+  "place|goa|aguada fort": {
+   "lat": 15.4923285,
+   "lon": 73.7732044,
+   "osmId": "relation/6411420",
+   "box": [
+    15.4915834,
+    15.4930386,
+    73.77292,
+    73.7751487
+   ]
+  },
+  "place|goa|sinquerim beach": {
+   "lat": 15.5014064,
+   "lon": 73.76747,
+   "osmId": "way/128565250",
+   "box": [
+    15.49971,
+    15.5030157,
+    73.7667561,
+    73.7678419
+   ]
+  },
+  "place|goa|thalassa": {
+   "lat": 15.6162147,
+   "lon": 73.7555096,
+   "osmId": "node/10966010301",
+   "box": [
+    15.6161647,
+    15.6162647,
+    73.7554596,
+    73.7555596
+   ]
+  },
+  "place|goa|basilica of bom jesus": {
+   "lat": 15.5006961,
+   "lon": 73.9117039,
+   "osmId": "relation/3569663",
+   "box": [
+    15.5003402,
+    15.5010531,
+    73.9106835,
+    73.9119314
+   ]
+  },
+  "place|goa|fontainhas": {
+   "lat": 15.496656,
+   "lon": 73.831081,
+   "osmId": "node/1687185066",
+   "box": [
+    15.476656,
+    15.516656,
+    73.811081,
+    73.851081
+   ]
+  },
+  "place|goa|viva panjim": {
+   "lat": 15.4965054,
+   "lon": 73.8310584,
+   "osmId": "node/4107980094",
+   "box": [
+    15.4964554,
+    15.4965554,
+    73.8310084,
+    73.8311084
+   ]
+  },
+  "place|goa|dudhsagar falls": {
+   "lat": 15.3156176,
+   "lon": 74.3142493,
+   "osmId": "node/1241285499",
+   "box": [
+    15.3155676,
+    15.3156676,
+    74.3141993,
+    74.3142993
+   ]
+  },
+  "place|goa|sahakari spice farm": null,
+  "place|goa|palolem beach": {
+   "lat": 15.0093077,
+   "lon": 74.024229,
+   "osmId": "relation/8111859",
+   "box": [
+    15.0038185,
+    15.0135138,
+    74.0134335,
+    74.0271758
+   ]
+  },
+  "place|goa|fort aguada": {
+   "lat": 15.4923866,
+   "lon": 73.7735976,
+   "osmId": "relation/6411419",
+   "box": [
+    15.4915834,
+    15.493248,
+    73.7727148,
+    73.7751487
+   ]
+  },
+  "place|goa|anjuna flea market": {
+   "lat": 15.5763909,
+   "lon": 73.7439766,
+   "osmId": "way/1312974191",
+   "box": [
+    15.576272,
+    15.5765149,
+    73.7423667,
+    73.7447083
+   ]
+  },
+  "place|goa|britto's": {
+   "lat": 15.5613469,
+   "lon": 73.7494583,
+   "osmId": "node/487081099",
+   "box": [
+    15.5612969,
+    15.5613969,
+    73.7494083,
+    73.7495083
+   ]
+  },
+  "place|goa|chapora fort": {
+   "lat": 15.6059773,
+   "lon": 73.7363109,
+   "osmId": "relation/15959326",
+   "box": [
+    15.6050356,
+    15.606817,
+    73.7346739,
+    73.7374378
+   ]
+  },
+  "place|goa|panjim inn": {
+   "lat": 15.4955728,
+   "lon": 73.8315108,
+   "osmId": "node/2986347837",
+   "box": [
+    15.4955228,
+    15.4956228,
+    73.8314608,
+    73.8315608
+   ]
+  },
+  "place|goa|aguada lighthouse": {
+   "lat": 15.4919968,
+   "lon": 73.7725581,
+   "osmId": "way/156468582",
+   "box": [
+    15.4919487,
+    15.4920449,
+    73.7725102,
+    73.7726058
+   ]
+  },
+  "place|goa|gunpowder": {
+   "lat": 15.596725,
+   "lon": 73.7884126,
+   "osmId": "node/4148241590",
+   "box": [
+    15.596675,
+    15.596775,
+    73.7883626,
+    73.7884626
+   ]
+  },
+  "place|goa|reis magos fort": {
+   "lat": 15.4965081,
+   "lon": 73.8091316,
+   "osmId": "way/194550880",
+   "box": [
+    15.4958745,
+    15.4970947,
+    73.8085529,
+    73.8096965
+   ]
+  },
+  "place|goa|mum's kitchen": {
+   "lat": 15.4872926,
+   "lon": 73.8128227,
+   "osmId": "node/4075429733",
+   "box": [
+    15.4872426,
+    15.4873426,
+    73.8127727,
+    73.8128727
+   ]
+  },
+  "destination|hyderabad": {
+   "lat": 17.360589,
+   "lon": 78.4740613,
+   "osmId": "relation/7868535",
+   "box": [
+    17.2916377,
+    17.5608321,
+    78.2387067,
+    78.6223912
+   ]
+  },
+  "place|hyderabad|charminar": {
+   "lat": 17.3616024,
+   "lon": 78.4746421,
+   "osmId": "way/238186115",
+   "box": [
+    17.3614645,
+    17.3617436,
+    78.4744871,
+    78.4747917
+   ]
+  },
+  "place|hyderabad|makkah masjid": null,
+  "place|hyderabad|shah ghouse cafe": null,
+  "place|hyderabad|chowmahalla palace": {
+   "lat": 17.3575817,
+   "lon": 78.4717055,
+   "osmId": "way/116031164",
+   "box": [
+    17.355649,
+    17.359435,
+    78.4709047,
+    78.4722277
+   ]
+  },
+  "place|hyderabad|golconda fort": {
+   "lat": 17.3833665,
+   "lon": 78.4010991,
+   "osmId": "relation/9128913",
+   "box": [
+    17.3806877,
+    17.3861201,
+    78.3987239,
+    78.4032666
+   ]
+  },
+  "place|hyderabad|pista house": {
+   "lat": 17.4979831,
+   "lon": 78.3903661,
+   "osmId": "node/7113622287",
+   "box": [
+    17.4979331,
+    17.4980331,
+    78.3903161,
+    78.3904161
+   ]
+  },
+  "place|hyderabad|hussain sagar": {
+   "lat": 17.4229113,
+   "lon": 78.475421,
+   "osmId": "relation/2833155",
+   "box": [
+    17.4085927,
+    17.4373612,
+    78.4623422,
+    78.4867613
+   ]
+  },
+  "place|hyderabad|lumbini park": {
+   "lat": 17.4097139,
+   "lon": 78.4728234,
+   "osmId": "way/29124134",
+   "box": [
+    17.4083939,
+    17.4110655,
+    78.4715412,
+    78.4747673
+   ]
+  },
+  "place|hyderabad|salalar jung museum": null,
+  "place|hyderabad|qutb shahi tombs": {
+   "lat": 17.3973713,
+   "lon": 78.4001622,
+   "osmId": "node/4683200894",
+   "box": [
+    17.3973213,
+    17.3974213,
+    78.4001122,
+    78.4002122
+   ]
+  },
+  "place|hyderabad|paradise restaurant": {
+   "lat": 17.3989789,
+   "lon": 78.5606257,
+   "osmId": "node/10821080199",
+   "box": [
+    17.3989289,
+    17.3990289,
+    78.5605757,
+    78.5606757
+   ]
+  },
+  "place|hyderabad|laad bazaar": {
+   "lat": 17.3625085,
+   "lon": 78.4729754,
+   "osmId": "way/1159182081",
+   "box": [
+    17.3616681,
+    17.363748,
+    78.4711059,
+    78.4749382
+   ]
+  },
+  "destination|jaipur": {
+   "lat": 26.9154576,
+   "lon": 75.8189817,
+   "osmId": "node/315734346",
+   "box": [
+    26.7554576,
+    27.0754576,
+    75.6589817,
+    75.9789817
+   ]
+  },
+  "place|jaipur|amber palace": {
+   "lat": 26.9854678,
+   "lon": 75.8500935,
+   "osmId": "node/4907289135",
+   "box": [
+    26.9854178,
+    26.9855178,
+    75.8500435,
+    75.8501435
+   ]
+  },
+  "place|jaipur|panna meena ka kund": null,
+  "place|jaipur|jal mahal": {
+   "lat": 26.9534672,
+   "lon": 75.8461309,
+   "osmId": "way/134990320",
+   "box": [
+    26.9530957,
+    26.9537592,
+    75.8457861,
+    75.846509
+   ]
+  },
+  "place|jaipur|rawat mishthan bhandar": {
+   "lat": 26.924236,
+   "lon": 75.8217742,
+   "osmId": "node/14058709895",
+   "box": [
+    26.924186,
+    26.924286,
+    75.8217242,
+    75.8218242
+   ]
+  },
+  "place|jaipur|city palace of jaipur": null,
+  "place|jaipur|jantar mantar": {
+   "lat": 26.9247694,
+   "lon": 75.8245002,
+   "osmId": "way/102879535",
+   "box": [
+    26.9241056,
+    26.9253503,
+    75.8234754,
+    75.8255444
+   ]
+  },
+  "place|jaipur|hawa mahal": {
+   "lat": 26.923932,
+   "lon": 75.8268652,
+   "osmId": "node/542886858",
+   "box": [
+    26.923882,
+    26.923982,
+    75.8268152,
+    75.8269152
+   ]
+  },
+  "place|jaipur|lmb hotel restaurant": null,
+  "place|jaipur|albert hall museum": {
+   "lat": 26.9116927,
+   "lon": 75.8195024,
+   "osmId": "way/229590208",
+   "box": [
+    26.9114208,
+    26.9119385,
+    75.8191386,
+    75.8198666
+   ]
+  },
+  "place|jaipur|bapu bazaar": {
+   "lat": 26.9164643,
+   "lon": 75.8227753,
+   "osmId": "way/382876590",
+   "box": [
+    26.9160307,
+    26.9168621,
+    75.8207835,
+    75.8247597
+   ]
+  },
+  "place|jaipur|nahargarh fort": {
+   "lat": 26.9400336,
+   "lon": 75.8165299,
+   "osmId": "node/4394275790",
+   "box": [
+    26.9399836,
+    26.9400836,
+    75.8164799,
+    75.8165799
+   ]
+  },
+  "place|jaipur|amber fort": {
+   "lat": 26.9860728,
+   "lon": 75.8500797,
+   "osmId": "relation/2591473",
+   "box": [
+    26.9846359,
+    26.9875024,
+    75.8491059,
+    75.8516975
+   ]
+  },
+  "place|jaipur|city palace": {
+   "lat": 26.9262096,
+   "lon": 75.8238346,
+   "osmId": "way/455720627",
+   "box": [
+    26.9252033,
+    26.927271,
+    75.8227475,
+    75.8248768
+   ]
+  },
+  "place|jaipur|jaigarh fort": {
+   "lat": 26.9830235,
+   "lon": 75.8471945,
+   "osmId": "way/370165903",
+   "box": [
+    26.9817566,
+    26.9856815,
+    75.8448428,
+    75.8509252
+   ]
+  },
+  "place|jaipur|gatore ki chhatriyan": null,
+  "place|jaipur|lmb": {
+   "lat": 26.9195222,
+   "lon": 75.8255987,
+   "osmId": "node/4895076721",
+   "box": [
+    26.9194722,
+    26.9195722,
+    75.8255487,
+    75.8256487
+   ]
+  },
+  "place|jaipur|suvarna mahal": {
+   "lat": 26.8978423,
+   "lon": 75.8079481,
+   "osmId": "node/4959487622",
+   "box": [
+    26.8977923,
+    26.8978923,
+    75.8078981,
+    75.8079981
+   ]
+  },
+  "place|jaipur|rawat mishtan bhandar": null,
+  "place|jaipur|tapri central": {
+   "lat": 26.9056742,
+   "lon": 75.8111596,
+   "osmId": "node/4959540921",
+   "box": [
+    26.9056242,
+    26.9057242,
+    75.8111096,
+    75.8112096
+   ]
+  },
+  "destination|kyoto": {
+   "lat": 35.0115754,
+   "lon": 135.7681441,
+   "osmId": "relation/357794",
+   "box": [
+    34.874916,
+    35.3212207,
+    135.559006,
+    135.878442
+   ]
+  },
+  "place|kyoto|kiyomizu-dera": {
+   "lat": 34.994303,
+   "lon": 135.7844389,
+   "osmId": "way/336641107",
+   "box": [
+    34.992539,
+    34.9963088,
+    135.7826888,
+    135.7862762
+   ]
+  },
+  "place|kyoto|ninenzaka": null,
+  "place|kyoto|gion": {
+   "lat": 35.0046897,
+   "lon": 135.778403,
+   "osmId": "relation/9541222",
+   "box": [
+    35.0008503,
+    35.0080565,
+    135.771518,
+    135.7855546
+   ]
+  },
+  "place|kyoto|gion tanto": {
+   "lat": 35.0055299,
+   "lon": 135.7745738,
+   "osmId": "node/3446415095",
+   "box": [
+    35.0054799,
+    35.0055799,
+    135.7745238,
+    135.7746238
+   ]
+  },
+  "place|kyoto|kinkaku-ji": {
+   "lat": 35.0395293,
+   "lon": 135.7295373,
+   "osmId": "way/98115917",
+   "box": [
+    35.03791,
+    35.0412605,
+    135.7270998,
+    135.7319127
+   ]
+  },
+  "place|kyoto|ryoan-ji": {
+   "lat": 35.033463,
+   "lon": 135.7180884,
+   "osmId": "way/98103477",
+   "box": [
+    35.0318025,
+    35.0351841,
+    135.7154552,
+    135.7206591
+   ]
+  },
+  "place|kyoto|arashiyama bamboo grove": {
+   "lat": 35.0167419,
+   "lon": 135.6711482,
+   "osmId": "relation/17656638",
+   "box": [
+    35.0160077,
+    35.0192864,
+    135.6701178,
+    135.6760476
+   ]
+  },
+  "place|kyoto|arashiyama yoshizumi": null,
+  "place|kyoto|nijo castle": {
+   "lat": 35.0140076,
+   "lon": 135.7485369,
+   "osmId": "way/57111281",
+   "box": [
+    35.0119832,
+    35.0159462,
+    135.7453569,
+    135.7516616
+   ]
+  },
+  "place|kyoto|nishiki market": {
+   "lat": 35.0050244,
+   "lon": 135.7655699,
+   "osmId": "way/772134672",
+   "box": [
+    35.0049759,
+    35.005083,
+    135.7625983,
+    135.7668201
+   ]
+  },
+  "place|kyoto|kyoto imperial palace": {
+   "lat": 35.0252635,
+   "lon": 135.7623445,
+   "osmId": "way/554879249",
+   "box": [
+    35.0232258,
+    35.0273041,
+    135.760953,
+    135.7637449
+   ]
+  },
+  "place|kyoto|pontocho alley": {
+   "lat": 35.0059797,
+   "lon": 135.7710884,
+   "osmId": "way/542888416",
+   "box": [
+    35.0038967,
+    35.0080674,
+    135.7710341,
+    135.7711019
+   ]
+  },
+  "place|kyoto|fushimi inari-taisha": {
+   "lat": 34.9675192,
+   "lon": 135.7797101,
+   "osmId": "way/96291583",
+   "box": [
+    34.9636974,
+    34.9713882,
+    135.7709778,
+    135.7878962
+   ]
+  },
+  "place|kyoto|tofuku-ji": {
+   "lat": 34.9771706,
+   "lon": 135.7745754,
+   "osmId": "way/768987591",
+   "box": [
+    34.9751696,
+    34.9791641,
+    135.7727645,
+    135.777787
+   ]
+  },
+  "place|kyoto|kyoto station": {
+   "lat": 34.9865703,
+   "lon": 135.7587547,
+   "osmId": "node/2794182001",
+   "box": [
+    34.9865203,
+    34.9866203,
+    135.7587047,
+    135.7588047
+   ]
+  },
+  "place|kyoto|fushimi inari shrine": {
+   "lat": 34.9672545,
+   "lon": 135.7737731,
+   "osmId": "node/2656063038",
+   "box": [
+    34.9672045,
+    34.9673045,
+    135.7737231,
+    135.7738231
+   ]
+  },
+  "place|kyoto|ginkaku-ji": {
+   "lat": 35.0268996,
+   "lon": 135.7983714,
+   "osmId": "way/105817561",
+   "box": [
+    35.0259433,
+    35.0278812,
+    135.7974075,
+    135.7994498
+   ]
+  },
+  "place|kyoto|kyoto national museum": {
+   "lat": 34.989896,
+   "lon": 135.7728606,
+   "osmId": "way/31843043",
+   "box": [
+    34.9891582,
+    34.9909382,
+    135.7712825,
+    135.7745352
+   ]
+  },
+  "place|kyoto|ippudo kyoto porta": {
+   "lat": 34.9870789,
+   "lon": 135.7600087,
+   "osmId": "node/6397652187",
+   "box": [
+    34.9870289,
+    34.9871289,
+    135.7599587,
+    135.7600587
+   ]
+  },
+  "place|kyoto|kyoto international manga museum": {
+   "lat": 35.0116959,
+   "lon": 135.7591764,
+   "osmId": "way/314446153",
+   "box": [
+    35.0113611,
+    35.011995,
+    135.7588424,
+    135.7595103
+   ]
+  },
+  "place|kyoto|gyoza hohei": {
+   "lat": 35.0052326,
+   "lon": 135.7745165,
+   "osmId": "node/6421284886",
+   "box": [
+    35.0051826,
+    35.0052826,
+    135.7744665,
+    135.7745665
+   ]
+  },
+  "place|kyoto|kyoto tower": {
+   "lat": 34.9875524,
+   "lon": 135.7593295,
+   "osmId": "node/1494857741",
+   "box": [
+    34.9875024,
+    34.9876024,
+    135.7592795,
+    135.7593795
+   ]
+  },
+  "destination|paris": {
+   "lat": 48.8534951,
+   "lon": 2.3483915,
+   "osmId": "relation/71525",
+   "box": [
+    48.8155755,
+    48.902156,
+    2.224122,
+    2.4697602
+   ]
+  },
+  "place|paris|louvre museum": {
+   "lat": 48.8611473,
+   "lon": 2.3380277,
+   "osmId": "relation/7515426",
+   "box": [
+    48.8593816,
+    48.8629132,
+    2.3317162,
+    2.3400113
+   ]
+  },
+  "place|paris|café marly": {
+   "lat": 48.8712694,
+   "lon": 2.0954788,
+   "osmId": "node/1857376159",
+   "box": [
+    48.8712194,
+    48.8713194,
+    2.0954288,
+    2.0955288
+   ]
+  },
+  "place|paris|jardin des tuileries": {
+   "lat": 48.8635662,
+   "lon": 2.3269552,
+   "osmId": "way/53820452",
+   "box": [
+    48.861069,
+    48.8662672,
+    2.3215989,
+    2.3317721
+   ]
+  },
+  "place|paris|place de la concorde": {
+   "lat": 48.8655715,
+   "lon": 2.3212248,
+   "osmId": "way/432819047",
+   "box": [
+    48.8638123,
+    48.8671673,
+    2.3188463,
+    2.3235257
+   ]
+  },
+  "place|paris|cathédrale notre-dame de paris": {
+   "lat": 48.8529371,
+   "lon": 2.3500501,
+   "osmId": "way/201611261",
+   "box": [
+    48.852423,
+    48.8534513,
+    2.3489587,
+    2.3507815
+   ]
+  },
+  "place|paris|sainte-chapelle": {
+   "lat": 48.8553933,
+   "lon": 2.3449941,
+   "osmId": "relation/3344870",
+   "box": [
+    48.8552543,
+    48.8555388,
+    2.3447385,
+    2.3452886
+   ]
+  },
+  "place|paris|berthillon": {
+   "lat": 48.8517084,
+   "lon": 2.356718,
+   "osmId": "node/4172451689",
+   "box": [
+    48.8516584,
+    48.8517584,
+    2.356668,
+    2.356768
+   ]
+  },
+  "place|paris|panthéon": {
+   "lat": 48.8461947,
+   "lon": 2.3460507,
+   "osmId": "way/16407465",
+   "box": [
+    48.8457975,
+    48.84658,
+    2.3452665,
+    2.3468783
+   ]
+  },
+  "place|paris|eiffel tower": {
+   "lat": 48.8582599,
+   "lon": 2.2945006,
+   "osmId": "way/5013364",
+   "box": [
+    48.8574753,
+    48.8590453,
+    2.2933119,
+    2.2956897
+   ]
+  },
+  "place|paris|champ de mars": {
+   "lat": 48.8561447,
+   "lon": 2.2978204,
+   "osmId": "way/4208595",
+   "box": [
+    48.8522459,
+    48.8600801,
+    2.2918711,
+    2.303791
+   ]
+  },
+  "place|paris|musée d'orsay": {
+   "lat": 48.8599188,
+   "lon": 2.3265817,
+   "osmId": "way/63178753",
+   "box": [
+    48.8592911,
+    48.8605465,
+    2.325179,
+    2.3278729
+   ]
+  },
+  "place|paris|palais garnier": {
+   "lat": 48.8720949,
+   "lon": 2.3323339,
+   "osmId": "node/1393155090",
+   "box": [
+    48.8720449,
+    48.8721449,
+    2.3322839,
+    2.3323839
+   ]
+  },
+  "place|paris|montmartre": {
+   "lat": 48.8854619,
+   "lon": 2.3391535,
+   "osmId": "relation/6438767",
+   "box": [
+    48.8830715,
+    48.8878442,
+    2.332748,
+    2.3453423
+   ]
+  },
+  "place|paris|le comptoir de la relais": null,
+  "place|paris|l'as du fallafel": {
+   "lat": 48.857415,
+   "lon": 2.3590682,
+   "osmId": "node/4413941090",
+   "box": [
+    48.857365,
+    48.857465,
+    2.3590182,
+    2.3591182
+   ]
+  },
+  "place|paris|boulangerie utopie": {
+   "lat": 48.865336,
+   "lon": 2.368738,
+   "osmId": "node/3164580451",
+   "box": [
+    48.865286,
+    48.865386,
+    2.368688,
+    2.368788
+   ]
+  },
+  "place|paris|café de flore": {
+   "lat": 48.8541444,
+   "lon": 2.3326307,
+   "osmId": "node/251699776",
+   "box": [
+    48.8540944,
+    48.8541944,
+    2.3325807,
+    2.3326807
+   ]
+  },
+  "destination|mysuru": {
+   "lat": 12.3041464,
+   "lon": 76.6529521,
+   "osmId": "relation/19125269",
+   "box": [
+    12.2532165,
+    12.3550295,
+    76.598409,
+    76.7056503
+   ]
+  },
+  "place|mysuru|mysore palace": {
+   "lat": 12.3052197,
+   "lon": 76.6553846,
+   "osmId": "way/656323590",
+   "box": [
+    12.3028963,
+    12.3076126,
+    76.6527861,
+    76.659361
+   ]
+  },
+  "place|mysuru|guru sweet mart": null,
+  "place|mysuru|devaraja market": {
+   "lat": 12.311019,
+   "lon": 76.6520221,
+   "osmId": "way/49830998",
+   "box": [
+    12.3096983,
+    12.3120149,
+    76.6514596,
+    76.6526505
+   ]
+  },
+  "place|mysuru|chamundeshwari temple": {
+   "lat": 12.5169664,
+   "lon": 76.8823005,
+   "osmId": "node/6779119327",
+   "box": [
+    12.5169164,
+    12.5170164,
+    76.8822505,
+    76.8823505
+   ]
+  },
+  "place|mysuru|mahishasura statue": null,
+  "place|mysuru|mysore sand sculpture museum": null,
+  "place|mysuru|original vinayaka mylari": null,
+  "place|mysuru|mysore zoo": {
+   "lat": 12.3006384,
+   "lon": 76.6682663,
+   "osmId": "way/28950421",
+   "box": [
+    12.2982047,
+    12.3033458,
+    76.6636092,
+    76.6715429
+   ]
+  },
+  "place|mysuru|st. philomena's cathedral": null,
+  "place|mysuru|jaganmohan palace": {
+   "lat": 12.30681,
+   "lon": 76.65094,
+   "osmId": "node/4629194947",
+   "box": [
+    12.30676,
+    12.30686,
+    76.65089,
+    76.65099
+   ]
+  },
+  "place|mysuru|hotel vinayaka mylari": null,
+  "place|mysuru|green leaf": {
+   "lat": 12.3240662,
+   "lon": 76.6261934,
+   "osmId": "node/1798368365",
+   "box": [
+    12.3240162,
+    12.3241162,
+    76.6261434,
+    76.6262434
+   ]
+  },
+  "destination|singapore": {
+   "lat": 1.357107,
+   "lon": 103.8194992,
+   "osmId": "relation/536780",
+   "box": [
+    1.1266175,
+    1.5143183,
+    103.5655797,
+    104.5712337
+   ]
+  },
+  "place|singapore|buddha tooth relic temple": {
+   "lat": 1.2815093,
+   "lon": 103.8441892,
+   "osmId": "way/47298635",
+   "box": [
+    1.2812129,
+    1.2817778,
+    103.8438577,
+    103.8446035
+   ]
+  },
+  "place|singapore|maxwell food centre": {
+   "lat": 1.2793019,
+   "lon": 103.8466566,
+   "osmId": "way/117058639",
+   "box": [
+    1.2789212,
+    1.2797739,
+    103.8464418,
+    103.8468986
+   ]
+  },
+  "place|singapore|marina bay sands skypark observation deck": null,
+  "place|singapore|satay by the bay": {
+   "lat": 1.282334,
+   "lon": 103.868591,
+   "osmId": "way/171981658",
+   "box": [
+    1.2820968,
+    1.2825681,
+    103.8682686,
+    103.8689387
+   ]
+  },
+  "place|singapore|cloud forest": {
+   "lat": 1.2838777,
+   "lon": 103.8660342,
+   "osmId": "way/171142597",
+   "box": [
+    1.2834667,
+    1.2842831,
+    103.8655764,
+    103.8664991
+   ]
+  },
+  "place|singapore|lau pa sat": {
+   "lat": 1.2806167,
+   "lon": 103.8504802,
+   "osmId": "way/45098520",
+   "box": [
+    1.2802841,
+    1.2809406,
+    103.85015,
+    103.8508034
+   ]
+  },
+  "place|singapore|singapore flyer": {
+   "lat": 1.2894104,
+   "lon": 103.8631253,
+   "osmId": "way/230082125",
+   "box": [
+    1.2889732,
+    1.2898476,
+    103.8625828,
+    103.8636678
+   ]
+  },
+  "place|singapore|singapore botanic gardens": {
+   "lat": 1.3146321,
+   "lon": 103.8156151,
+   "osmId": "way/47257476",
+   "box": [
+    1.3067474,
+    1.3225919,
+    103.8125252,
+    103.8195886
+   ]
+  },
+  "place|singapore|newton food centre": {
+   "lat": 1.312079,
+   "lon": 103.8392877,
+   "osmId": "way/41662296",
+   "box": [
+    1.3117898,
+    1.3124042,
+    103.8392184,
+    103.8398371
+   ]
+  },
+  "place|singapore|orchard road": {
+   "lat": 1.2996179,
+   "lon": 103.8442071,
+   "osmId": "way/661367199",
+   "box": [
+    1.2994879,
+    1.299748,
+    103.8438222,
+    103.844592
+   ]
+  },
+  "place|singapore|gardens by the bay": {
+   "lat": 1.2811486,
+   "lon": 103.86496,
+   "osmId": "relation/10231144",
+   "box": [
+    1.2759258,
+    1.286094,
+    103.8593932,
+    103.8704158
+   ]
+  },
+  "place|singapore|marina bay sands skypark": null,
+  "place|singapore|artscience museum": {
+   "lat": 1.2861382,
+   "lon": 103.8592297,
+   "osmId": "node/11361584770",
+   "box": [
+    1.2860882,
+    1.2861882,
+    103.8591797,
+    103.8592797
+   ]
+  },
+  "place|singapore|chinatown complex market and food centre": null,
+  "place|singapore|national gallery singapore": {
+   "lat": 1.2902557,
+   "lon": 103.8514709,
+   "osmId": "node/4759240362",
+   "box": [
+    1.2902057,
+    1.2903057,
+    103.8514209,
+    103.8515209
+   ]
+  },
+  "place|singapore|tekka centre": {
+   "lat": 1.3061912,
+   "lon": 103.8506146,
+   "osmId": "way/47198835",
+   "box": [
+    1.3056008,
+    1.3068455,
+    103.8498749,
+    103.8511852
+   ]
+  },
+  "place|singapore|haji lane": {
+   "lat": 1.3012268,
+   "lon": 103.8587337,
+   "osmId": "way/32489943",
+   "box": [
+    1.3007232,
+    1.3017303,
+    103.8583376,
+    103.8591298
+   ]
+  },
+  "destination|udaipur": {
+   "lat": 24.578721,
+   "lon": 73.6862571,
+   "osmId": "node/2409551371",
+   "box": [
+    24.418721,
+    24.738721,
+    73.5262571,
+    73.8462571
+   ]
+  },
+  "place|udaipur|city palace, udaipur": {
+   "lat": 24.5760597,
+   "lon": 73.6835668,
+   "osmId": "way/31831854",
+   "box": [
+    24.5738641,
+    24.5782043,
+    73.6823715,
+    73.6846161
+   ]
+  },
+  "place|udaipur|jagdish temple": {
+   "lat": 24.5782919,
+   "lon": 73.6837292,
+   "osmId": "way/289169788",
+   "box": [
+    24.578181,
+    24.5784027,
+    73.6837283,
+    73.68373
+   ]
+  },
+  "place|udaipur|ambrai restaurant": {
+   "lat": 24.5781623,
+   "lon": 73.6800374,
+   "osmId": "node/655410653",
+   "box": [
+    24.5781123,
+    24.5782123,
+    73.6799874,
+    73.6800874
+   ]
+  },
+  "place|udaipur|bagore ki haveli": {
+   "lat": 24.5797365,
+   "lon": 73.6823966,
+   "osmId": "node/7332544542",
+   "box": [
+    24.5796865,
+    24.5797865,
+    73.6823466,
+    73.6824466
+   ]
+  },
+  "place|udaipur|saheliyon-ki-bari": {
+   "lat": 24.6030656,
+   "lon": 73.6854635,
+   "osmId": "way/108781864",
+   "box": [
+    24.6022104,
+    24.6038896,
+    73.6841735,
+    73.686798
+   ]
+  },
+  "place|udaipur|fateh sagar lake": null,
+  "place|udaipur|udai art studio": null,
+  "place|udaipur|lake pichola": {
+   "lat": 24.5696218,
+   "lon": 73.6721833,
+   "osmId": "relation/1543661",
+   "box": [
+    24.5562861,
+    24.5829307,
+    73.6600076,
+    73.6845742
+   ]
+  },
+  "place|udaipur|millets of mewar": {
+   "lat": 24.5793215,
+   "lon": 73.6838279,
+   "osmId": "node/10881009914",
+   "box": [
+    24.5792715,
+    24.5793715,
+    73.6837779,
+    73.6838779
+   ]
+  },
+  "destination|bangkok": {
+   "lat": 13.7524938,
+   "lon": 100.4935089,
+   "osmId": "relation/92277",
+   "box": [
+    13.2191019,
+    13.9551693,
+    100.3278772,
+    100.9386039
+   ]
+  },
+  "place|bangkok|wat phra kaew": {
+   "lat": 13.7514974,
+   "lon": 100.4926592,
+   "osmId": "way/230010054",
+   "box": [
+    13.7508108,
+    13.7522095,
+    100.4919496,
+    100.4934314
+   ]
+  },
+  "place|bangkok|grand palace": {
+   "lat": 13.7493514,
+   "lon": 100.4918643,
+   "osmId": "way/23482754",
+   "box": [
+    13.7467417,
+    13.7523998,
+    100.4894686,
+    100.4941162
+   ]
+  },
+  "place|bangkok|tha tien": {
+   "lat": 13.7464813,
+   "lon": 100.4905569,
+   "osmId": "node/2313566468",
+   "box": [
+    13.7364813,
+    13.7564813,
+    100.4805569,
+    100.5005569
+   ]
+  },
+  "place|bangkok|wat arun ratchawaram ratchawaramahawihan": null,
+  "place|bangkok|erawan shrine": {
+   "lat": 13.7443205,
+   "lon": 100.5404211,
+   "osmId": "node/373104218",
+   "box": [
+    13.7442705,
+    13.7443705,
+    100.5403711,
+    100.5404711
+   ]
+  },
+  "place|bangkok|centralworld": {
+   "lat": 13.7465769,
+   "lon": 100.5390414,
+   "osmId": "way/157482067",
+   "box": [
+    13.7449062,
+    13.748136,
+    100.5379037,
+    100.5401094
+   ]
+  },
+  "place|bangkok|pratunam market": {
+   "lat": 13.7522704,
+   "lon": 100.5405377,
+   "osmId": "way/1363612934",
+   "box": [
+    13.7514481,
+    13.7530879,
+    100.539534,
+    100.5415241
+   ]
+  },
+  "place|bangkok|go ang pratunam chicken rice": {
+   "lat": 13.7480487,
+   "lon": 100.5426577,
+   "osmId": "node/6773776285",
+   "box": [
+    13.7479987,
+    13.7480987,
+    100.5426077,
+    100.5427077
+   ]
+  },
+  "place|bangkok|wat traimit": {
+   "lat": 13.7379989,
+   "lon": 100.5136529,
+   "osmId": "way/241879483",
+   "box": [
+    13.7374,
+    13.7387808,
+    100.5129473,
+    100.5143104
+   ]
+  },
+  "place|bangkok|yaowarat road": {
+   "lat": 13.7444035,
+   "lon": 100.5038701,
+   "osmId": "way/242165656",
+   "box": [
+    13.7441335,
+    13.7447115,
+    100.5033005,
+    100.5044562
+   ]
+  },
+  "place|bangkok|sampeng lane": {
+   "lat": 13.74366,
+   "lon": 100.5032992,
+   "osmId": "relation/20440796",
+   "box": [
+    13.7383566,
+    13.7440502,
+    100.5028008,
+    100.5092943
+   ]
+  },
+  "place|bangkok|lumphini park": {
+   "lat": 13.7306004,
+   "lon": 100.5415377,
+   "osmId": "way/23483299",
+   "box": [
+    13.7267255,
+    13.7342253,
+    100.5376399,
+    100.5456618
+   ]
+  },
+  "place|bangkok|bangkok art and culture centre": {
+   "lat": 13.746778,
+   "lon": 100.5302625,
+   "osmId": "way/48966995",
+   "box": [
+    13.7464921,
+    13.7470057,
+    100.5299278,
+    100.5306192
+   ]
+  },
+  "place|bangkok|baan khun mae": null,
+  "place|bangkok|the grand palace": {
+   "lat": 13.5454241,
+   "lon": 100.6279056,
+   "osmId": "node/6269607220",
+   "box": [
+    13.5453741,
+    13.5454741,
+    100.6278556,
+    100.6279556
+   ]
+  },
+  "place|bangkok|wat pho": {
+   "lat": 13.7463456,
+   "lon": 100.4927381,
+   "osmId": "relation/11169995",
+   "box": [
+    13.7443384,
+    13.7474768,
+    100.4911341,
+    100.4943901
+   ]
+  },
+  "place|bangkok|wat arun": {
+   "lat": 13.7438976,
+   "lon": 100.4885137,
+   "osmId": "way/23481741",
+   "box": [
+    13.7427599,
+    13.744887,
+    100.4870701,
+    100.4899069
+   ]
+  },
+  "place|bangkok|chatuchak weekend market": {
+   "lat": 13.8002651,
+   "lon": 100.5511228,
+   "osmId": "way/37911198",
+   "box": [
+    13.7979249,
+    13.8028539,
+    100.5485336,
+    100.5522205
+   ]
+  },
+  "place|bangkok|khao san road": {
+   "lat": 13.7589052,
+   "lon": 100.4972746,
+   "osmId": "way/1516377328",
+   "box": [
+    13.7579925,
+    13.7598053,
+    100.495623,
+    100.499009
+   ]
+  },
+  "place|bangkok|jim thompson house": {
+   "lat": 13.7492268,
+   "lon": 100.5282811,
+   "osmId": "way/341577338",
+   "box": [
+    13.748979,
+    13.7494704,
+    100.5278828,
+    100.5286809
+   ]
+  },
+  "place|bangkok|mbk center": {
+   "lat": 13.7447151,
+   "lon": 100.5299165,
+   "osmId": "way/157487610",
+   "box": [
+    13.7429786,
+    13.7460451,
+    100.5292564,
+    100.5304575
+   ]
+  },
+  "place|bangkok|asiatique the riverfront": {
+   "lat": 13.7041568,
+   "lon": 100.5027137,
+   "osmId": "way/196107455",
+   "box": [
+    13.7022611,
+    13.7061276,
+    100.5005183,
+    100.505019
+   ]
+  },
+  "place|bangkok|iconsiam": {
+   "lat": 13.7268227,
+   "lon": 100.510294,
+   "osmId": "way/680735864",
+   "box": [
+    13.725867,
+    13.7277842,
+    100.5092525,
+    100.5113977
+   ]
+  },
+  "place|bangkok|thipsamai": null,
+  "place|bangkok|jay fai": {
+   "lat": 13.7525335,
+   "lon": 100.5047365,
+   "osmId": "node/4438022589",
+   "box": [
+    13.7524835,
+    13.7525835,
+    100.5046865,
+    100.5047865
+   ]
+  },
+  "place|bangkok|or tor kor market": {
+   "lat": 13.7971301,
+   "lon": 100.5475746,
+   "osmId": "way/156639205",
+   "box": [
+    13.7969055,
+    13.7973547,
+    100.5470517,
+    100.5480976
+   ]
+  },
+  "place|bangkok|guay jub ouan pochana": {
+   "lat": 13.7406252,
+   "lon": 100.5091948,
+   "osmId": "node/11300240869",
+   "box": [
+    13.7405752,
+    13.7406752,
+    100.5091448,
+    100.5092448
+   ]
+  },
+  "place|goa|church of our lady of the immaculate conception": null,
+  "place|goa|mandovi river": {
+   "lat": 15.5167401,
+   "lon": 74.1393229,
+   "osmId": "relation/4744530",
+   "box": [
+    15.4435355,
+    15.6293735,
+    73.8065575,
+    74.392923
+   ]
+  },
+  "place|goa|se cathedral": {
+   "lat": 15.5037349,
+   "lon": 73.9121938,
+   "osmId": "way/201243945",
+   "box": [
+    15.5034346,
+    15.5040872,
+    73.9117746,
+    73.9126156
+   ]
+  },
+  "place|goa|vivenda dos lobos": null,
+  "place|goa|museum of christian art": {
+   "lat": 15.5012472,
+   "lon": 73.9069533,
+   "osmId": "node/11623115969",
+   "box": [
+    15.5011972,
+    15.5012972,
+    73.9069033,
+    73.9070033
+   ]
+  },
+  "place|goa|vagator beach": {
+   "lat": 15.5976463,
+   "lon": 73.7334912,
+   "osmId": "way/90307701",
+   "box": [
+    15.5960187,
+    15.5992928,
+    73.7329482,
+    73.734268
+   ]
+  },
+  "place|goa|anjuna beach": {
+   "lat": 15.5760957,
+   "lon": 73.7401836,
+   "osmId": "way/128565248",
+   "box": [
+    15.5714423,
+    15.5808477,
+    73.7378794,
+    73.7418064
+   ]
+  },
+  "place|goa|curlies beach shack": null,
+  "place|goa|cafe lilliput": {
+   "lat": 15.5748691,
+   "lon": 73.7407254,
+   "osmId": "node/4168006146",
+   "box": [
+    15.5748191,
+    15.5749191,
+    73.7406754,
+    73.7407754
+   ]
+  },
+  "place|goa|navtara veg restaurant": {
+   "lat": 15.5204733,
+   "lon": 73.8282594,
+   "osmId": "node/14229933376",
+   "box": [
+    15.5204233,
+    15.5205233,
+    73.8282094,
+    73.8283094
+   ]
+  },
+  "place|goa|colva beach": {
+   "lat": 15.2857909,
+   "lon": 73.910542,
+   "osmId": "way/397058297",
+   "box": [
+    15.2690747,
+    15.301649,
+    73.9047373,
+    73.9156074
+   ]
+  },
+  "place|goa|martins corner": null,
+  "place|goa|cabo de rama fort": {
+   "lat": 15.0874108,
+   "lon": 73.9199274,
+   "osmId": "way/265848074",
+   "box": [
+    15.0851911,
+    15.0899366,
+    73.9165852,
+    73.9224471
+   ]
+  },
+  "place|goa|divar island": {
+   "lat": 15.5250877,
+   "lon": 73.9078163,
+   "osmId": "relation/17864734",
+   "box": [
+    15.5047711,
+    15.5454622,
+    73.874428,
+    73.9317065
+   ]
+  },
+  "place|goa|pousada by the beach": {
+   "lat": 15.534692,
+   "lon": 73.7582764,
+   "osmId": "node/2641263881",
+   "box": [
+    15.534642,
+    15.534742,
+    73.7582264,
+    73.7583264
+   ]
+  },
+  "place|goa|panjim market": {
+   "lat": 15.4994275,
+   "lon": 73.8223128,
+   "osmId": "way/1323657968",
+   "box": [
+    15.4984569,
+    15.5003823,
+    73.8215107,
+    73.8226458
+   ]
+  },
+  "place|goa|calangute beach": {
+   "lat": 15.5424885,
+   "lon": 73.7555617,
+   "osmId": "relation/6423948",
+   "box": [
+    15.5325666,
+    15.5521981,
+    73.7523164,
+    73.7587266
+   ]
+  },
+  "place|goa|shree mangesh temple": null,
+  "place|goa|fisherman's wharf": {
+   "lat": 15.493868,
+   "lon": 73.819623,
+   "osmId": "node/4296088013",
+   "box": [
+    15.493818,
+    15.493918,
+    73.819573,
+    73.819673
+   ]
+  },
+  "place|goa|grand island": {
+   "lat": 15.4972009,
+   "lon": 73.7819233,
+   "osmId": "node/4302933889",
+   "box": [
+    15.4971509,
+    15.4972509,
+    73.7818733,
+    73.7819733
+   ]
+  },
+  "place|goa|salim ali bird sanctuary": {
+   "lat": 15.5161884,
+   "lon": 73.8542869,
+   "osmId": "relation/19107932",
+   "box": [
+    15.5098756,
+    15.5232528,
+    73.8453445,
+    73.8623983
+   ]
+  },
+  "place|goa|arambol beach": {
+   "lat": 15.6789562,
+   "lon": 73.7050395,
+   "osmId": "way/199370623",
+   "box": [
+    15.6659792,
+    15.6926515,
+    73.699847,
+    73.7116769
+   ]
+  },
+  "place|goa|bogmalo beach": {
+   "lat": 15.3693685,
+   "lon": 73.8341224,
+   "osmId": "way/44130848",
+   "box": [
+    15.3673573,
+    15.371454,
+    73.8300025,
+    73.8353416
+   ]
+  },
+  "place|goa|st. cajetan church": {
+   "lat": 15.5972985,
+   "lon": 73.7808799,
+   "osmId": "way/1328338344",
+   "box": [
+    15.5972092,
+    15.597397,
+    73.7806834,
+    73.7810764
+   ]
+  },
+  "place|goa|black sheep bistro": null,
+  "place|goa|goa science centre": null,
+  "destination|delhi": {
+   "lat": 28.6664535,
+   "lon": 77.2169781,
+   "osmId": "relation/21180767",
+   "box": [
+    28.4046285,
+    28.8834464,
+    76.8388351,
+    77.3453379
+   ]
+  },
+  "place|delhi|jama masjid": {
+   "lat": 28.6506822,
+   "lon": 77.232961,
+   "osmId": "relation/3926057",
+   "box": [
+    28.650131,
+    28.6512417,
+    77.2328226,
+    77.2341112
+   ]
+  },
+  "place|delhi|karim's": {
+   "lat": 28.4604837,
+   "lon": 77.0798764,
+   "osmId": "node/13284004601",
+   "box": [
+    28.4604337,
+    28.4605337,
+    77.0798264,
+    77.0799264
+   ]
+  },
+  "place|delhi|chandni chowk": {
+   "lat": 28.6559834,
+   "lon": 77.2321937,
+   "osmId": "node/3268564739",
+   "box": [
+    28.6459834,
+    28.6659834,
+    77.2221937,
+    77.2421937
+   ]
+  },
+  "place|delhi|red fort": {
+   "lat": 28.656081,
+   "lon": 77.2407959,
+   "osmId": "way/264863907",
+   "box": [
+    28.650828,
+    28.6606205,
+    77.2367232,
+    77.2447622
+   ]
+  },
+  "place|delhi|gurudwara bangla sahib": {
+   "lat": 28.625421,
+   "lon": 77.2095761,
+   "osmId": "node/5483331673",
+   "box": [
+    28.625371,
+    28.625471,
+    77.2095261,
+    77.2096261
+   ]
+  },
+  "place|delhi|connaught place": {
+   "lat": 28.6317695,
+   "lon": 77.2193804,
+   "osmId": "node/561299050",
+   "box": [
+    28.6117695,
+    28.6517695,
+    77.1993804,
+    77.2393804
+   ]
+  },
+  "place|delhi|saravana bhavan": {
+   "lat": 28.6269495,
+   "lon": 77.2197453,
+   "osmId": "way/1475265591",
+   "box": [
+    28.6269081,
+    28.6269908,
+    77.2196536,
+    77.2198357
+   ]
+  },
+  "place|delhi|india gate": {
+   "lat": 28.6129332,
+   "lon": 77.2294928,
+   "osmId": "way/361709652",
+   "box": [
+    28.6128067,
+    28.6130578,
+    77.2293964,
+    77.2295875
+   ]
+  },
+  "place|delhi|humayun's tomb": {
+   "lat": 28.5932856,
+   "lon": 77.2506468,
+   "osmId": "way/220385654",
+   "box": [
+    28.5928434,
+    28.5937289,
+    77.2501337,
+    77.2511572
+   ]
+  },
+  "place|delhi|lodhi gardens": {
+   "lat": 28.5936193,
+   "lon": 77.2201402,
+   "osmId": "way/80442502",
+   "box": [
+    28.5898991,
+    28.5970621,
+    77.2158022,
+    77.2233226
+   ]
+  },
+  "place|delhi|dilli haat": {
+   "lat": 28.6222937,
+   "lon": 77.0968526,
+   "osmId": "way/221487001",
+   "box": [
+    28.6207154,
+    28.6234897,
+    77.0957039,
+    77.0975766
+   ]
+  },
+  "place|delhi|khan market": {
+   "lat": 28.599553,
+   "lon": 77.2259506,
+   "osmId": "way/1187268497",
+   "box": [
+    28.5992404,
+    28.5998656,
+    77.2257268,
+    77.2261745
+   ]
+  },
+  "place|delhi|qutub minar": {
+   "lat": 28.524413,
+   "lon": 77.1854501,
+   "osmId": "way/369140381",
+   "box": [
+    28.5243533,
+    28.5244809,
+    77.1853778,
+    77.1855229
+   ]
+  },
+  "place|delhi|lotus temple": {
+   "lat": 28.5533633,
+   "lon": 77.2586061,
+   "osmId": "way/44827278",
+   "box": [
+    28.5530524,
+    28.5536708,
+    77.2582667,
+    77.2589664
+   ]
+  },
+  "place|delhi|akshardham": {
+   "lat": 28.6125167,
+   "lon": 77.2773184,
+   "osmId": "way/400921719",
+   "box": [
+    28.612223,
+    28.6128067,
+    77.2769876,
+    77.2777308
+   ]
+  },
+  "place|delhi|parathe wali gali": null,
+  "place|delhi|indian coffee house": {
+   "lat": 28.6306895,
+   "lon": 77.2160507,
+   "osmId": "node/2591114289",
+   "box": [
+    28.6306395,
+    28.6307395,
+    77.2160007,
+    77.2161007
+   ]
+  },
+  "place|delhi|national museum": {
+   "lat": 28.6119151,
+   "lon": 77.2196391,
+   "osmId": "relation/17080654",
+   "box": [
+    28.6108944,
+    28.6123469,
+    77.2186833,
+    77.2199352
+   ]
+  },
+  "place|delhi|lodhi garden": {
+   "lat": 28.5962998,
+   "lon": 77.2215497,
+   "osmId": "way/359512682",
+   "box": [
+    28.5961987,
+    28.596405,
+    77.2214305,
+    77.2216717
+   ]
+  },
+  "place|delhi|agrasen ki baoli": {
+   "lat": 28.626024,
+   "lon": 77.2250119,
+   "osmId": "way/500411689",
+   "box": [
+    28.6257638,
+    28.6264215,
+    77.2249406,
+    77.2250825
+   ]
+  },
+  "destination|london": {
+   "lat": 51.5074456,
+   "lon": -0.1277653,
+   "osmId": "relation/175342",
+   "box": [
+    51.2867601,
+    51.6918741,
+    -0.5103751,
+    0.3340155
+   ]
+  },
+  "place|london|big ben": {
+   "lat": 51.5007042,
+   "lon": -0.1245721,
+   "osmId": "node/1802652184",
+   "box": [
+    51.5006542,
+    51.5007542,
+    -0.1246221,
+    -0.1245221
+   ]
+  },
+  "place|london|the westminster parliament shop": null,
+  "place|london|the london eye": {
+   "lat": 51.5029722,
+   "lon": -0.1188456,
+   "osmId": "node/2456520032",
+   "box": [
+    51.5029222,
+    51.5030222,
+    -0.1188956,
+    -0.1187956
+   ]
+  },
+  "place|london|southbank centre food market": {
+   "lat": 51.5054489,
+   "lon": -0.1160819,
+   "osmId": "way/164405550",
+   "box": [
+    51.505271,
+    51.5056408,
+    -0.1163393,
+    -0.1158192
+   ]
+  },
+  "place|london|british museum": {
+   "lat": 51.5193118,
+   "lon": -0.1267051,
+   "osmId": "relation/177044",
+   "box": [
+    51.5180651,
+    51.5205596,
+    -0.1288843,
+    -0.1248691
+   ]
+  },
+  "place|london|dishoom covent garden": {
+   "lat": 51.5124271,
+   "lon": -0.126856,
+   "osmId": "way/207104925",
+   "box": [
+    51.5123188,
+    51.512589,
+    -0.1269627,
+    -0.1266798
+   ]
+  },
+  "place|london|seven dials market": {
+   "lat": 51.5141152,
+   "lon": -0.1258096,
+   "osmId": "node/7277566692",
+   "box": [
+    51.5140652,
+    51.5141652,
+    -0.1258596,
+    -0.1257596
+   ]
+  },
+  "place|london|buckingham palace": {
+   "lat": 51.5008349,
+   "lon": -0.1430045,
+   "osmId": "relation/5208404",
+   "box": [
+    51.4997246,
+    51.5019439,
+    -0.144018,
+    -0.1412988
+   ]
+  },
+  "place|london|st. james's park": {
+   "lat": 51.5031295,
+   "lon": -0.133165,
+   "osmId": "way/374960368",
+   "box": [
+    51.5005467,
+    51.5056804,
+    -0.1396951,
+    -0.1291442
+   ]
+  },
+  "place|london|fortnum & mason": {
+   "lat": 51.5081856,
+   "lon": -0.1381409,
+   "osmId": "way/211484721",
+   "box": [
+    51.5079604,
+    51.5085125,
+    -0.1385638,
+    -0.1377768
+   ]
+  },
+  "place|london|the wolseley": {
+   "lat": 51.5073927,
+   "lon": -0.1409072,
+   "osmId": "way/289859695",
+   "box": [
+    51.5072485,
+    51.5075408,
+    -0.1411377,
+    -0.1406783
+   ]
+  },
+  "place|london|tower of london": {
+   "lat": 51.508217,
+   "lon": -0.0761879,
+   "osmId": "way/370870741",
+   "box": [
+    51.5071555,
+    51.5091106,
+    -0.0780521,
+    -0.0745206
+   ]
+  },
+  "place|london|tower bridge": {
+   "lat": 51.5055158,
+   "lon": -0.0753665,
+   "osmId": "way/378541210",
+   "box": [
+    51.5041752,
+    51.5069006,
+    -0.076352,
+    -0.0743296
+   ]
+  },
+  "place|london|borough market": {
+   "lat": 51.5055815,
+   "lon": -0.0901984,
+   "osmId": "way/24282400",
+   "box": [
+    51.5049437,
+    51.506233,
+    -0.0915277,
+    -0.0890926
+   ]
+  },
+  "place|london|natural history museum": {
+   "lat": 51.4965109,
+   "lon": -0.1760019,
+   "osmId": "way/24436446",
+   "box": [
+    51.4958528,
+    51.4970577,
+    -0.178063,
+    -0.1739815
+   ]
+  },
+  "place|london|hyde park": {
+   "lat": 51.5074889,
+   "lon": -0.1622074,
+   "osmId": "way/372975520",
+   "box": [
+    51.5018452,
+    51.5129842,
+    -0.1748251,
+    -0.1512785
+   ]
+  },
+  "place|london|harrods": {
+   "lat": 51.4992104,
+   "lon": -0.1629893,
+   "osmId": "way/25739565",
+   "box": [
+    51.4985323,
+    51.4999572,
+    -0.1643011,
+    -0.1617126
+   ]
+  },
+  "place|london|honest burgers": {
+   "lat": 51.5045849,
+   "lon": -0.0910619,
+   "osmId": "way/813457447",
+   "box": [
+    51.5044988,
+    51.5046242,
+    -0.0911697,
+    -0.0909724
+   ]
+  },
+  "place|london|tate modern": {
+   "lat": 51.5074293,
+   "lon": -0.0993416,
+   "osmId": "way/24642569",
+   "box": [
+    51.5068778,
+    51.5079806,
+    -0.1006284,
+    -0.098144
+   ]
+  },
+  "place|london|dishoom shoreditch": null,
+  "place|london|the national gallery": {
+   "lat": 51.5089202,
+   "lon": -0.1274819,
+   "osmId": "node/3609864448",
+   "box": [
+    51.5088702,
+    51.5089702,
+    -0.1275319,
+    -0.1274319
+   ]
+  },
+  "place|london|covent garden": {
+   "lat": 51.5128732,
+   "lon": -0.1225639,
+   "osmId": "way/33721672",
+   "box": [
+    51.5123498,
+    51.513417,
+    -0.123618,
+    -0.1213768
+   ]
+  },
+  "place|london|sky garden": {
+   "lat": 51.51127,
+   "lon": -0.0835396,
+   "osmId": "way/201247295",
+   "box": [
+    51.510911,
+    51.5115888,
+    -0.0839907,
+    -0.0830947
+   ]
+  },
+  "place|london|padella": {
+   "lat": 51.5051341,
+   "lon": -0.0899091,
+   "osmId": "node/14181043755",
+   "box": [
+    51.5050841,
+    51.5051841,
+    -0.0899591,
+    -0.0898591
+   ]
+  },
+  "place|london|westminster abbey": {
+   "lat": 51.499399,
+   "lon": -0.127391,
+   "osmId": "way/364313092",
+   "box": [
+    51.4990755,
+    51.4997271,
+    -0.1285472,
+    -0.1262342
+   ]
+  },
+  "place|london|camden market": {
+   "lat": 51.5423781,
+   "lon": -0.1471949,
+   "osmId": "node/3608653828",
+   "box": [
+    51.5423281,
+    51.5424281,
+    -0.1472449,
+    -0.1471449
+   ]
+  },
+  "place|london|flat iron soho": {
+   "lat": 51.5121054,
+   "lon": -0.138357,
+   "osmId": "node/3058778433",
+   "box": [
+    51.5120554,
+    51.5121554,
+    -0.138407,
+    -0.138307
+   ]
+  },
+  "place|london|st. paul's cathedral": {
+   "lat": 51.5137872,
+   "lon": -0.0984506,
+   "osmId": "way/369161987",
+   "box": [
+    51.5133982,
+    51.5141715,
+    -0.0995735,
+    -0.0972996
+   ]
+  },
+  "place|london|primrose hill": {
+   "lat": 51.539048,
+   "lon": -0.1624569,
+   "osmId": "way/4082666",
+   "box": [
+    51.5364284,
+    51.541694,
+    -0.1684689,
+    -0.1548104
+   ]
+  },
+  "place|london|victoria and albert museum": {
+   "lat": 51.4968838,
+   "lon": -0.1716372,
+   "osmId": "relation/29795",
+   "box": [
+    51.4959411,
+    51.4978811,
+    -0.1737836,
+    -0.1704468
+   ]
+  },
+  "place|london|the churchill war rooms": null,
+  "place|london|somerset house": {
+   "lat": 51.5116948,
+   "lon": -0.117442,
+   "osmId": "node/662669394",
+   "box": [
+    51.5116448,
+    51.5117448,
+    -0.117492,
+    -0.117392
+   ]
+  },
+  "place|london|poppies fish & chips": null,
+  "destination|varanasi": {
+   "lat": 25.3356491,
+   "lon": 83.0076292,
+   "osmId": "node/287687798",
+   "box": [
+    25.1756491,
+    25.4956491,
+    82.8476292,
+    83.1676292
+   ]
+  },
+  "place|varanasi|dashashwamedh ghat": null,
+  "place|varanasi|kashi vishwanath temple": {
+   "lat": 25.3108219,
+   "lon": 83.0106679,
+   "osmId": "way/1231838840",
+   "box": [
+    25.3106267,
+    25.3110138,
+    83.0102954,
+    83.0110386
+   ]
+  },
+  "place|varanasi|kachori gali": null,
+  "place|varanasi|assi ghat": {
+   "lat": 25.2890417,
+   "lon": 83.0069736,
+   "osmId": "node/11690114769",
+   "box": [
+    25.2889917,
+    25.2890917,
+    83.0069236,
+    83.0070236
+   ]
+  },
+  "place|varanasi|manikarnika ghat": {
+   "lat": 25.3107682,
+   "lon": 83.014021,
+   "osmId": "node/1538127100",
+   "box": [
+    25.3107182,
+    25.3108182,
+    83.013971,
+    83.014071
+   ]
+  },
+  "place|varanasi|blue lassi": {
+   "lat": 25.3123734,
+   "lon": 83.0113542,
+   "osmId": "node/2805194167",
+   "box": [
+    25.3123234,
+    25.3124234,
+    83.0113042,
+    83.0114042
+   ]
+  },
+  "place|varanasi|sarnath museum": {
+   "lat": 25.3794827,
+   "lon": 83.0235436,
+   "osmId": "way/103178213",
+   "box": [
+    25.3791991,
+    25.3800058,
+    83.0232045,
+    83.0236363
+   ]
+  },
+  "place|varanasi|ramnagar fort": {
+   "lat": 25.2697066,
+   "lon": 83.024496,
+   "osmId": "way/27139078",
+   "box": [
+    25.2683791,
+    25.2710404,
+    83.0236916,
+    83.0254041
+   ]
+  },
+  "place|varanasi|kedar ghat": {
+   "lat": 25.2990503,
+   "lon": 83.0072819,
+   "osmId": "node/988809596",
+   "box": [
+    25.2990003,
+    25.2991003,
+    83.0072319,
+    83.0073319
+   ]
+  },
+  "place|varanasi|deena chaat bhandar": null,
+  "destination|rome": {
+   "lat": 41.8933203,
+   "lon": 12.4829321,
+   "osmId": "relation/41485",
+   "box": [
+    41.6556417,
+    42.1410285,
+    12.2344416,
+    12.8557603
+   ]
+  },
+  "place|rome|colosseum": {
+   "lat": 41.8909421,
+   "lon": 12.491903,
+   "osmId": "way/215801333",
+   "box": [
+    41.8894087,
+    41.8909705,
+    12.4910938,
+    12.4937409
+   ]
+  },
+  "place|rome|roman forum": {
+   "lat": 41.8916414,
+   "lon": 12.4867296,
+   "osmId": "relation/1841080",
+   "box": [
+    41.8902165,
+    41.8931509,
+    12.4832952,
+    12.4908629
+   ]
+  },
+  "place|rome|trattoria luzzi": {
+   "lat": 41.8892927,
+   "lon": 12.4966238,
+   "osmId": "node/7082306423",
+   "box": [
+    41.8892427,
+    41.8893427,
+    12.4965738,
+    12.4966738
+   ]
+  },
+  "place|rome|palatine hill": {
+   "lat": 41.8893064,
+   "lon": 12.4871093,
+   "osmId": "node/365475871",
+   "box": [
+    41.8892564,
+    41.8893564,
+    12.4870593,
+    12.4871593
+   ]
+  },
+  "place|rome|vatican museums": {
+   "lat": 41.904961,
+   "lon": 12.4546617,
+   "osmId": "way/255959482",
+   "box": [
+    41.9031523,
+    41.9067027,
+    12.4538947,
+    12.4553487
+   ]
+  },
+  "place|rome|st. peter's basilica": {
+   "lat": 41.9021569,
+   "lon": 12.4537105,
+   "osmId": "way/244159210",
+   "box": [
+    41.9014559,
+    41.9028673,
+    12.452402,
+    12.4550245
+   ]
+  },
+  "place|rome|pizzeria da baffetto": {
+   "lat": 41.8983047,
+   "lon": 12.4703507,
+   "osmId": "node/550325597",
+   "box": [
+    41.8982547,
+    41.8983547,
+    12.4703007,
+    12.4704007
+   ]
+  },
+  "place|rome|castel sant'angelo": {
+   "lat": 41.9031178,
+   "lon": 12.4663427,
+   "osmId": "way/8035487",
+   "box": [
+    41.9025085,
+    41.9036438,
+    12.4655726,
+    12.4670898
+   ]
+  },
+  "place|rome|pantheon": {
+   "lat": 41.898616,
+   "lon": 12.4768334,
+   "osmId": "relation/3374342",
+   "box": [
+    41.8982422,
+    41.8990099,
+    12.4764822,
+    12.4771849
+   ]
+  },
+  "place|rome|trevi fountain": {
+   "lat": 41.9009778,
+   "lon": 12.4832848,
+   "osmId": "relation/13448560",
+   "box": [
+    41.9007919,
+    41.9011377,
+    12.4829971,
+    12.4835664
+   ]
+  },
+  "place|rome|spanish steps": {
+   "lat": 41.9060734,
+   "lon": 12.4829773,
+   "osmId": "way/190296539",
+   "box": [
+    41.9060495,
+    41.9060973,
+    12.4829086,
+    12.4830461
+   ]
+  },
+  "place|rome|armando al pantheon": {
+   "lat": 41.8990605,
+   "lon": 12.476199,
+   "osmId": "node/2276143197",
+   "box": [
+    41.8990105,
+    41.8991105,
+    12.476149,
+    12.476249
+   ]
+  },
+  "place|rome|borghese gallery": {
+   "lat": 41.9142493,
+   "lon": 12.4921863,
+   "osmId": "way/50842218",
+   "box": [
+    41.9139497,
+    41.9144876,
+    12.4918576,
+    12.4926048
+   ]
+  },
+  "place|rome|trastevere": {
+   "lat": 41.8911586,
+   "lon": 12.4668459,
+   "osmId": "relation/2529081",
+   "box": [
+    41.8823715,
+    41.9000324,
+    12.45784,
+    12.4796326
+   ]
+  },
+  "place|rome|villa farnesina": {
+   "lat": 41.8936284,
+   "lon": 12.4673333,
+   "osmId": "way/86249135",
+   "box": [
+    41.8934652,
+    41.8938115,
+    12.467057,
+    12.4675982
+   ]
+  },
+  "place|rome|roscioli salumeria con cucina": {
+   "lat": 41.89422,
+   "lon": 12.4742602,
+   "osmId": "node/2267121923",
+   "box": [
+    41.89417,
+    41.89427,
+    12.4742102,
+    12.4743102
+   ]
+  },
+  "place|rome|da enzo al 29": {
+   "lat": 41.8880864,
+   "lon": 12.477807,
+   "osmId": "node/1833917665",
+   "box": [
+    41.8880364,
+    41.8881364,
+    12.477757,
+    12.477857
+   ]
+  },
+  "place|rome|bonci pizzarium": {
+   "lat": 41.9066975,
+   "lon": 12.4466606,
+   "osmId": "node/761341454",
+   "box": [
+    41.9066475,
+    41.9067475,
+    12.4466106,
+    12.4467106
+   ]
+  },
+  "destination|munnar": {
+   "lat": 10.0869959,
+   "lon": 77.0600915,
+   "osmId": "node/3870703092",
+   "box": [
+    10.0469959,
+    10.1269959,
+    77.0200915,
+    77.1000915
+   ]
+  },
+  "place|munnar|tea museum": {
+   "lat": 10.054277,
+   "lon": 77.1090699,
+   "osmId": "node/14518260901",
+   "box": [
+    10.054227,
+    10.054327,
+    77.1090199,
+    77.1091199
+   ]
+  },
+  "place|munnar|saravana bhavan": {
+   "lat": 10.0875432,
+   "lon": 77.0658999,
+   "osmId": "node/11787058884",
+   "box": [
+    10.0874932,
+    10.0875932,
+    77.0658499,
+    77.0659499
+   ]
+  },
+  "place|munnar|mattupetty dam": {
+   "lat": 10.1063025,
+   "lon": 77.1239054,
+   "osmId": "way/44141031",
+   "box": [
+    10.1057192,
+    10.1067977,
+    77.1232149,
+    77.1246661
+   ]
+  },
+  "place|munnar|attukad waterfalls": {
+   "lat": 10.0535036,
+   "lon": 77.0586226,
+   "osmId": "node/5463574823",
+   "box": [
+    10.0534536,
+    10.0535536,
+    77.0585726,
+    77.0586726
+   ]
+  },
+  "place|munnar|pothamedu view point": {
+   "lat": 10.0614666,
+   "lon": 77.0647522,
+   "osmId": "way/798373949",
+   "box": [
+    10.0598977,
+    10.0635182,
+    77.063377,
+    77.0661288
+   ]
+  },
+  "place|munnar|rapsy restaurant": {
+   "lat": 10.0880375,
+   "lon": 77.0603339,
+   "osmId": "node/1172852406",
+   "box": [
+    10.0879875,
+    10.0880875,
+    77.0602839,
+    77.0603839
+   ]
+  },
+  "place|munnar|eravikulam national park": {
+   "lat": 10.2275083,
+   "lon": 77.0743183,
+   "osmId": "relation/4148317",
+   "box": [
+    10.1431991,
+    10.3142566,
+    76.9999122,
+    77.1317052
+   ]
+  },
+  "place|munnar|sn restaurant": {
+   "lat": 10.07461,
+   "lon": 77.06319,
+   "osmId": "node/1668734377",
+   "box": [
+    10.07456,
+    10.07466,
+    77.06314,
+    77.06324
+   ]
+  },
+  "place|munnar|kannan devan hill plantations": null,
+  "place|munnar|anamudi peak": {
+   "lat": 10.1667,
+   "lon": 77.0667,
+   "osmId": "node/13591855101",
+   "box": [
+    10.16665,
+    10.16675,
+    77.06665,
+    77.06675
+   ]
+  },
+  "place|munnar|tata tea museum": {
+   "lat": 10.0882921,
+   "lon": 77.0561072,
+   "osmId": "node/2635014311",
+   "box": [
+    10.0882421,
+    10.0883421,
+    77.0560572,
+    77.0561572
+   ]
+  },
+  "place|munnar|top station": {
+   "lat": 10.123627,
+   "lon": 77.2458297,
+   "osmId": "node/4897636842",
+   "box": [
+    10.103627,
+    10.143627,
+    77.2258297,
+    77.2658297
+   ]
+  },
+  "place|munnar|chinnar wildlife sanctuary": {
+   "lat": 10.3051215,
+   "lon": 77.1996753,
+   "osmId": "relation/11279547",
+   "box": [
+    10.2520871,
+    10.3583245,
+    77.0955695,
+    77.2631376
+   ]
+  },
+  "place|munnar|silver cascade falls": null,
+  "place|munnar|hotel sri nivas": null,
+  "place|munnar|kolukkumalai tea estate": {
+   "lat": 10.0788131,
+   "lon": 77.0592211,
+   "osmId": "way/891591055",
+   "box": [
+    10.0778531,
+    10.0797051,
+    77.0572006,
+    77.0602497
+   ]
+  },
+  "destination|mumbai": {
+   "lat": 19.054999,
+   "lon": 72.8692035,
+   "osmId": "relation/7888990",
+   "box": [
+    18.8921596,
+    19.2694771,
+    72.7760124,
+    72.9817485
+   ]
+  },
+  "place|mumbai|gateway of india": {
+   "lat": 18.9219661,
+   "lon": 72.8345657,
+   "osmId": "way/28845634",
+   "box": [
+    18.9217929,
+    18.9221323,
+    72.8343573,
+    72.8347646
+   ]
+  },
+  "place|mumbai|leopold cafe": {
+   "lat": 18.9227115,
+   "lon": 72.831763,
+   "osmId": "way/40387597",
+   "box": [
+    18.9225992,
+    18.9228275,
+    72.8316176,
+    72.8319106
+   ]
+  },
+  "place|mumbai|chhatrapati shivaji maharaj vastu sangrahalaya": {
+   "lat": 18.9269268,
+   "lon": 72.8326498,
+   "osmId": "way/206808196",
+   "box": [
+    18.9265951,
+    18.9271702,
+    72.8323161,
+    72.8330018
+   ]
+  },
+  "place|mumbai|marine drive": {
+   "lat": 18.9304214,
+   "lon": 72.822244,
+   "osmId": "way/22846055",
+   "box": [
+    18.9296497,
+    18.9312171,
+    72.8217873,
+    72.8226569
+   ]
+  },
+  "place|mumbai|siddhivinayak temple": {
+   "lat": 19.0169609,
+   "lon": 72.8302949,
+   "osmId": "way/236614961",
+   "box": [
+    19.0165709,
+    19.0175282,
+    72.8300005,
+    72.8309914
+   ]
+  },
+  "place|mumbai|shiv sagar": {
+   "lat": 19.0695202,
+   "lon": 72.8284536,
+   "osmId": "way/290112457",
+   "box": [
+    19.0693734,
+    19.0695911,
+    72.8283786,
+    72.8285022
+   ]
+  },
+  "place|mumbai|bandra-worli sea link": {
+   "lat": 19.0411894,
+   "lon": 72.8197149,
+   "osmId": "way/1595929294",
+   "box": [
+    19.0379673,
+    19.0428927,
+    72.8175155,
+    72.8233131
+   ]
+  },
+  "place|mumbai|linking road": {
+   "lat": 19.0897542,
+   "lon": 72.8375531,
+   "osmId": "way/1534876866",
+   "box": [
+    19.0897215,
+    19.0897745,
+    72.8368704,
+    72.8382367
+   ]
+  },
+  "place|mumbai|chhatrapati shivaji maharaj terminus": {
+   "lat": 18.939856,
+   "lon": 72.8355191,
+   "osmId": "way/107441516",
+   "box": [
+    18.9393643,
+    18.940362,
+    72.8350055,
+    72.8358
+   ]
+  },
+  "place|mumbai|elephanta caves": {
+   "lat": 18.963524,
+   "lon": 72.9313163,
+   "osmId": "node/6292979383",
+   "box": [
+    18.963474,
+    18.963574,
+    72.9312663,
+    72.9313663
+   ]
+  },
+  "place|mumbai|britannia & co. restaurant": {
+   "lat": 18.9344727,
+   "lon": 72.8403579,
+   "osmId": "node/4294810192",
+   "box": [
+    18.9344227,
+    18.9345227,
+    72.8403079,
+    72.8404079
+   ]
+  },
+  "place|mumbai|crawford market": {
+   "lat": 18.9473499,
+   "lon": 72.8345108,
+   "osmId": "way/49001325",
+   "box": [
+    18.9463876,
+    18.9482698,
+    72.8338323,
+    72.8352681
+   ]
+  },
+  "place|mumbai|haji ali dargah": {
+   "lat": 18.9828229,
+   "lon": 72.8089926,
+   "osmId": "node/674769829",
+   "box": [
+    18.9827729,
+    18.9828729,
+    72.8089426,
+    72.8090426
+   ]
+  },
+  "destination|dubai": {
+   "lat": 25.0742823,
+   "lon": 55.1885624,
+   "osmId": "relation/4479752",
+   "box": [
+    24.6230801,
+    25.5250676,
+    54.7153981,
+    56.205298
+   ]
+  },
+  "place|dubai|dubai creek": {
+   "lat": 25.2514182,
+   "lon": 55.3215632,
+   "osmId": "way/363232634",
+   "box": [
+    25.2045511,
+    25.2886484,
+    55.2882829,
+    55.347341
+   ]
+  },
+  "place|dubai|dubai spice souk": {
+   "lat": 25.2674934,
+   "lon": 55.2970762,
+   "osmId": "way/542042596",
+   "box": [
+    25.2670346,
+    25.2680934,
+    55.2962248,
+    55.2982691
+   ]
+  },
+  "place|dubai|arabian tea house restaurant & cafe": null,
+  "place|dubai|dubai museum": {
+   "lat": 25.2635211,
+   "lon": 55.2971826,
+   "osmId": "node/3717446089",
+   "box": [
+    25.2634711,
+    25.2635711,
+    55.2971326,
+    55.2972326
+   ]
+  },
+  "place|dubai|the dubai mall": {
+   "lat": 25.197044,
+   "lon": 55.2789516,
+   "osmId": "relation/18195959",
+   "box": [
+    25.1942815,
+    25.1997331,
+    55.2745845,
+    55.2825636
+   ]
+  },
+  "place|dubai|dubai aquarium & underwater zoo": {
+   "lat": 25.1977146,
+   "lon": 55.2788456,
+   "osmId": "node/2246355036",
+   "box": [
+    25.1976646,
+    25.1977646,
+    55.2787956,
+    55.2788956
+   ]
+  },
+  "place|dubai|at the top burj khalifa": null,
+  "place|dubai|time out market dubai": {
+   "lat": 25.1943988,
+   "lon": 55.2764157,
+   "osmId": "node/14050346865",
+   "box": [
+    25.1943488,
+    25.1944488,
+    55.2763657,
+    55.2764657
+   ]
+  },
+  "place|dubai|jumeirah mosque": {
+   "lat": 25.2340631,
+   "lon": 55.2654821,
+   "osmId": "way/217936544",
+   "box": [
+    25.2334114,
+    25.2346961,
+    55.2650026,
+    55.2660688
+   ]
+  },
+  "place|dubai|la mer": {
+   "lat": 25.2270926,
+   "lon": 55.256325,
+   "osmId": "way/509577656",
+   "box": [
+    25.2255905,
+    25.2286951,
+    55.2542937,
+    55.2572055
+   ]
+  },
+  "destination|hampi": {
+   "lat": 15.3358,
+   "lon": 76.4610201,
+   "osmId": "node/345110048",
+   "box": [
+    15.3158,
+    15.3558,
+    76.4410201,
+    76.4810201
+   ]
+  },
+  "place|hampi|virupaksha temple": {
+   "lat": 15.3351651,
+   "lon": 76.4586825,
+   "osmId": "way/450194541",
+   "box": [
+    15.3350939,
+    15.3352485,
+    76.4585472,
+    76.4588172
+   ]
+  },
+  "place|hampi|lotus mahal": {
+   "lat": 15.3202822,
+   "lon": 76.4713947,
+   "osmId": "way/931092275",
+   "box": [
+    15.3202007,
+    15.3203676,
+    76.4713082,
+    76.4714812
+   ]
+  },
+  "place|hampi|elephant stables": {
+   "lat": 15.3211086,
+   "lon": 76.4727815,
+   "osmId": "way/129323695",
+   "box": [
+    15.3207358,
+    15.3214814,
+    76.4727342,
+    76.4728287
+   ]
+  },
+  "place|hampi|mango tree restaurant": {
+   "lat": 15.3021809,
+   "lon": 76.4724178,
+   "osmId": "node/14112464646",
+   "box": [
+    15.3021309,
+    15.3022309,
+    76.4723678,
+    76.4724678
+   ]
+  },
+  "place|hampi|hampi coracle ride": null,
+  "place|hampi|vittala temple": {
+   "lat": 15.3422907,
+   "lon": 76.4754669,
+   "osmId": "way/140192978",
+   "box": [
+    15.3418318,
+    15.3427012,
+    76.4747229,
+    76.4762153
+   ]
+  },
+  "place|hampi|laughing buddha cafe": null,
+  "place|hampi|matanga hill": {
+   "lat": 15.3315694,
+   "lon": 76.4683843,
+   "osmId": "node/340354760",
+   "box": [
+    15.3315194,
+    15.3316194,
+    76.4683343,
+    76.4684343
+   ]
+  },
+  "place|hampi|ganga cafe": null,
+  "place|hampi|achyutaraya temple": {
+   "lat": 15.3319603,
+   "lon": 76.4700879,
+   "osmId": "way/258248654",
+   "box": [
+    15.3317672,
+    15.3321534,
+    76.4700082,
+    76.4701677
+   ]
+  },
+  "place|hampi|anjanadri hill": null,
+  "destination|darjeeling": {
+   "lat": 27.0377554,
+   "lon": 88.263176,
+   "osmId": "node/3411073296",
+   "box": [
+    26.8777554,
+    27.1977554,
+    88.103176,
+    88.423176
+   ]
+  },
+  "place|darjeeling|tiger hill darjeeling": {
+   "lat": 26.9949014,
+   "lon": 88.2853306,
+   "osmId": "way/350317405",
+   "box": [
+    26.9948517,
+    26.9949414,
+    88.2852802,
+    88.2853805
+   ]
+  },
+  "place|darjeeling|ghoom monastery": {
+   "lat": 27.0117768,
+   "lon": 88.2503428,
+   "osmId": "node/4157227123",
+   "box": [
+    27.0117268,
+    27.0118268,
+    88.2502928,
+    88.2503928
+   ]
+  },
+  "place|darjeeling|batasia loop": {
+   "lat": 27.0166796,
+   "lon": 88.2470971,
+   "osmId": "node/343394666",
+   "box": [
+    27.0166296,
+    27.0167296,
+    88.2470471,
+    88.2471471
+   ]
+  },
+  "place|darjeeling|happy valley tea estate": {
+   "lat": 27.0511046,
+   "lon": 88.2585333,
+   "osmId": "node/2084522604",
+   "box": [
+    27.0510546,
+    27.0511546,
+    88.2584833,
+    88.2585833
+   ]
+  },
+  "place|darjeeling|himalayan mountaineering institute": {
+   "lat": 27.0587729,
+   "lon": 88.2533148,
+   "osmId": "way/451951469",
+   "box": [
+    27.0581686,
+    27.059296,
+    88.2522564,
+    88.2542627
+   ]
+  },
+  "place|darjeeling|padmaja naidu himalayan zoological park": {
+   "lat": 27.0569265,
+   "lon": 88.2547005,
+   "osmId": "way/451951473",
+   "box": [
+    27.0559425,
+    27.0579595,
+    88.2540755,
+    88.2570929
+   ]
+  },
+  "place|darjeeling|tibetan refugee self help centre": null,
+  "place|darjeeling|keventers": {
+   "lat": 27.0421868,
+   "lon": 88.2666364,
+   "osmId": "node/5982369515",
+   "box": [
+    27.0421368,
+    27.0422368,
+    88.2665864,
+    88.2666864
+   ]
+  },
+  "place|darjeeling|japanese peace pagoda darjeeling": null,
+  "place|darjeeling|mahakal temple": null,
+  "place|darjeeling|chowrasta": {
+   "lat": 27.0446884,
+   "lon": 88.267737,
+   "osmId": "node/4865096621",
+   "box": [
+    27.0446384,
+    27.0447384,
+    88.267687,
+    88.267787
+   ]
+  },
+  "place|darjeeling|glenary's": {
+   "lat": 27.0430088,
+   "lon": 88.2669313,
+   "osmId": "node/2084522610",
+   "box": [
+    27.0429588,
+    27.0430588,
+    88.2668813,
+    88.2669813
+   ]
+  },
+  "place|darjeeling|tiger hill": {
+   "lat": 26.9949014,
+   "lon": 88.2853306,
+   "osmId": "way/350317405",
+   "box": [
+    26.9948517,
+    26.9949414,
+    88.2852802,
+    88.2853805
+   ]
+  },
+  "place|darjeeling|japanese peace pagoda": null,
+  "place|darjeeling|darjeeling himalayan railway": {
+   "lat": 26.913654,
+   "lon": 88.2882763,
+   "osmId": "way/315337650",
+   "box": [
+    26.8662979,
+    27.0013567,
+    88.2583152,
+    88.3214199
+   ]
+  },
+  "place|darjeeling|himalayan java coffee": {
+   "lat": 27.042457,
+   "lon": 88.2668781,
+   "osmId": "node/7059022386",
+   "box": [
+    27.042407,
+    27.042507,
+    88.2668281,
+    88.2669281
+   ]
+  }
+ }
+}

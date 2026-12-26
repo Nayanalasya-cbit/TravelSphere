@@ -1,0 +1,108 @@
+.itinerary-editor {
+  margin: 20px 0;
+}
+
+.itinerary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.itinerary-total {
+  font-weight: bold;
+}
+
+.itinerary-day {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.itinerary-day legend {
+  padding: 0 8px;
+  font-weight: bold;
+}
+
+.itinerary-stop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.itinerary-stop label {
+  font-size: 13px;
+  color: #475569;
+}
+
+.itinerary-stop .stop-name,
+.itinerary-stop .stop-notes,
+.itinerary-stop .stop-actions {
+  grid-column: 1 / -1;
+}
+
+.trip-form select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 5px;
+  margin-bottom: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.trip-form .itinerary-remove {
+  background: #dc2626;
+}
+
+.travel-leg {
+  display: block;
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  color: #475569;
+}
+
+.itinerary-map {
+  height: 320px;
+  margin: 14px 0 4px;
+  border-radius: 12px;
+  z-index: 0; /* keeps Leaflet's controls below the rest of the page */
+}
+
+.map-stop span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.itinerary-view {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.itinerary-view summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.itinerary-view li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+  .itinerary-stop {
+    grid-template-columns: 1fr;
+  }
+}
