@@ -9,10 +9,12 @@ import {
   formatTime,
   travelMinutes,
 } from "../utils/itinerary";
+import MapLink from "./MapLink";
+import { buildGoogleMapsUrl, buildRouteParts } from "../utils/maps";
 import "./Itinerary.css";
 
 // Read-only plan: every day is a route line with its stops.
-function ItineraryView({ itinerary, currency }) {
+function ItineraryView({ itinerary, currency, destination }) {
   const schedules = itinerary.days.map(daySchedule);
 
   return (
@@ -22,6 +24,14 @@ function ItineraryView({ itinerary, currency }) {
           <header className="day-header">
             <span className="day-badge">Day {dayIndex + 1}</span>
             <h3>{day.title}</h3>
+            {day.stops.length > 0 &&
+              buildRouteParts(day.stops, destination).map(({ url }, part, parts) => (
+                <MapLink
+                  key={url}
+                  href={url}
+                  label={`Day ${dayIndex + 1} in Google Maps${parts.length > 1 ? `, part ${part + 1}` : ""}`}
+                />
+              ))}
           </header>
 
           {day.stops.length === 0 ? (
@@ -45,7 +55,14 @@ function ItineraryView({ itinerary, currency }) {
                         {travelMinutes(day.stops[stopIndex - 1].location, stop.location)} min travel
                       </span>
                     )}
-                    <strong>{stop.name}</strong>
+                    <strong>
+                      {stop.name}
+                      {stop.visited && <span className="visited-mark"> Visited</span>}
+                      <MapLink
+                        href={buildGoogleMapsUrl([stop], destination)}
+                        label={`${stop.name} in Google Maps`}
+                      />
+                    </strong>
                     <span className="stop-facts">
                       {formatTime(schedules[dayIndex].stops[stopIndex].start)},{" "}
                       {formatDuration(stop.durationMinutes)},{" "}

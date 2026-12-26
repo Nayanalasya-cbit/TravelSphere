@@ -92,6 +92,21 @@ const updateTrip = async (req, res) => {
   res.status(200).json({ message: "Trip updated successfully", trip });
 };
 
+const setVisited = async (req, res) => {
+  const { dayIndex, stopIndex, name, visited } = req.body;
+  const trip = await findOwnedTrip(req.params.id, req.user.id);
+
+  const stop = trip.itinerary?.days[dayIndex]?.stops[stopIndex];
+  if (stop?.name !== name) {
+    throw new ApiError(409, "This plan has changed. Reload the page and try again.");
+  }
+
+  stop.visited = visited;
+  await trip.save();
+
+  res.status(200).json({ visited });
+};
+
 const deleteTrip = async (req, res) => {
   const trip = await findOwnedTrip(req.params.id, req.user.id);
   await trip.deleteOne();
@@ -106,6 +121,7 @@ module.exports = {
   getMyTrips,
   getTrip,
   updateTrip,
+  setVisited,
   deleteTrip,
   findOwnedTrip,
 };

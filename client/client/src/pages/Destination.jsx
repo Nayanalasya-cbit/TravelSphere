@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import BudgetTrim from "../components/BudgetTrim";
+import DestinationLoading from "../components/DestinationLoading";
 import Navbar from "../components/Navbar";
 import PopularPlaces from "../components/PopularPlaces";
 import SubPlaceCard from "../components/SubPlaceCard";
@@ -30,6 +32,10 @@ const loadPlan = (slug) => {
     return NEW_PLAN;
   }
 };
+
+// "himachal-pradesh" -> "Himachal Pradesh", until the server sends the real name.
+const nameFromSlug = (slug) =>
+  slug.replace(/-+/g, " ").replace(/(^|\s)\p{L}/gu, (letter) => letter.toUpperCase());
 
 const toNumber = (text) => (Number(text) > 0 ? Number(text) : null);
 
@@ -181,6 +187,22 @@ function DestinationExplorer({ destination }) {
         </div>
       </div>
 
+      {isOverBudget && (
+        <BudgetTrim
+          summary={summary}
+          budget={limits.budget}
+          travellers={limits.travellers}
+          onRemove={(ids) =>
+            updatePlan({
+              selected: Object.fromEntries(
+                Object.entries(selected).filter(([id]) => !ids.includes(id))
+              ),
+            })
+          }
+          onChangeStay={(days) => updatePlan({ selected: days })}
+        />
+      )}
+
       {shown.length === 0 && (
         <div className="no-matches">
           <p>No places match these filters.</p>
@@ -234,7 +256,8 @@ function DestinationExplorer({ destination }) {
             </p>
             {isOverBudget && (
               <p className="over">
-                {money(-summary.budgetLeft)} over your budget. Remove a place or stay fewer days.
+                {money(-summary.budgetLeft)} over your budget.{" "}
+                <a href="#budget-trim">See how to fit it</a>
               </p>
             )}
             {isOverDays && (
@@ -261,46 +284,50 @@ function DestinationExplorer({ destination }) {
 
 function Destination() {
   const { slug } = useParams();
-  const [result, setResult] = useState({}); // { slug, destination } or { slug, error }
+  const [attempt, setAttempt] = useState(0);
+  const key = `${slug} ${attempt}`;
+  const [result, setResult] = useState({}); // { key, destination } or { key, error }
 
   useEffect(() => {
-    let ignore = false;
+    const controller = new AbortController();
 
+    // Retrying is cheap: the server joins a search that is still running.
     api
-      .get(`/api/destinations/${encodeURIComponent(slug)}`)
-      .then((res) => {
-        if (!ignore) setResult({ slug, destination: res.data });
-      })
+      .get(`/api/destinations/${encodeURIComponent(slug)}`, { signal: controller.signal })
+      .then((res) => setResult({ key, destination: res.data }))
       .catch((err) => {
-        if (!ignore) {
-          setResult({ slug, error: getErrorMessage(err, "Could not load this destination.") });
-        }
+        if (controller.signal.aborted) return;
+        setResult({ key, error: getErrorMessage(err, "Could not load this destination.") });
       });
 
-    return () => {
-      ignore = true;
-    };
-  }, [slug]);
+    return () => controller.abort();
+  }, [key, slug]);
 
-  const { destination, error } = result.slug === slug ? result : {};
+  const { destination, error } = result.key === key ? result : {};
+  const name = destination?.name ?? nameFromSlug(slug);
+  const retry = () => setAttempt((count) => count + 1);
 
   return (
     <>
-      <title>{`${destination?.name ?? "Destination"} | TravelSphere`}</title>
+      <title>{`${name} | TravelSphere`}</title>
       <Navbar />
 
       <main className="page">
         <Link to="/dashboard" className="back-link">Home</Link>
 
         {!destination && !error && (
-          <p role="status">Finding places. A new destination can take up to half a minute.</p>
+          <>
+            <h1 className="page-message">Exploring {name}...</h1>
+            <DestinationLoading key={key} onRetry={retry} />
+          </>
         )}
 
         {error && (
           <>
+            <h1 className="page-message">{name}</h1>
             <div className="message error page-message" role="alert">
               <p>{error}</p>
-              <button className="button" onClick={() => window.location.reload()}>Try again</button>
+              <button className="button" onClick={retry}>Try again</button>
             </div>
             <h2 className="page-message">These always work</h2>
             <PopularPlaces />

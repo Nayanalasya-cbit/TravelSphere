@@ -44,9 +44,12 @@ invented: OpenStreetMap also misses some real places.
 - Local guide: what to pack, dishes by diet, useful phrases, customs and transport
 - Spending log per trip, compared with the budget, and split between friends with the
   fewest possible payments
+- Over budget? The explorer suggests which places to drop, or how many days to cut
+- Every stop of a trip: visited or not, its own photos, notes, cost and map link
+- The whole route in Google Maps, in visiting order, split when Google's limit is reached
 - Scrapbook: drag and drop many photos at once, with progress, retry and captions
 - Place suggestions while typing, from a list in the browser
-- Free photos of the destination from Wikimedia Commons, with credit
+- Free photos of the destination and of each stop from Wikimedia Commons, with credit
 - Editor to rename, reorder, add or remove stops, plus one-click route optimization
 - Trips with photos, budget and currency, saved per user
 - Accounts with JWT login, password reset by email, rate limits and strict input validation

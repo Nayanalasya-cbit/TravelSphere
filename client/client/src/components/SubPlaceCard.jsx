@@ -7,7 +7,7 @@ import { plural } from "../utils/planner";
 function SubPlaceCard({ place, days, onToggle, onChangeDays }) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const isAdded = days !== undefined;
-    const tags = PLACE_TAGS.filter(({ key }) => place.tags.includes(key)).map(({ label }) => label);
+  const tags = PLACE_TAGS.filter(({ key }) => place.tags.includes(key)).map(({ label }) => label);
 
   return (
     <li className={isAdded ? "place-card added" : "place-card"}>

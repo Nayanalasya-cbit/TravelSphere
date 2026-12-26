@@ -43,7 +43,7 @@ function TripForm({ trip, start }) {
     days: trip?.days ?? start?.days ?? "",
   });
   const [photos, setPhotos] = useState(NO_PHOTOS);
-  const [photoPlace, setPhotoPlace] = useState(""); // what the photo finder shows
+  const [photoSearch, setPhotoSearch] = useState(null); // see PhotoChooser
   const [itinerary, setItinerary] = useState(trip?.itinerary ?? start?.itinerary ?? null);
   // Only for the budget check. Who shares the costs is set on the trip page.
   const [travellers, setTravellers] = useState(
@@ -72,13 +72,18 @@ function TripForm({ trip, start }) {
     setField(e.target.name, e.target.value);
   };
 
+  // A new trip shows photos right away. An existing one waits until a place is chosen.
+  const searchPhotosOf = (place) => {
+    if (!trip) setPhotoSearch({ query: place, place: "", isWholeTrip: true });
+  };
+
   const pickDestination = (place) => {
     setForm((current) => ({
       ...current,
       destination: place,
       title: current.title || `Trip to ${cityOf(place)}`,
     }));
-    if (!trip) setPhotoPlace(place);
+    searchPhotosOf(place);
   };
 
   const pickInTitle = (place, start) => {
@@ -87,7 +92,7 @@ function TripForm({ trip, start }) {
 
     if (!form.destination.trim()) {
       setField("destination", place);
-      if (!trip) setPhotoPlace(place);
+      searchPhotosOf(place);
     }
   };
 
@@ -207,6 +212,10 @@ function TripForm({ trip, start }) {
   const isOverBudget = Number(form.budget) > 0 && cost > Number(form.budget);
   const city = cityOf(form.destination).trim();
 
+  const stopNames = [
+    ...new Set((itinerary?.days ?? []).flatMap((day) => day.stops.map((stop) => stop.name.trim()))),
+  ].filter(Boolean);
+
   const summary = [
     form.title.trim() || (city ? `Trip to ${city}` : "New trip"),
     Number(form.days) > 0 && plural(Number(form.days), "day"),
@@ -316,9 +325,10 @@ function TripForm({ trip, start }) {
           photos={photos}
           onChange={setPhotos}
           currentImage={trip?.image}
-          searchPlace={photoPlace}
+          search={photoSearch}
+          onSearch={setPhotoSearch}
           city={city}
-          onSearch={() => setPhotoPlace(form.destination.trim())}
+          stopNames={stopNames}
         />
       </section>
 

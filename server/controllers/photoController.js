@@ -26,17 +26,21 @@ const searchPhotos = async (req, res) => {
   }
 };
 
-// Copies the chosen photo to our own storage. Called when the trip is saved.
-const importPhoto = async (req, res) => {
+// Copies a photo from Commons to our own storage. -> { imageUrl, publicId, credit }
+const copyPhoto = async (title) => {
   let photo;
   try {
-    photo = await downloadPhoto(req.body.title);
+    photo = await downloadPhoto(title);
   } catch (error) {
     throw asUnavailable(error);
   }
-
-  const { imageUrl } = await storeImage(photo.buffer);
-  res.status(200).json({ imageUrl, credit: photo.credit });
+  return { ...(await storeImage(photo.buffer)), credit: photo.credit };
 };
 
-module.exports = { searchPhotos, importPhoto };
+// The cover. Called when the trip is saved.
+const importPhoto = async (req, res) => {
+  const { imageUrl, credit } = await copyPhoto(req.body.title);
+  res.status(200).json({ imageUrl, credit });
+};
+
+module.exports = { searchPhotos, importPhoto, copyPhoto };

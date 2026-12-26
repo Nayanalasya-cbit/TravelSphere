@@ -4,6 +4,7 @@ const {
   getMyTrips,
   getTrip,
   updateTrip,
+  setVisited,
   deleteTrip
 } = require("../controllers/tripController");
 
@@ -11,6 +12,7 @@ const {
   loadTrip,
   requireSpace,
   addPhoto,
+  importTripPhoto,
   updateCaption,
   deletePhoto
 } = require("../controllers/tripPhotoController");
@@ -29,13 +31,16 @@ const {
 
 const protect = require("../middleware/authMiddleware");
 const validate = require("../middleware/validate");
-const { uploadLimiter } = require("../middleware/rateLimiters");
+const { photoLimiter, uploadLimiter } = require("../middleware/rateLimiters");
 const { upload, requireImage } = require("../middleware/uploadMiddleware");
 const {
   createTripSchema,
   updateTripSchema,
   idParamSchema,
+  visitedSchema,
   photoParamsSchema,
+  photoFieldsSchema,
+  importTripPhotoSchema,
   captionSchema,
   expenseSchema,
   expenseParamsSchema,
@@ -56,6 +61,13 @@ router.put(
 );
 router.delete("/:id", protect, validate({ params: idParamSchema }), deleteTrip);
 
+router.patch(
+  "/:id/visited",
+  protect,
+  validate({ params: idParamSchema, body: visitedSchema }),
+  setVisited
+);
+
 router.post(
   "/:id/photos",
   protect,
@@ -65,7 +77,17 @@ router.post(
   requireSpace,
   upload.single("image"),
   requireImage,
+  validate({ body: photoFieldsSchema }),
   addPhoto
+);
+router.post(
+  "/:id/photos/import",
+  protect,
+  validate({ params: idParamSchema, body: importTripPhotoSchema }),
+  photoLimiter,
+  loadTrip,
+  requireSpace,
+  importTripPhoto
 );
 router.patch(
   "/:id/photos/:photoId",

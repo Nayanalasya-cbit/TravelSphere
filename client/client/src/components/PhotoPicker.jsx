@@ -1,32 +1,16 @@
-import { useEffect, useState } from "react";
-import api, { getErrorMessage } from "../api/client";
+import { useState } from "react";
+import LoadState from "./LoadState";
+import { useSharedData } from "../hooks/useSharedData";
 
-// Shows free photos of a place. Nothing is copied until the trip is saved.
-function PhotoPicker({ place, selectedTitle, onSelect }) {
-  const [search, setSearch] = useState(place);
-  const [query, setQuery] = useState(place);
-  const [result, setResult] = useState({}); // { query, photos } or { query, error }
+// Shows free photos of a place, to choose several from. Nothing is copied until the trip
+// is saved. Give it a key per query, so the search box starts fresh.
+function PhotoPicker({ query, selectedTitles, onSearch, onToggle }) {
+  const [text, setText] = useState(query);
+  const state = useSharedData(query && "/api/photos/search", { destination: query });
+  const photos = state.data?.photos;
 
-  useEffect(() => {
-    let ignore = false;
-
-    api
-      .post("/api/photos/search", { destination: query })
-      .then((res) => {
-        if (!ignore) setResult({ query, photos: res.data.photos });
-      })
-      .catch((err) => {
-        if (!ignore) setResult({ query, error: getErrorMessage(err, "Could not load photos.") });
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [query]);
-
-  const { photos, error } = result.query === query ? result : {};
-  const submitSearch = () => {
-    if (search.trim()) setQuery(search.trim());
+  const submit = () => {
+    if (text.trim()) onSearch(text.trim());
   };
 
   return (
@@ -36,21 +20,20 @@ function PhotoPicker({ place, selectedTitle, onSelect }) {
           Search free photos
           <input
             type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key !== "Enter") return;
               e.preventDefault(); // Enter would save the trip
-              submitSearch();
+              submit();
             }}
             maxLength={120}
           />
         </label>
-        <button type="button" className="button secondary" onClick={submitSearch}>Search</button>
+        <button type="button" className="button secondary" onClick={submit}>Search</button>
       </div>
 
-      {!photos && !error && <p className="hint" role="status">Looking for photos of {query}...</p>}
-      {error && <p className="message error" role="alert">{error}</p>}
+      <LoadState state={state} loadingText={`Looking for photos of ${query}...`} />
       {photos?.length === 0 && (
         <p className="hint">No photos of {query}. Try a landmark, such as Eiffel Tower.</p>
       )}
@@ -58,21 +41,25 @@ function PhotoPicker({ place, selectedTitle, onSelect }) {
       {photos?.length > 0 && (
         <>
           <div className="photo-grid">
-            {photos.map((photo) => (
-              <button
-                key={photo.title}
-                type="button"
-                className="photo-option"
-                aria-pressed={photo.title === selectedTitle}
-                onClick={() => onSelect(photo.title === selectedTitle ? null : photo)}
-              >
-                <img
-                  src={photo.thumbUrl}
-                  alt={photo.title.replace(/^File:|\.\w+$/g, "")}
-                  loading="lazy"
-                />
-              </button>
-            ))}
+            {photos.map((photo) => {
+              const isSelected = selectedTitles.includes(photo.title);
+              return (
+                <button
+                  key={photo.title}
+                  type="button"
+                  className="photo-option"
+                  aria-pressed={isSelected}
+                  onClick={() => onToggle(photo)}
+                >
+                  <img
+                    src={photo.thumbUrl}
+                    alt={photo.title.replace(/^File:|\.\w+$/g, "")}
+                    loading="lazy"
+                  />
+                  {isSelected && <span className="check" aria-hidden="true">✓</span>}
+                </button>
+              );
+            })}
           </div>
           <p className="hint">
             Free photos from Wikimedia Commons. The photographer is named on your trip page.

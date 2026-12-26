@@ -10,7 +10,8 @@ let nextId = 0;
 
 // Uploads many photos to one trip. Each photo is its own request with its own progress,
 // so a failed one can be tried again without repeating the others.
-function PhotoUploader({ tripId, photoCount, onUploaded }) {
+// place: the stop these photos show, or "" for the whole trip.
+function PhotoUploader({ tripId, place = "", photoCount, onUploaded }) {
   // { id, file, previewUrl, status: "waiting" | "uploading" | "failed", progress, error }
   const [items, setItems] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -50,6 +51,7 @@ function PhotoUploader({ tripId, photoCount, onUploaded }) {
 
     try {
       const formData = new FormData();
+      formData.append("place", place);
       formData.append("image", await shrinkImage(item.file), "photo.jpg");
 
       const res = await api.post(`/api/trips/${tripId}/photos`, formData, {

@@ -7,7 +7,7 @@ const TYPE_MESSAGE = "Only JPEG, PNG and WebP images are allowed";
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_FILE_SIZE, files: 1, fields: 0 },
+  limits: { fileSize: MAX_FILE_SIZE, files: 1, fields: 1, fieldSize: 1000 },
   fileFilter: (req, file, cb) => {
     if (ALLOWED_TYPES.includes(file.mimetype)) return cb(null, true);
     cb(new ApiError(415, TYPE_MESSAGE));

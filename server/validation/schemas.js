@@ -56,11 +56,12 @@ const stopSchema = z.strictObject({
     .max(1_000_000_000, "Cost is too large"),
   notes: z.string().trim().max(200, "Notes must be 200 characters or fewer").default(""),
   location: location.nullable().default(null), // null = not confirmed on the map
+  visited: z.boolean().default(false),
 });
 
 // One suggestion from the AI. slice() because a long tip is no reason to reject a place.
 const suggestedPlaceSchema = z.object({
-  ...stopSchema.omit({ location: true }).shape,
+  ...stopSchema.omit({ location: true, visited: true }).shape,
   notes: z.string().default("").transform((value) => value.trim().slice(0, 200)),
   priority: z.number().int().min(1).max(5),
 });
@@ -97,6 +98,20 @@ const importPhotoSchema = z.strictObject({
     .string({ error: "Choose a photo" })
     .max(300, "Choose a photo")
     .regex(/^File:[^|]+$/, "Choose a photo"),
+});
+
+const photoPlace = z.string().trim().max(120, "Place name is too long").default("");
+
+const importTripPhotoSchema = importPhotoSchema.extend({ place: photoPlace });
+
+const photoFieldsSchema = z.strictObject({ place: photoPlace });
+
+// The name guards against marking the wrong stop when the plan changed in another tab.
+const visitedSchema = z.strictObject({
+  dayIndex: z.number().int().min(0).max(29),
+  stopIndex: z.number().int().min(0).max(9),
+  name: text("Stop name", 120),
+  visited: z.boolean({ error: "Choose visited or not visited" }),
 });
 
 // Prices for one thing at three levels, cheapest first.
@@ -352,6 +367,9 @@ module.exports = {
   generateItinerarySchema,
   searchPhotosSchema,
   importPhotoSchema,
+  importTripPhotoSchema,
+  photoFieldsSchema,
+  visitedSchema,
   optimizeItinerarySchema,
   idParamSchema,
   photoParamsSchema,

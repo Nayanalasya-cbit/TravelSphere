@@ -96,3 +96,16 @@ test("reports the error for a place without a curated list", async () => {
     status: 404,
   });
 });
+
+test("asking twice at once starts only one search", async () => {
+  const prompts = fakeGemini([answer, answer]);
+  const { explore, saved } = createExplorer();
+
+  const [first, second] = await Promise.all([explore("goa"), explore("goa")]);
+  assert.equal(prompts.length, 1);
+  assert.equal(saved.length, 1);
+  assert.deepEqual(first, second);
+
+  await explore("goa"); // finished searches are not kept
+  assert.equal(prompts.length, 2);
+});

@@ -43,8 +43,8 @@ User      name, email (unique), password (hash), avatar, passwordChangedAt,
 Trip      title, destination, description, budget, currency, days, createdBy -> User,
           image, imageCredit { author, license, licenseUrl, pageUrl },
           itinerary { days [{ title, stops [{ name, category, durationMinutes,
-                      estimatedCost, notes, location { lat, lon } }] }] },
-          photos [{ url, publicId, caption, addedAt }],             max 40
+                      estimatedCost, notes, visited, location { lat, lon } }] }] },
+          photos [{ url, publicId, caption, place, credit, addedAt }],       max 40
           members [{ name }]                                        max 12
 
 Destination  slug (unique), name, expiresAt
@@ -87,6 +87,8 @@ All routes need `Authorization: Bearer <token>`, except the public auth routes. 
 | `GET /api/destinations/:slug` | Places inside a destination |
 | `POST /api/guides` | Local guide |
 | `GET`, `POST /api/trips/:id/expenses`, `DELETE .../:expenseId` | Spending |
+| `PATCH /api/trips/:id/visited` | Marks one stop as visited |
+| `POST /api/trips/:id/photos/import` | Copies a free photo into the scrapbook |
 | `POST /api/trips/:id/members`, `DELETE .../:memberId` | Who shares the costs |
 | `GET /api/trips/:id/balances` | Who owes whom, with the fewest payments |
 | `GET /api/weather/:destination` | Usual weather per month, best months |
@@ -122,6 +124,18 @@ Planned:
 - A group of n people whose balances add up to 0 can settle in n - 1 payments. The fewest
   payments come from finding the most such groups, with dynamic programming over all
   subsets of people. That takes 2^n steps, so a trip can have up to 12 people.
+
+## Over-budget suggestions (`budgetTrim.js`, in the browser)
+
+- Removals that are enough on their own come first. Among those: places more than 3 hours
+  from all others, or similar to a cheaper choice, then the largest saving.
+- When no single place is enough, places are added in that order until the rest fits.
+- The alternative keeps every place and takes days from the most expensive ones first.
+
+## Google Maps links (`maps.js`)
+
+Google allows 9 stops between start and end, but only 3 in phone browsers. Longer routes are
+split, and each part starts where the last one ended.
 
 ## Times of day
 

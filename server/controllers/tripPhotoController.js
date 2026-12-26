@@ -1,5 +1,6 @@
 const ApiError = require("../utils/ApiError");
 const { findOwnedTrip } = require("./tripController");
+const { copyPhoto } = require("./photoController");
 const { storeImage, removeImages } = require("../services/imageStore");
 
 const MAX_PHOTOS = 40; // keep in step with client/client/src/components/PhotoUploader.jsx
@@ -30,7 +31,19 @@ const addPhoto = async (req, res) => {
   const { imageUrl, publicId } = await storeImage(req.file.buffer);
 
   // Mongoose saves this as $push, so uploads running side by side don't overwrite each other.
-  trip.photos.push({ url: imageUrl, publicId });
+  trip.photos.push({ url: imageUrl, publicId, place: req.body.place });
+  await trip.save();
+
+  res.status(201).json({ photo: trip.photos.at(-1) });
+};
+
+// Copies a free photo into the scrapbook, together with its credit.
+const importTripPhoto = async (req, res) => {
+  const { trip } = req;
+  const { title, place } = req.body;
+  const { imageUrl, publicId, credit } = await copyPhoto(title);
+
+  trip.photos.push({ url: imageUrl, publicId, place, credit });
   await trip.save();
 
   res.status(201).json({ photo: trip.photos.at(-1) });
@@ -55,4 +68,4 @@ const deletePhoto = async (req, res) => {
   res.status(200).json({ message: "Photo deleted" });
 };
 
-module.exports = { loadTrip, requireSpace, addPhoto, updateCaption, deletePhoto };
+module.exports = { loadTrip, requireSpace, addPhoto, importTripPhoto, updateCaption, deletePhoto };

@@ -1,6 +1,12 @@
 const mongoose = require("mongoose");
 const { CATEGORIES, CURRENCIES } = require("../utils/constants");
 
+// Photographer and licence, for photos chosen from Wikimedia Commons.
+const creditSchema = new mongoose.Schema(
+  { author: String, license: String, licenseUrl: String, pageUrl: String },
+  { _id: false }
+);
+
 // Stops are stored in visiting order. The day number is the position in `days`.
 const stopSchema = new mongoose.Schema(
   {
@@ -9,6 +15,7 @@ const stopSchema = new mongoose.Schema(
     durationMinutes: { type: Number, required: true, min: 1 },
     estimatedCost: { type: Number, required: true, min: 0 },
     notes: { type: String, default: "", trim: true },
+    visited: { type: Boolean, default: false },
     // null means the place could not be confirmed on the map.
     location: {
       type: new mongoose.Schema(
@@ -86,14 +93,7 @@ const tripSchema = new mongoose.Schema(
       default: "",
     },
 
-    // Photographer and licence, for photos chosen from Wikimedia Commons.
-    imageCredit: {
-      type: new mongoose.Schema(
-        { author: String, license: String, licenseUrl: String, pageUrl: String },
-        { _id: false }
-      ),
-      default: null,
-    },
+    imageCredit: { type: creditSchema, default: null },
 
     // The trip's scrapbook. Kept out of trip lists, see getMyTrips.
     photos: [
@@ -101,6 +101,8 @@ const tripSchema = new mongoose.Schema(
         url: { type: String, required: true },
         publicId: { type: String, required: true }, // needed to delete it from Cloudinary
         caption: { type: String, default: "", trim: true },
+        place: { type: String, default: "", trim: true }, // the stop it shows, if any
+        credit: { type: creditSchema, default: null },
         addedAt: { type: Date, default: Date.now },
       },
     ],

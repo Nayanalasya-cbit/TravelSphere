@@ -114,6 +114,53 @@
   padding: 22px 0;
 }
 
+.trip-stops {
+  font-size: 0.9375rem;
+}
+
+.route-parts {
+  position: relative;
+}
+
+.route-parts summary {
+  list-style: none;
+}
+
+.route-parts summary::-webkit-details-marker {
+  display: none;
+}
+
+.route-parts summary::after {
+  margin-left: 8px;
+  content: "▾";
+}
+
+.route-parts > div {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 3;
+  display: grid;
+  gap: 4px;
+  width: min(300px, calc(100vw - 48px));
+  padding: 14px;
+  border: 1px solid #8a9b92;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 8px 20px rgb(8 40 26 / 18%);
+}
+
+.route-parts a {
+  padding: 8px 0 5px;
+  border-top: 1px solid var(--line);
+}
+
+.route-parts small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .trip-facts {
   display: flex;
   flex-wrap: wrap;
@@ -301,17 +348,69 @@ html:has(.save-bar) {
   outline-offset: 2px;
 }
 
-.photo-tabs {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* One row that scrolls sideways, because a long trip has many stops. */
+.chips.place-chips {
+  flex-wrap: nowrap;
+  padding: 4px 4px 8px;
+  margin: -4px;
+  overflow-x: auto;
 }
 
-.photo-tabs img {
-  width: 84px;
-  height: 56px;
+.place-chips .chip {
+  flex: none;
+}
+
+.chosen-photos {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
   border-radius: var(--radius);
+  background: var(--ground);
+}
+
+.chosen-photos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chosen-photos li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 92px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.chosen-photos img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 58px;
   object-fit: cover;
+}
+
+.chosen-photos li button {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chosen-photos .star[aria-pressed="true"] {
+  background: var(--yellow);
+}
+
+.chosen-photos .remove {
+  color: var(--red);
 }
 
 .photo-picker {
@@ -339,6 +438,7 @@ html:has(.save-bar) {
 }
 
 .photo-option {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -353,6 +453,20 @@ html:has(.save-bar) {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+}
+
+.photo-option .check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .photo-option:hover {
@@ -438,6 +552,13 @@ html:has(.save-bar) {
 }
 
 @media (max-width: 600px) {
+  /* No room for a floating menu. */
+  .route-parts > div {
+    position: static;
+    width: 100%;
+    margin-top: 6px;
+  }
+
   .plan-main,
   .trip-form-details,
   .trip-form-plan {

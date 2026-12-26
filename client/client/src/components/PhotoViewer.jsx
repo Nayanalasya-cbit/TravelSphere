@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import PhotoCredit from "./PhotoCredit";
 import api, { getErrorMessage } from "../api/client";
 
 // One photo, large, with its caption. Give it a key per photo, so its state starts fresh.
@@ -59,6 +60,13 @@ function PhotoViewer({ tripId, photo, position, total, onStep, onSaved, onDelete
       }}
     >
       <img src={photo.url} alt={photo.caption} />
+
+      {(photo.place || photo.credit) && (
+        <p className="hint">
+          {photo.place && `${photo.place}. `}
+          {photo.credit && <PhotoCredit credit={photo.credit} />}
+        </p>
+      )}
 
       <div className="viewer-bar">
         <button type="button" className="button secondary" onClick={() => onStep(-1)} disabled={total < 2}>

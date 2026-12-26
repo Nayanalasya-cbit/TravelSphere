@@ -147,8 +147,10 @@ function ItineraryEditor({ itinerary, currency, openStop, onOpenStop, onChange }
                           type="text"
                           aria-label={`${label} name`}
                           value={stop.name}
-                          // The old location belongs to the old name.
-                          onChange={(e) => setStop({ name: e.target.value, location: null })}
+                          // The old location and visit belong to the old name.
+                          onChange={(e) =>
+                            setStop({ name: e.target.value, location: null, visited: false })
+                          }
                           maxLength={120}
                           autoFocus
                         />

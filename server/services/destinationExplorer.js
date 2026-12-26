@@ -104,8 +104,7 @@ const createDestinationExplorer = ({ store, locateDestination, findPlaces, curat
     return { slug, name, subPlaces: places };
   };
 
-  // -> { slug, name, subPlaces, isCurated }
-  const explore = async (slug) => {
+  const find = async (slug) => {
     const saved = await store.get(slug);
     if (saved) return { ...saved, isCurated: false };
 
@@ -125,6 +124,21 @@ const createDestinationExplorer = ({ store, locateDestination, findPlaces, curat
     const inArea = (match) => isInside(match, fallback.area);
     const subPlaces = fallback.subPlaces.map((place) => ({ id: slugify(place.name), ...place }));
     return { slug, name, subPlaces: await addDetails(subPlaces, inArea), isCurated: true };
+  };
+
+  // Someone who presses Retry, or two people asking at once, wait for the same search
+  // instead of paying for a second one.
+  const running = new Map();
+
+  // -> { slug, name, subPlaces, isCurated }
+  const explore = (slug) => {
+    if (!running.has(slug)) {
+      running.set(
+        slug,
+        find(slug).finally(() => running.delete(slug))
+      );
+    }
+    return running.get(slug);
   };
 
   return { explore };

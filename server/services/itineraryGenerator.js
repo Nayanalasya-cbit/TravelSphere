@@ -10,13 +10,22 @@ const LOOKUP_BUDGET_MS = 15_000;
 const MIN_CONFIRMED_PER_DAY = 2;
 const MAX_TITLE_LENGTH = 100;
 
-const toStop = ({ name, category, durationMinutes, estimatedCost, notes, location }) => ({
+const toStop = ({
   name,
   category,
   durationMinutes,
   estimatedCost,
   notes,
   location,
+  visited = false,
+}) => ({
+  name,
+  category,
+  durationMinutes,
+  estimatedCost,
+  notes,
+  location,
+  visited,
 });
 
 // "Fort Aguada & Anjuna Beach": the two most important stops, in visiting order.
