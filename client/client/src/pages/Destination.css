@@ -321,34 +321,6 @@
   margin: 0;
 }
 
-.dishes {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 18px 28px;
-}
-
-.guide .dishes,
-.trip-preview .dishes {
-  padding: 0;
-  list-style: none;
-}
-
-.phrases {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.phrases th,
-.phrases td {
-  padding: 9px 12px 7px 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-.phrases td:nth-child(2) {
-  font-size: 1.125rem;
-}
-
 @media (max-width: 800px) {
   .guide {
     grid-template-columns: minmax(0, 1fr);

@@ -110,6 +110,20 @@ const tripSchema = new mongoose.Schema(
     // Who shares the costs. Only names: they don't need an account.
     members: [{ name: { type: String, required: true, trim: true } }],
 
+    // Kept from the local guide.
+    packing: [
+      new mongoose.Schema(
+        { text: { type: String, required: true }, packed: { type: Boolean, default: false } },
+        { _id: false }
+      ),
+    ],
+    savedDishes: [
+      new mongoose.Schema(
+        { name: { type: String, required: true }, price: { type: String, default: "" } },
+        { _id: false }
+      ),
+    ],
+
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

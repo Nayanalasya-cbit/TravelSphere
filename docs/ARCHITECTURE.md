@@ -25,7 +25,7 @@ come from tested code, so they are repeatable and can be explained.
 | Files | Cloudinary | Storage and delivery of photos |
 | Places | Wikipedia, OpenStreetMap Nominatim | Free, no key. Nominatim: one request per second |
 | Weather | Open-Meteo | Free without a key for non-commercial use, with attribution |
-| Exchange rates (planned) | Frankfurter | Free daily reference rates, no key |
+| Exchange rates | Frankfurter | Free daily reference rates, no key |
 
 There is no free source of live flight and hotel prices, so prices are AI estimates and
 are labelled as such. To use a paid price API later, replace `costEstimator.js`. The
@@ -45,7 +45,8 @@ Trip      title, destination, description, budget, currency, days, createdBy -> 
           itinerary { days [{ title, stops [{ name, category, durationMinutes,
                       estimatedCost, notes, visited, location { lat, lon } }] }] },
           photos [{ url, publicId, caption, place, credit, addedAt }],       max 40
-          members [{ name }]                                        max 12
+          members [{ name }],                                       max 12
+          packing [{ text, packed }], savedDishes [{ name, price }]
 
 Destination  slug (unique), name, expiresAt
              subPlaces [{ id, name, category, vibe, highlights, avgDailyCost (INR),
@@ -86,6 +87,8 @@ All routes need `Authorization: Bearer <token>`, except the public auth routes. 
 | `POST /api/planner/estimate` | Place first, or both: costs, max days, verdict, compromises |
 | `GET /api/destinations/:slug` | Places inside a destination |
 | `POST /api/guides` | Local guide |
+| `PATCH /api/trips/:id/guide` | Saves the packing list and dishes |
+| `GET /api/rates/:base/:quote` | Daily exchange rate |
 | `GET`, `POST /api/trips/:id/expenses`, `DELETE .../:expenseId` | Spending |
 | `PATCH /api/trips/:id/visited` | Marks one stop as visited |
 | `POST /api/trips/:id/photos/import` | Copies a free photo into the scrapbook |
@@ -94,12 +97,6 @@ All routes need `Authorization: Bearer <token>`, except the public auth routes. 
 | `GET /api/weather/:destination` | Usual weather per month, best months |
 | `POST /api/ai/itinerary`, `/api/ai/optimize` | Day plan, shorter route |
 | `POST /api/photos/search`, `/import` | Free photos |
-
-Planned:
-
-| Route | Does |
-|---|---|
-| `GET /api/rates?from=&to=` | Daily exchange rate |
 
 ## Budget rules (`tripCalculator.js`)
 
@@ -111,6 +108,18 @@ Planned:
   `comfortable` below the luxury total, otherwise `luxury`.
 - **Compromises** are recalculated, never guessed: fewer days (at least 2), a cheaper
   month, a cheaper town nearby, or fewer days in a cheaper month.
+
+## Local guide
+
+- The AI writes packing, customs, food and phrases. **Emergency numbers, plugs and the local
+  currency never come from the AI**, but from `server/data/countries.js`. Countries whose
+  sources disagree have no number there, and the page links to official advice.
+- Diets are corrected by code: a dish with milk, eggs or fish can't stay "vegan".
+- Dish photos are used only if the Wikipedia article is about food and Commons knows the
+  photographer and licence.
+- Where English is spoken, plain English phrases are rejected and slang is asked for.
+- Allergy cards are fixed text in `allergyCards.js`. No native speaker has checked them yet.
+- Saved per place and month: on the server for all users, and in the browser as a copy.
 
 ## Weather rules (`climate.js`)
 

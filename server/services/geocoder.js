@@ -35,6 +35,7 @@ const toResult = (item) => ({
   lon: Number(item.lon),
   osmId: `${item.osm_type}/${item.osm_id}`,
   box: item.boundingbox?.map(Number), // [south, north, west, east]
+  countryCode: item.address?.country_code?.toUpperCase() ?? null, // only for destinations
 });
 
 const searchArea = ({ lat, lon, box }) => {
@@ -126,13 +127,15 @@ const createGeocoder = ({ cache, findCoordinates, intervalMs = MIN_INTERVAL_MS }
     const name = normalize(destination);
     const key = `destination|${name}`;
     const cached = await readCache([key]);
-    if (cached.has(key)) return cached.get(key);
+    const saved = cached.get(key);
+    // Places saved by an older version have no country yet, so look those up once more.
+    if (saved === null || saved?.countryCode !== undefined) return saved;
 
     try {
-      return await lookUp(key, { q: name });
+      return await lookUp(key, { q: name, addressdetails: "1" });
     } catch (error) {
       console.error("Destination lookup failed:", error.message);
-      return undefined;
+      return saved;
     }
   };
 

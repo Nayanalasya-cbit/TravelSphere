@@ -15,6 +15,7 @@ import {
   toTripStart,
   togglePlace,
 } from "../utils/destinations";
+import { guidePath } from "../utils/guide";
 import { formatMoney } from "../utils/itinerary";
 import { plural } from "../utils/planner";
 import "./Dashboard.css";
@@ -88,7 +89,7 @@ function DestinationExplorer({ destination }) {
     <>
       <div className="page-header">
         <h1>{name}</h1>
-        <Link to={`/guide?place=${encodeURIComponent(name)}`} className="button secondary">
+        <Link to={guidePath(name)} className="button secondary">
           What to pack, eat and say
         </Link>
       </div>

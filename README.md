@@ -41,7 +41,9 @@ invented: OpenStreetMap also misses some real places.
   against your budget and days, then one click to turn the choice into a trip
 - Trip form with a live budget check and a first look at the destination while you type
 - Usual weather and the best months to visit, from five years of Open-Meteo records
-- Local guide: what to pack, dishes by diet, useful phrases, customs and transport
+- Local guide in tabs: packing checklist, dishes with photos, allergens and converted
+  prices, phrases read aloud, photos of the season, and a page to print or keep offline
+- Emergency numbers and plug types from a checked table, never from the AI
 - Spending log per trip, compared with the budget, and split between friends with the
   fewest possible payments
 - Over budget? The explorer suggests which places to drop, or how many days to cut

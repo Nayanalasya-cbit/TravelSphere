@@ -107,6 +107,17 @@ const setVisited = async (req, res) => {
   res.status(200).json({ visited });
 };
 
+const updateGuideNotes = async (req, res) => {
+  const trip = await findOwnedTrip(req.params.id, req.user.id);
+  const { packing, savedDishes } = req.body;
+
+  if (packing) trip.packing = packing;
+  if (savedDishes) trip.savedDishes = savedDishes;
+  await trip.save();
+
+  res.status(200).json({ packing: trip.packing, savedDishes: trip.savedDishes });
+};
+
 const deleteTrip = async (req, res) => {
   const trip = await findOwnedTrip(req.params.id, req.user.id);
   await trip.deleteOne();
@@ -122,6 +133,7 @@ module.exports = {
   getTrip,
   updateTrip,
   setVisited,
+  updateGuideNotes,
   deleteTrip,
   findOwnedTrip,
 };

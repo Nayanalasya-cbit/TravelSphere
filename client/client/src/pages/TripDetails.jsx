@@ -13,6 +13,7 @@ import TripSpending from "../components/TripSpending";
 import api, { getErrorMessage } from "../api/client";
 import { useTrip } from "../hooks/useTrip";
 import { getAttractions } from "../utils/attractions";
+import { guidePath } from "../utils/guide";
 import { formatMoney, totalCost } from "../utils/itinerary";
 import "./Trips.css";
 
@@ -138,7 +139,7 @@ function TripContent({ trip }) {
           <Link to={`/trips/${trip._id}/edit`} className="button">Edit trip</Link>
           <RouteLinks itinerary={trip.itinerary} destination={trip.destination} />
           <Link
-            to={`/guide?place=${encodeURIComponent(trip.destination)}`}
+            to={guidePath(trip.destination, "overview", { trip: trip._id })}
             className="button secondary"
           >
             Weather and local guide
@@ -206,6 +207,33 @@ function TripContent({ trip }) {
           <p>Edit this trip to get a day-by-day plan.</p>
           {attractions.length > 0 && (
             <p className="muted">Popular in {trip.destination}: {attractions.join(", ")}.</p>
+          )}
+        </section>
+      )}
+
+      {(trip.packing?.length > 0 || trip.savedDishes?.length > 0) && (
+        <section className="trip-notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">From your guide</h2>
+          {trip.packing?.length > 0 && (
+            <p>
+              Packed {trip.packing.filter(({ packed }) => packed).length} of {trip.packing.length}.{" "}
+              <Link to={guidePath(trip.destination, "overview", { trip: trip._id })}>
+                Open the checklist
+              </Link>
+            </p>
+          )}
+          {trip.savedDishes?.length > 0 && (
+            <>
+              <p>Dishes to try:</p>
+              <ul>
+                {trip.savedDishes.map(({ name, price }) => (
+                  <li key={name}>
+                    {name}
+                    {price && <span className="muted">, {price}</span>}
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </section>
       )}

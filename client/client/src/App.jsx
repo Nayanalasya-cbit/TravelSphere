@@ -33,11 +33,12 @@ function RequireLogin() {
 
 // Without this, a new page opens at the old page's scroll position.
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  const keepScroll = Boolean(state?.keepScroll); // tabs inside one page
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!keepScroll) window.scrollTo(0, 0);
+  }, [pathname, keepScroll]);
 
   return null;
 }
@@ -58,7 +59,7 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/trips" element={<MyTrips />} />
             <Route path="/destinations/:slug" element={<Destination />} />
-            <Route path="/guide" element={<Guide />} />
+            <Route path="/guide/:place?/:tab?" element={<Guide />} />
             <Route path="/explore" element={<Explore />} />
             <Route path="/trips/new" element={<NewTrip />} />
             <Route path="/trips/:id" element={<TripDetails />} />

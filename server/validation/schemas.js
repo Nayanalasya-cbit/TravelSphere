@@ -5,6 +5,9 @@ const {
   PLACE_CATEGORIES,
   PLACE_TAGS,
   DIETS,
+  PACKING_KINDS,
+  CUSTOM_TOPICS,
+  ALLERGENS,
   EXPENSE_CATEGORIES,
 } = require("../utils/constants");
 
@@ -209,35 +212,76 @@ const subPlaceSchema = z.object({
   tags: z.array(z.enum(PLACE_TAGS)).max(PLACE_TAGS.length),
 });
 
+const isoCurrency = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^[A-Z]{3}$/, "Use a 3-letter currency code");
+
 // AI answer: the local guide.
 const guideContentSchema = z.object({
-  outfits: z.array(shortText(160)).min(3).max(8),
+  packing: z
+    .array(z.object({ kind: z.enum(PACKING_KINDS), text: shortText(120).pipe(z.string().min(1)) }))
+    .min(4)
+    .transform((items) => items.slice(0, 10)),
+  customs: z
+    .array(z.object({ topic: z.enum(CUSTOM_TOPICS), text: shortText(200) }))
+    .min(3)
+    .transform((items) => items.slice(0, 7)),
+  transport: z.array(shortText(200)).min(2).max(6),
+  airport: z.array(shortText(200)).max(5),
+  sim: shortText(300),
+  currency: isoCurrency,
   dishes: z
     .array(
-      z.object({
-        name: z.string().trim().min(1).max(80),
-        description: shortText(140),
-        diets: z.array(z.enum(DIETS)),
-        where: z.enum(["street", "restaurant", "either"]),
-        price: shortText(40),
-      })
+      z
+        .object({
+          name: z.string().trim().min(1).max(80),
+          wikiTitle: z.string().trim().max(120).default(""),
+          description: shortText(140),
+          diets: z.array(z.enum(DIETS)),
+          allergens: z.array(
+            z.object({ name: z.enum(ALLERGENS), likelihood: z.enum(["usually", "sometimes"]) })
+          ),
+          where: z.enum(["street", "restaurant", "either"]),
+          priceMin: z.number().min(0),
+          priceMax: z.number().min(0).max(100_000_000),
+        })
+        .refine(({ priceMin, priceMax }) => priceMin <= priceMax, "priceMin must be the lowest")
     )
     .min(4)
     .max(12),
   language: z.string().trim().min(1).max(80),
+  languageCode: z
+    .string()
+    .trim()
+    .regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/, "Use a language code such as ml-IN"),
   phrases: z
     .array(
       z.object({
-        meaning: z.string().trim().min(1).max(80),
+        meaning: z.string().trim().min(1).max(120),
         local: z.string().trim().min(1).max(120),
-        pronunciation: z.string().trim().min(1).max(120),
+        pronunciation: z.string().trim().max(120).default(""),
       })
     )
     .min(5)
-    .max(12),
-  etiquette: z.array(shortText(160)).min(2).max(6),
-  transport: z.array(shortText(160)).min(2).max(6),
+    .max(14),
 });
+
+const rateParamsSchema = z.object({ base: isoCurrency, quote: isoCurrency });
+
+// What the user keeps from a guide. Each list replaces the saved one.
+const guideNotesSchema = z
+  .strictObject({
+    packing: z
+      .array(z.strictObject({ text: text("Item", 120), packed: z.boolean() }))
+      .max(40, "A packing list can have up to 40 items"),
+    savedDishes: z
+      .array(z.strictObject({ name: text("Dish", 80), price: z.string().max(40).default("") }))
+      .max(40, "You can save up to 40 dishes"),
+  })
+  .partial()
+  .refine((body) => Object.keys(body).length > 0, "Send at least one list");
 
 const guideRequestSchema = z.strictObject({
   destination: text("Destination", 120),
@@ -377,6 +421,8 @@ module.exports = {
   subPlaceSchema,
   guideContentSchema,
   guideRequestSchema,
+  guideNotesSchema,
+  rateParamsSchema,
   slugParamsSchema,
   expenseSchema,
   expenseParamsSchema,

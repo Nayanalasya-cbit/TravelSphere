@@ -26,7 +26,21 @@ const describe = (check, { budget, days, place }) => {
 
 // Updates on every key press, because the prices are already loaded.
 // places: null until the destination is known.
-function BudgetCheck({ place, places, budget, days, currency, travellers, onChangeTravellers }) {
+// dailyFood: { amount, currency } for one person, when coming from the guide's food page.
+function BudgetCheck({
+  place,
+  places,
+  budget,
+  days,
+  currency,
+  travellers,
+  onChangeTravellers,
+  dailyFood,
+}) {
+  // Not added to the usual day, which already includes simple meals.
+  const food =
+    dailyFood?.currency === currency ? dailyFood.amount * (Number(travellers) || 1) : null;
+  const afterFood = food !== null && budget > 0 && days > 0 ? budget / days - food : null;
   const isRupees = currency === "INR";
   const check = places && budget > 0 && isRupees
     ? checkBudget(places, { budget, days: days || null, travellers: travellers || 1 })
@@ -67,6 +81,15 @@ function BudgetCheck({ place, places, budget, days, currency, travellers, onChan
 
       {verdict && (
         <p className={`message ${verdict.tone}`} role="status">{verdict.text}</p>
+      )}
+      {food !== null && (
+        <p className={afterFood < 0 ? "message error" : "message"} role="status">
+          Food from your guide: about {formatMoney(food, currency)} a day.
+          {afterFood !== null &&
+            (afterFood < 0
+              ? ` That is ${formatMoney(-afterFood, currency)} a day more than you can spend.`
+              : ` That leaves ${formatMoney(afterFood, currency)} a day for your room, transport and tickets.`)}
+        </p>
       )}
       <p className="hint">
         {isRupees

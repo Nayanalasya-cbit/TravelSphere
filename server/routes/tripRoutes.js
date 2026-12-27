@@ -5,6 +5,7 @@ const {
   getTrip,
   updateTrip,
   setVisited,
+  updateGuideNotes,
   deleteTrip
 } = require("../controllers/tripController");
 
@@ -38,6 +39,7 @@ const {
   updateTripSchema,
   idParamSchema,
   visitedSchema,
+  guideNotesSchema,
   photoParamsSchema,
   photoFieldsSchema,
   importTripPhotoSchema,
@@ -66,6 +68,12 @@ router.patch(
   protect,
   validate({ params: idParamSchema, body: visitedSchema }),
   setVisited
+);
+router.patch(
+  "/:id/guide",
+  protect,
+  validate({ params: idParamSchema, body: guideNotesSchema }),
+  updateGuideNotes
 );
 
 router.post(

@@ -1,16 +1,22 @@
 import { useEffect, useState } from "react";
 import BudgetCheck from "./BudgetCheck";
+import DishCard from "./guide/DishCard";
+import Phrases from "./guide/Phrases";
 import LoadState from "./LoadState";
-import { Dishes, Phrases } from "./LocalGuide";
 import Weather from "./Weather";
 import { useSharedData } from "../hooks/useSharedData";
 import { POPULAR, destinationPath, destinationSlug } from "../utils/destinations";
+import { guidePath } from "../utils/guide";
 import { formatMoney } from "../utils/itinerary";
 import { cityOf, findPlace, usePlaces } from "../utils/places";
+import "../pages/Destination.css";
+import "../pages/Guide.css";
 import "./TripPreview.css";
 
 const TYPING_PAUSE_MS = 600;
 const SHOWN_PLACES = 6;
+const SHOWN_DISHES = 4;
+const GUIDE_TABS = { outfits: "overview", food: "food", language: "phrases" };
 const TABS = [
   { key: "places", label: "Places" },
   { key: "weather", label: "Best time" },
@@ -47,12 +53,18 @@ function GuideTab({ place, tab }) {
 
   return (
     <>
-      {tab === "outfits" && <ul className="tips">{data.outfits.map((tip) => <li key={tip}>{tip}</li>)}</ul>}
-      {tab === "food" && <Dishes dishes={data.dishes} />}
-      {tab === "language" && <Phrases phrases={data.phrases} />}
+      {tab === "outfits" && <ul className="tips">{data.packing.map(({ text }) => <li key={text}>{text}</li>)}</ul>}
+      {tab === "food" && (
+        <ul className="dish-grid">
+          {data.dishes.slice(0, SHOWN_DISHES).map((dish) => (
+            <DishCard key={dish.name} dish={dish} currency={data.currency} />
+          ))}
+        </ul>
+      )}
+      {tab === "language" && <Phrases guide={data} />}
       <p className="hint">
         Written by AI, so check anything important.{" "}
-        <a href={`/guide?place=${encodeURIComponent(place)}`} target="_blank" rel="noreferrer">
+        <a href={guidePath(place, GUIDE_TABS[tab])} target="_blank" rel="noreferrer">
           Open the full guide in a new tab
         </a>
       </p>
@@ -115,6 +127,7 @@ function TripPreview({
   travellers,
   onChangeTravellers,
   onPickDestination,
+  dailyFood,
 }) {
   const [tab, setTab] = useState("places");
   const { place, canAsk, ask } = useSettledPlace(destination.trim());
@@ -131,6 +144,7 @@ function TripPreview({
         currency={currency}
         travellers={travellers}
         onChangeTravellers={onChangeTravellers}
+        dailyFood={dailyFood}
       />
 
       {!destination.trim() && (

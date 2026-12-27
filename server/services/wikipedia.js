@@ -18,16 +18,15 @@ const toPhoto = ({ thumbnail, pageimage }) =>
       }
     : null;
 
-// -> Map: name -> { lat, lon, title, photo }. Names without an article or location are left out.
-const requestPlaces = async (names) => {
+// Asks for many articles at once. -> Map: name -> its page. Unknown names are left out.
+const requestPages = async (names, params) => {
   const url = new URL(API_URL);
   url.search = new URLSearchParams({
     action: "query",
     format: "json",
     formatversion: "2",
     redirects: "1",
-    prop: "coordinates|pageimages",
-    colimit: "max",
+    ...params,
     pilimit: "max",
     piprop: "thumbnail|name",
     pithumbsize: String(PHOTO_WIDTH),
@@ -50,30 +49,46 @@ const requestPlaces = async (names) => {
   for (const name of names) {
     // A name can first be normalized and then redirected.
     const once = renamed.get(name) ?? name;
-    const title = renamed.get(once) ?? once;
-    const page = pages.get(title);
-    const coordinates = page?.coordinates?.[0];
-    if (coordinates) {
-      found.set(name, {
-        lat: coordinates.lat,
-        lon: coordinates.lon,
-        title,
-        photo: toPhoto(page),
-      });
-    }
+    const page = pages.get(renamed.get(once) ?? once);
+    if (page && !page.missing) found.set(name, page);
   }
   return found;
 };
 
-const findPlaces = async (names) => {
+const findPages = async (names, params) => {
   const valid = names.filter((name) => !INVALID_IN_TITLES.test(name));
   const found = new Map();
 
   for (let i = 0; i < valid.length; i += MAX_TITLES) {
-    const part = await requestPlaces(valid.slice(i, i + MAX_TITLES));
-    part.forEach((value, name) => found.set(name, value));
+    const part = await requestPages(valid.slice(i, i + MAX_TITLES), params);
+    part.forEach((page, name) => found.set(name, page));
   }
   return found;
 };
 
-module.exports = { findPlaces };
+// -> Map: name -> { lat, lon, title, photo }. Names without a location are left out.
+const findPlaces = async (names) => {
+  const pages = await findPages(names, { prop: "coordinates|pageimages", colimit: "max" });
+  const places = new Map();
+
+  for (const [name, page] of pages) {
+    const at = page.coordinates?.[0];
+    if (at) places.set(name, { lat: at.lat, lon: at.lon, title: page.title, photo: toPhoto(page) });
+  }
+  return places;
+};
+
+// -> Map: name -> { url, file, about }. about: "South Indian pancake"
+const findArticlePhotos = async (names) => {
+  const pages = await findPages(names, { prop: "pageimages|description" });
+  const photos = new Map();
+
+  for (const [name, { thumbnail, pageimage, description = "" }] of pages) {
+    if (thumbnail && pageimage) {
+      photos.set(name, { url: thumbnail.source, file: pageimage, about: description });
+    }
+  }
+  return photos;
+};
+
+module.exports = { findPlaces, findArticlePhotos };

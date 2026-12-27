@@ -13,6 +13,7 @@
 }
 
 .weather li {
+  position: relative; /* keeps the hidden label inside when the row scrolls */
   display: grid;
   padding: 10px 6px 7px 10px;
   border: 1px solid var(--line);

@@ -1,0 +1,500 @@
+.quick-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 20px;
+  list-style: none;
+}
+
+.quick-bar li {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.quick-bar .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--green);
+}
+
+.quick-bar p {
+  font-size: 0.9375rem;
+}
+
+.quick-bar .emergency {
+  background: var(--yellow);
+}
+
+.quick-bar .emergency a {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.quick-bar .emergency .icon {
+  color: var(--ink);
+}
+
+/* Stays in view while a long tab scrolls. */
+.guide-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--line);
+  background: var(--ground);
+}
+
+.guide-nav nav {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.guide-nav a {
+  flex: none;
+  padding: 14px 16px 10px;
+  border-bottom: 4px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.guide-nav a:hover {
+  color: var(--green);
+}
+
+.guide-nav a.active {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.guide-nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+.guide-nav .field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  font-size: 0.9375rem;
+}
+
+.guide-nav select {
+  width: auto;
+  max-width: 220px;
+  min-height: 38px;
+}
+
+.guide-loading {
+  margin-bottom: 16px;
+}
+
+.guide-source {
+  margin-top: 20px;
+}
+
+.guide .icon-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-cards li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--ground);
+}
+
+.icon-cards .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--green);
+}
+
+.guide .checklist {
+  gap: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.checklist label {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  padding: 10px 0 8px;
+  cursor: pointer;
+}
+
+.checklist input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.checklist :checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.add-item {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.add-item .field {
+  flex: 1;
+}
+
+.guide section > .text-button {
+  justify-self: start;
+}
+
+/* Food */
+
+.guide-food,
+.phrasebook,
+.guide-gallery,
+.guide-gallery section {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.food-budget,
+.food-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.food-budget {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.food-budget > div {
+  flex: 1 1 280px;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.dish-card .place-photo a {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-card > .button {
+  align-self: start;
+  margin: 0 16px 16px;
+}
+
+.dish-text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.allergens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.allergens li {
+  padding: 4px 8px 2px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.allergens .usually {
+  border-color: var(--red);
+  background: #fbe4e2;
+  color: #7d1813;
+  font-weight: 650;
+}
+
+.allergens .sometimes {
+  border-color: #c79f00;
+  background: #fdf3c4;
+}
+
+.allergens .unknown {
+  color: var(--muted);
+}
+
+.allergy-dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+}
+
+.allergy-dialog[open] {
+  display: grid;
+  gap: 14px;
+}
+
+.allergy-dialog p {
+  margin: 0;
+}
+
+.allergy-dialog fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.allergy-dialog legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 650;
+}
+
+.allergy-dialog > .button {
+  justify-self: start;
+}
+
+.allergy-card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 4px solid var(--red);
+  border-radius: 12px;
+  font-size: 1.25rem;
+}
+
+.allergy-card ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.allergy-card li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 1.375rem;
+}
+
+.allergy-card small,
+.card-english {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Phrases */
+
+.phrasebook > .field {
+  max-width: 420px;
+}
+
+.phrasebook ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.phrasebook li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.phrasebook .button-row {
+  flex: none;
+  gap: 2px;
+}
+
+.phrase-local {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Photos */
+
+.photo-wall {
+  padding: 0;
+  margin: 0;
+  columns: 3 260px;
+  column-gap: 16px;
+  list-style: none;
+}
+
+.photo-wall li {
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+.photo-wall figure {
+  margin: 0;
+}
+
+.photo-wall img {
+  width: 100%;
+  margin-bottom: 4px;
+  border-radius: 12px;
+}
+
+/* Printing */
+
+.print-guide {
+  display: grid;
+  gap: 24px;
+  max-width: 900px;
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.print-guide .no-print {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.print-guide ul {
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+
+.print-guide .print-checks {
+  padding: 0;
+  columns: 2 240px;
+  list-style: none;
+}
+
+.print-guide table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.print-guide td {
+  padding: 5px 12px 5px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+@media (max-width: 600px) {
+  /* One row to swipe, so the tabs are not far down the page. */
+  .guide-weather .weather ul,
+  .quick-bar {
+    display: flex;
+    padding-bottom: 8px;
+    overflow-x: auto;
+  }
+
+  .guide-weather .weather li {
+    flex: 0 0 82px;
+  }
+
+  .quick-bar li {
+    flex: 0 0 260px;
+  }
+
+  .guide-nav {
+    position: static;
+  }
+
+  .print-guide {
+    padding: 16px;
+  }
+}
+
+@page {
+  margin: 15mm;
+}
+
+@media print {
+  .no-print,
+  .print-guide .no-print,
+  .navbar,
+  .quick-bar {
+    display: none;
+  }
+
+  :root {
+    background: none;
+    font-size: 11pt;
+  }
+
+  .page,
+  .print-guide,
+  .guide-weather {
+    max-width: none;
+    padding: 0;
+  }
+
+  .print-guide tr,
+  .print-guide li {
+    break-inside: avoid;
+  }
+
+  .print-guide h2 {
+    break-after: avoid;
+  }
+}

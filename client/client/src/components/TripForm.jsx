@@ -414,6 +414,7 @@ function TripForm({ trip, start }) {
             travellers={travellers}
             onChangeTravellers={setTravellers}
             onPickDestination={pickDestination}
+            dailyFood={start?.dailyFood}
           />
         )}
 

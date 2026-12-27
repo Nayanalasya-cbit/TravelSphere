@@ -110,6 +110,23 @@ const findPhotos = async (destination) => {
   return [...photos, ...more.filter((photo) => !seen.has(photo.title))].slice(0, MAX_PHOTOS);
 };
 
+// files: names such as "Appam.jpg" -> Map: file -> credit. Files that aren't on Commons are
+// left out, because then nobody could check the licence.
+const findCredits = async (files) => {
+  if (files.length === 0) return new Map();
+
+  const nameOf = (title) => title.replace(/^File:/, "").replace(/_/g, " ");
+  const pages = await callCommons({ titles: files.map((file) => `File:${file}`).join("|") });
+  const credits = new Map(
+    pages
+      .filter(({ imageinfo }) => imageinfo?.[0])
+      .map((page) => [nameOf(page.title), toPhoto(page).credit])
+  );
+  return new Map(
+    files.filter((file) => credits.has(nameOf(file))).map((file) => [file, credits.get(nameOf(file))])
+  );
+};
+
 // Downloads one photo by its Commons title. The address always comes from Commons,
 // never from the user, so this can't be used to fetch other addresses.
 const downloadPhoto = async (title) => {
@@ -137,4 +154,4 @@ const downloadPhoto = async (title) => {
   return { buffer, credit: toPhoto(page).credit };
 };
 
-module.exports = { findPhotos, downloadPhoto };
+module.exports = { findPhotos, findCredits, downloadPhoto };

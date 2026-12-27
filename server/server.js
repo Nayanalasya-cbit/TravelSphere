@@ -11,6 +11,7 @@ const plannerRoutes = require("./routes/plannerRoutes");
 const destinationRoutes = require("./routes/destinationRoutes");
 const guideRoutes = require("./routes/guideRoutes");
 const weatherRoutes = require("./routes/weatherRoutes");
+const rateRoutes = require("./routes/rateRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 const { logEmailStatus } = require("./services/passwordReset");
 const cors = require("cors");
@@ -43,6 +44,7 @@ app.use("/api/planner", plannerRoutes);
 app.use("/api/destinations", destinationRoutes);
 app.use("/api/guides", guideRoutes);
 app.use("/api/weather", weatherRoutes);
+app.use("/api/rates", rateRoutes);
 
 mongoose.connect(process.env.MONGO_URL)
   .then(() => console.log("MongoDB connected"))
